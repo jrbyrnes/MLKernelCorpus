@@ -1,8 +1,9 @@
 {
   "metadata": {
-    "generated_at": "2026-11-26",
+    "generated_at": "2026-12-02T03:55:55+00:00",
     "target_arch": "gfx1250",
-    "description": "Compute-side MiniMax-M3 cases selected from the supplied trace and breakdown; ATOM provides kernel implementations and native accuracy tests.",
+    "workload_file": "MI450/agent/workloads/minimax_m3.json",
+    "workload_sha256": "a47e671a5f8dfc110961cafd371b98b4fe21805c166054a267879ce2f259cafe",
     "workload_source": {
       "trace": "c32_agentx_rank0.pt.trace.json.gz",
       "breakdown": "M3_TP4_layer_breakdown_1106.xlsx",
@@ -16,8 +17,6 @@
     },
     "atom_repo": "https://github.com/ROCm/ATOM.git",
     "atom_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706",
-    "aiter_repo": "https://github.com/ROCm/aiter.git",
-    "aiter_commit": "f4bc2aa3f7f13c9ac983dc2b9f41fd0fcaa71cb1",
     "native_sources": [
       {
         "module": "atom.model_ops.minimax_m3.index_topk",
@@ -29,6 +28,24 @@
       }
     ],
     "correctness_tests": {
+      "source_repo": "https://github.com/ROCm/ATOM.git",
+      "source_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706",
+      "working_directory": "Selected ATOM checkout root",
+      "run_command": "python3 -m pytest -q tests/model_ops/test_indexer_cp_parity.py tests/test_minimax_m3_index_topk.py",
+      "source_files_sha256": {
+        "tests/test_minimax_m3_index_topk.py": "224a00e700ac4db2d3711bd6cb7c0ade133eba397c38e77c828ae895da3a91ce",
+        "tests/model_ops/test_indexer_cp_parity.py": "8256765be7e28b2a59619eb2021c27c7228bd19b2c45bb47e4537c082a7b60ec"
+      }
+    },
+    "reference_implementation": {
+      "repo": "https://github.com/ROCm/ATOM.git",
+      "commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706",
+      "files": [
+        "atom/model_ops/minimax_m3/index_topk.py",
+        "atom/model_ops/minimax_m3/indexer_candidate_exchange.py"
+      ]
+    },
+    "reference_accuracy": {
       "source_repo": "https://github.com/ROCm/ATOM.git",
       "source_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706",
       "working_directory": "Pinned ATOM repository root",
@@ -47,13 +64,15 @@
         "scope": "The two unmodified upstream UT files; parameter sets differ from the three extracted workload shapes."
       }
     },
-    "selection_rule": "Useful work / estimated logical bytes > compute reference / HBM reference. Compute-side roofline classification is not proof of an observed compute bottleneck. Integer compare counts are separate from FLOPs.",
+    "selection_rule": {
+      "policy": "Fixed three-case compute-side selection from the existing 18-case roofline study. Updating implementations must not change case IDs, shapes, dtypes or trace/breakdown attribution.",
+      "rule": "Useful work / estimated logical bytes > compute reference / HBM reference. Compute-side roofline classification is not proof of an observed compute bottleneck. Integer compare counts are separate from FLOPs."
+    },
     "working_directory": "MLKernelCorpus repository root",
-    "runtime_setup": "Use the pinned ATOM/AITER checkouts on PYTHONPATH in a compatible ROCm PyTorch environment and select one gfx1250 GPU."
+    "runtime_setup": "Put the selected ATOM checkout and compatible AITER on PYTHONPATH; IR extraction requires a gfx1250 GPU."
   },
   "models": {
     "minimax-m3": {
-      "model_attribution": "Kernel selection and shapes originate from the MiniMax-M3 trace and breakdown listed in metadata.workload_source; ATOM is the implementation source.",
       "model_source": {
         "trace": "c32_agentx_rank0.pt.trace.json.gz",
         "breakdown": "M3_TP4_layer_breakdown_1106.xlsx",
@@ -61,7 +80,9 @@
         "trace_stack": {
           "ATOM": "17a48053c",
           "AITER": "ea8be1a18"
-        }
+        },
+        "configuration": "TP4, FP8 KV, MXFP4 MoE, EAGLE3 K3; decode B32 x Q4 with indexer CP4; prefill Q2763, prefix157312, KV160075.",
+        "attribution": "Kernel selection and workload shapes are derived from the trace and breakdown. The ATOM commit above identifies the later implementation used for standalone reproduction, not the original trace software. Input values are synthetic; this is not an end-to-end trace replay."
       },
       "implementation_source": {
         "repo": "https://github.com/ROCm/ATOM.git",
@@ -89,6 +110,13 @@
             "cache_dtype": "fp8_e4m3fn",
             "output_dtype": "fp32"
           },
+          "workload_evidence": {
+            "breakdown_sheet": "MI455-M3-TP4-1106-bs32",
+            "breakdown_row": 7,
+            "trace_kernel_name": "_index_block_score_kernel",
+            "trace_occurrences_all_shapes": 57,
+            "shape_mapping": "Prefill Q/context/head_dim follows breakdown row7; packed top-k consumes that score tensor. Decode reproduces B32 x Q4, CP4, using representative context194048 for the approximately 194K trace workload."
+          },
           "atom_kernel_name": "_index_block_score_kernel",
           "framework": "triton",
           "gluon": null,
@@ -99,8 +127,11 @@
             "source_sha256": "1bba262aa6b800aba9b366745866bec5d26a075aad64be6e45668c58b9165965",
             "entry_point": "_index_block_score_kernel",
             "target": "hip:gfx1250:32",
-            "run_command": "python3 MI450/agent/resources/run_minimax_m3_compute.py --case minimax_m3.prefill_score --output-dir /tmp/minimax-m3-corpus"
+            "run_command": "python3 MI450/agent/resources/run_minimax_m3_compute.py --manifest MI450/agent/atom_model_manifest.json --case minimax_m3.prefill_score --output-dir /tmp/minimax-m3-corpus"
           },
+          "correctness_test_files": [
+            "tests/test_minimax_m3_index_topk.py"
+          ],
           "roofline": {
             "bound": "Compute",
             "criterion": "arithmetic_intensity > ridge_point",
@@ -116,7 +147,8 @@
             "achieved_Twork_per_s": 1091.7637210415123,
             "reference_efficiency": 0.10193872278632235,
             "work_definition": "2 * head_dim * sum(prefix + row + 1 for each query row); excludes masked dot positions and non-dot work",
-            "byte_definition": "Logical tensor read/write proxy, not measured HBM traffic; cache reuse and repeated physical reads are not inferred."
+            "byte_definition": "Logical tensor read/write proxy, not measured HBM traffic; cache reuse and repeated physical reads are not inferred.",
+            "reference_source_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706"
           },
           "performance": {
             "us": 102.8141048,
@@ -137,34 +169,9 @@
             "rotating_buffer_aiter_commit": "a4f7afd69fdc1b05bee8c89b499b3a922966c1d1",
             "rotating_buffer_sha256": "db6026bccf925b4427ef618c454b55033097c2160d554ee4bc440c845b5456f9",
             "correctness_scope": "Historical rotating-buffer baseline checks; the simplified extraction command delegates accuracy tests to upstream ATOM.",
-            "baseline_correctness": "16 query rows, all valid context blocks against FP32 FP8-query scoring; reduced full UT and composed-wrapper parity also passed."
-          },
-          "notes": [
-            "Shapes and kernel attribution come from metadata.workload_source; triton.source points to the implementation.",
-            "Run the upstream UT command separately from IR extraction. The runner contains no copied kernel bodies or accuracy oracles.",
-            "The extraction command launches one target kernel; packed-topk score generation is setup only. Reference timings are from the earlier rotating-buffer profiler experiment."
-          ],
-          "workload_evidence": {
-            "breakdown_sheet": "MI455-M3-TP4-1106-bs32",
-            "breakdown_row": 7,
-            "trace_kernel_name": "_index_block_score_kernel",
-            "trace_occurrences_all_shapes": 57,
-            "shape_mapping": "Prefill Q/context/head_dim follows breakdown row7; packed top-k consumes that score tensor. Decode reproduces B32 x Q4, CP4, using representative context194048 for the approximately 194K trace workload."
-          },
-          "correctness_test_file": "tests/test_minimax_m3_index_topk.py",
-          "extraction_validation": {
-            "date": "2026-11-26",
-            "status": "success",
-            "target_kernel_launches": 1,
-            "compiled_target": {
-              "backend": "hip",
-              "architecture": "gfx1250",
-              "warp_size": 32,
-              "num_warps": 4
-            },
-            "llir_sha256": "82273faee405c2282946b74ba04d534d31952d9a54694550b6e2463e4be13342",
-            "gpu_completion_confirmed": true,
-            "scope": "Trace-shape target-only IR extraction; native UTs are recorded separately in metadata.correctness_tests."
+            "baseline_correctness": "16 query rows, all valid context blocks against FP32 FP8-query scoring; reduced full UT and composed-wrapper parity also passed.",
+            "source_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706",
+            "role": "historical_reference"
           }
         },
         {
@@ -187,6 +194,13 @@
             "input_dtype": "fp32",
             "output_dtype": "int64"
           },
+          "workload_evidence": {
+            "breakdown_sheet": "MI455-M3-TP4-1106-bs32",
+            "breakdown_row": 46,
+            "trace_kernel_name": "_local_topk",
+            "trace_occurrences_all_shapes": 23826,
+            "shape_mapping": "Prefill Q/context/head_dim follows breakdown row7; packed top-k consumes that score tensor. Decode reproduces B32 x Q4, CP4, using representative context194048 for the approximately 194K trace workload."
+          },
           "atom_kernel_name": "_local_topk",
           "framework": "triton",
           "gluon": null,
@@ -197,8 +211,11 @@
             "source_sha256": "2f64b675470114cefd550878eec1673a49362c891e413dd29e66c259e7fc5968",
             "entry_point": "_local_topk",
             "target": "hip:gfx1250:32",
-            "run_command": "python3 MI450/agent/resources/run_minimax_m3_compute.py --case minimax_m3.local_topk --output-dir /tmp/minimax-m3-corpus"
+            "run_command": "python3 MI450/agent/resources/run_minimax_m3_compute.py --manifest MI450/agent/atom_model_manifest.json --case minimax_m3.local_topk --output-dir /tmp/minimax-m3-corpus"
           },
+          "correctness_test_files": [
+            "tests/model_ops/test_indexer_cp_parity.py"
+          ],
           "roofline": {
             "bound": "Compute",
             "criterion": "arithmetic_intensity > ridge_point",
@@ -214,7 +231,8 @@
             "achieved_Twork_per_s": 0.4360751110730423,
             "reference_efficiency": 0.02745698306199884,
             "work_definition": "512 * C(512,16); C(n,16)=8*n-48 comparisons per tl.topk network",
-            "byte_definition": "Logical tensor read/write proxy, not measured HBM traffic; cache reuse and repeated physical reads are not inferred."
+            "byte_definition": "Logical tensor read/write proxy, not measured HBM traffic; cache reuse and repeated physical reads are not inferred.",
+            "reference_source_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706"
           },
           "performance": {
             "us": 4.7527959,
@@ -235,34 +253,9 @@
             "rotating_buffer_aiter_commit": "a4f7afd69fdc1b05bee8c89b499b3a922966c1d1",
             "rotating_buffer_sha256": "db6026bccf925b4427ef618c454b55033097c2160d554ee4bc440c845b5456f9",
             "correctness_scope": "Historical rotating-buffer baseline checks; the simplified extraction command delegates accuracy tests to upstream ATOM.",
-            "baseline_correctness": "Full packed-key reference for ascending shard scores, pinned image's 16-bit block-id encoding."
-          },
-          "notes": [
-            "Shapes and kernel attribution come from metadata.workload_source; triton.source points to the implementation.",
-            "Run the upstream UT command separately from IR extraction. The runner contains no copied kernel bodies or accuracy oracles.",
-            "The extraction command launches one target kernel; packed-topk score generation is setup only. Reference timings are from the earlier rotating-buffer profiler experiment."
-          ],
-          "workload_evidence": {
-            "breakdown_sheet": "MI455-M3-TP4-1106-bs32",
-            "breakdown_row": 46,
-            "trace_kernel_name": "_local_topk",
-            "trace_occurrences_all_shapes": 23826,
-            "shape_mapping": "Prefill Q/context/head_dim follows breakdown row7; packed top-k consumes that score tensor. Decode reproduces B32 x Q4, CP4, using representative context194048 for the approximately 194K trace workload."
-          },
-          "correctness_test_file": "tests/model_ops/test_indexer_cp_parity.py",
-          "extraction_validation": {
-            "date": "2026-11-26",
-            "status": "success",
-            "target_kernel_launches": 1,
-            "compiled_target": {
-              "backend": "hip",
-              "architecture": "gfx1250",
-              "warp_size": 32,
-              "num_warps": 8
-            },
-            "llir_sha256": "0b4ce503f23b414e6632027e5343225fad71ed7c44a9fa3c156d3d4bf0b73064",
-            "gpu_completion_confirmed": true,
-            "scope": "Trace-shape target-only IR extraction; native UTs are recorded separately in metadata.correctness_tests."
+            "baseline_correctness": "Full packed-key reference for ascending shard scores, pinned image's 16-bit block-id encoding.",
+            "source_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706",
+            "role": "historical_reference"
           }
         },
         {
@@ -282,6 +275,13 @@
             "input_dtype": "fp32",
             "output_dtype": "int32"
           },
+          "workload_evidence": {
+            "breakdown_sheet": "MI455-M3-TP4-1106-bs32",
+            "breakdown_row": 8,
+            "trace_kernel_name": "_topk_index_packed_kernel",
+            "trace_occurrences_all_shapes": 57,
+            "shape_mapping": "Prefill Q/context/head_dim follows breakdown row7; packed top-k consumes that score tensor. Decode reproduces B32 x Q4, CP4, using representative context194048 for the approximately 194K trace workload."
+          },
           "atom_kernel_name": "_topk_index_packed_kernel",
           "framework": "triton",
           "gluon": null,
@@ -292,8 +292,11 @@
             "source_sha256": "1bba262aa6b800aba9b366745866bec5d26a075aad64be6e45668c58b9165965",
             "entry_point": "_topk_index_packed_kernel",
             "target": "hip:gfx1250:32",
-            "run_command": "python3 MI450/agent/resources/run_minimax_m3_compute.py --case minimax_m3.packed_topk --output-dir /tmp/minimax-m3-corpus"
+            "run_command": "python3 MI450/agent/resources/run_minimax_m3_compute.py --manifest MI450/agent/atom_model_manifest.json --case minimax_m3.packed_topk --output-dir /tmp/minimax-m3-corpus"
           },
+          "correctness_test_files": [
+            "tests/test_minimax_m3_index_topk.py"
+          ],
           "roofline": {
             "bound": "Compute",
             "criterion": "arithmetic_intensity > ridge_point",
@@ -309,7 +312,8 @@
             "achieved_Twork_per_s": 1.6553151628185918,
             "reference_efficiency": 0.10422507323553049,
             "work_definition": "2763 * (2*C(1024,16) + C(32,16)); C(n,16)=8*n-48 comparisons per tl.topk network",
-            "byte_definition": "Logical tensor read/write proxy, not measured HBM traffic; cache reuse and repeated physical reads are not inferred."
+            "byte_definition": "Logical tensor read/write proxy, not measured HBM traffic; cache reuse and repeated physical reads are not inferred.",
+            "reference_source_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706"
           },
           "performance": {
             "us": 27.5346043,
@@ -330,34 +334,9 @@
             "rotating_buffer_aiter_commit": "a4f7afd69fdc1b05bee8c89b499b3a922966c1d1",
             "rotating_buffer_sha256": "db6026bccf925b4427ef618c454b55033097c2160d554ee4bc440c845b5456f9",
             "correctness_scope": "Historical rotating-buffer baseline checks; the simplified extraction command delegates accuracy tests to upstream ATOM.",
-            "baseline_correctness": "Full stable score/id sort and causal sparse-table emission reference using precomputed scores."
-          },
-          "notes": [
-            "Shapes and kernel attribution come from metadata.workload_source; triton.source points to the implementation.",
-            "Run the upstream UT command separately from IR extraction. The runner contains no copied kernel bodies or accuracy oracles.",
-            "The extraction command launches one target kernel; packed-topk score generation is setup only. Reference timings are from the earlier rotating-buffer profiler experiment."
-          ],
-          "workload_evidence": {
-            "breakdown_sheet": "MI455-M3-TP4-1106-bs32",
-            "breakdown_row": 8,
-            "trace_kernel_name": "_topk_index_packed_kernel",
-            "trace_occurrences_all_shapes": 57,
-            "shape_mapping": "Prefill Q/context/head_dim follows breakdown row7; packed top-k consumes that score tensor. Decode reproduces B32 x Q4, CP4, using representative context194048 for the approximately 194K trace workload."
-          },
-          "correctness_test_file": "tests/test_minimax_m3_index_topk.py",
-          "extraction_validation": {
-            "date": "2026-11-26",
-            "status": "success",
-            "target_kernel_launches": 1,
-            "compiled_target": {
-              "backend": "hip",
-              "architecture": "gfx1250",
-              "warp_size": 32,
-              "num_warps": 1
-            },
-            "llir_sha256": "a73132f0aa0a1acd0751bf410ab3b4fe3d3348e49138eac492aec276b9c99cf6",
-            "gpu_completion_confirmed": true,
-            "scope": "Trace-shape target-only IR extraction; native UTs are recorded separately in metadata.correctness_tests."
+            "baseline_correctness": "Full stable score/id sort and causal sparse-table emission reference using precomputed scores.",
+            "source_commit": "f7cc3a6a47f72444fecb0c3a6b1ea79493bc0706",
+            "role": "historical_reference"
           }
         }
       ]

@@ -160,7 +160,7 @@ def build_case(entry):
 
 
 def run(args, result):
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(args.manifest.read_text())
     entries = manifest["models"]["minimax-m3"]["kernels"]
     entry = next(k for k in entries if k["case_id"] == args.case)
     import torch
@@ -179,9 +179,10 @@ def run(args, result):
         raise RuntimeError("This manifest requires a visible gfx1250 HIP GPU")
     torch.manual_seed(0)
     invoke = build_case(entry)
-    module_name = entry["triton"]["source"].removesuffix(".py").replace("/", ".")
+    implementation = entry.get("gluon") or entry["triton"]
+    module_name = implementation["source"].removesuffix(".py").replace("/", ".")
     kernel = getattr(
-        importlib.import_module(module_name), entry["triton"]["entry_point"]
+        importlib.import_module(module_name), implementation["entry_point"]
     )
     native_run = kernel.run
     captured = []
@@ -230,6 +231,7 @@ def run(args, result):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument(
         "--case",
         required=True,
