@@ -1,3 +1,4 @@
 triton: https://github.com/triton-lang/triton.git -b main
 aiter: https://github.com/ROCm/aiter.git -b main
+atom: https://github.com/ROCm/ATOM.git -b main
 
