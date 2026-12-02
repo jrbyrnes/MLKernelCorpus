@@ -1,8 +1,9 @@
 {
   "source_manifest": "best_kernel_manifest.json",
   "target_arch": "gfx1250",
-  "triton_commit": "fd91c147ef635b9e86b87e9cf073448cf87d769d",
-  "generated_at": "2026-11-05T23:43:31.539933+00:00",
+  "triton_version": "unknown",
+  "source_commit": "fd91c147ef635b9e86b87e9cf073448cf87d769d",
+  "generated_at": "2026-12-02T18:58:23.264330+00:00",
   "kernels": [
     {
       "filename": "best_gemm_fp8_8192x8192x8192_mxfp_gemm_slicemnk.llir",
@@ -24,7 +25,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -45,7 +45,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -63,7 +62,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -86,7 +84,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -108,7 +105,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -130,7 +126,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -154,34 +149,7 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
-    },
-    {
-      "filename": null,
-      "label": "Best MoE fp8/mx4 large batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype fp8 --w_dtype mx4 --schedule sliceNK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "fp8",
-        "w_dtype": "mx4",
-        "schedule": "sliceNK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.77 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
     },
     {
       "filename": "best_softmax_m_4096_n_8192_tutorial.llir",
@@ -197,7 +165,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -214,7 +181,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -233,7 +199,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -250,7 +215,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -270,14 +234,13 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     }
   ],
   "summary": {
-    "total": 13,
+    "total": 12,
     "unique_ir": 12,
     "deduplicated": 0,
-    "failed": 1
+    "failed": 0
   }
 }

@@ -1,0 +1,17 @@
+{
+  "total_before": 264,
+  "total_after": 262,
+  "removed": 2,
+  "duplicate_groups": 2,
+  "unique_hashes": 262,
+  "removals": [
+    {
+      "removed": "OAI/oai_1_gqa_decode_e4m3_e4m3_b64_q1_k8192.llir",
+      "canonical": "best/best_fa_decode_mxfp_e4m3_e4m3_gqa_b64_q1_k8192.llir"
+    },
+    {
+      "removed": "OAI/oai_7_gqa_prefill_e4m3_e4m3_b1_q8192_k8192.llir",
+      "canonical": "best/best_fa_prefill_mxfp_e4m3_e4m3_gqa_b1_q8192_k8192.llir"
+    }
+  ]
+}

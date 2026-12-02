@@ -1,103 +1,200 @@
-# IR Corpus Agent: Build Model Kernel Manifest
+# IR Corpus Agent: Build Model Kernel Manifest from Aiter
 
 ## Objective
 
-Build `aiter_model_manifest.json` — a machine-readable manifest that maps every tracked AI model to the Triton kernels it uses, with exact shapes, run commands, and source locations. This manifest will be consumed by a downstream agent that compiles each kernel and collects LLVM IR.
+Build `aiter_model_manifest.json` — a machine-readable manifest that maps every tracked AI model to the **Triton kernels it uses in aiter**, with exact shapes, run commands, and source locations. This manifest will be consumed by a downstream agent that compiles each kernel and collects LLVM IR.
+
+**All kernels come from the aiter repo directly.** Do not search the upstream Triton repo for equivalent kernels. Aiter bundles its own Triton fork and has its own benchmark scripts that exercise every important Triton kernel at model-specific shapes. Use those directly.
 
 ## Setup
 
 Read `forks.txt` in your working directory to find:
 - The path and branch of the **aiter** source repository
-- The path and branch of the **Triton** source repository
 
-Check out the specified branches before proceeding.
+Check out the specified branch before proceeding.
+
+### Key aiter directories
+
+Familiarize yourself with these directories — they are your primary data sources:
+
+| Directory | Contents |
+|-----------|----------|
+| `aiter/configs/model_configs/` | CSV files mapping models to tuned kernel shapes for each GPU arch |
+| `op_tests/op_benchmarks/triton/model_benchmarking_tool/` | `bench_models.py` (orchestrator), `model_shapes.json` (model→kernel→shape mapping) |
+| `op_tests/op_benchmarks/triton/bench_*.py` | Individual benchmark scripts with CLI args for each kernel type |
+| `aiter/ops/triton/` | Triton kernel implementations (the actual `@triton.jit` code) |
+| `aiter/ops/triton/configs/gfx1250/` | Gluon tuning configuration JSONs for gfx1250 |
 
 ### Manifest builder script
 
-A reference script is available at `MI450/agent/resources/build_aiter_manifest.py`. It automates Phases 1–4 below: parsing aiter CSV configs for gfx1250, mapping kernels to Triton source files, constructing run commands, and writing the manifest JSON. You can use it in two ways:
+A reference script is available at `MI450/agent/resources/build_aiter_manifest.py`. It automates Phases 1–4 below. You can:
 
-1. **Run it directly** — adjust the hardcoded paths at the top of the file (`AITER_ROOT`, `TRITON_ROOT`, `OUTPUT_PATH`, `TRITON_COMMIT`) to match your environment, then run it. Use its output as a starting point and apply the corrections below.
-2. **Use it as a reference** — the script contains a comprehensive model-name mapping (~96 entries), dtype inference logic, and kernel-to-source mapping that you can consult when building the manifest manually.
-
-**You must correct these known issues in the script's output:**
-- Strip `--target hip:gfx1250:64` from run commands (not a valid argparse flag for the kernel scripts)
-- Replace `--M`/`--N`/`--K` with `-M`/`-N`/`-K` (the kernel scripts use single-dash short options)
-- Quote bare `device=cuda` as `device='cuda'` in any Python one-liners
-- Enforce the 15-invocations-per-kernel-script limit (the script does not implement this)
-
-See `MI450/agent/knowledge/aiter_configs.md` for the full list of known issues and fixes.
+1. **Run it directly** — adjust the hardcoded paths at the top (`AITER_ROOT`, `OUTPUT_PATH`) to match your environment, then run it. Use its output as a starting point.
+2. **Use it as a reference** — the script contains a comprehensive model-name mapping (~96 entries), dtype inference logic, and kernel-to-source mapping.
 
 ## Phase 1: Extract model kernel requirements from aiter
 
-The aiter repo maintains per-model kernel configuration files. Start by looking in `aiter/configs/model_configs/` — this directory contains CSV files that map AI models to the kernel shapes they use. If this directory has moved or been restructured, search the repo for the model config data (look for CSV files containing columns like `gfx`, `M`, `N`, `K`, `dtype`, `kernelName`).
+There are two complementary data sources. Use both to build the most complete picture.
+
+### 1a. Model shapes (primary source)
+
+Read `op_tests/op_benchmarks/triton/model_benchmarking_tool/model_shapes.json`. This file maps model names to kernel types and their shapes. It is the most structured source — each model entry lists the kernel types it uses with exact parameters:
+
+```json
+{
+  "Llama3 405B": {
+    "gemm_a8w8_per_token_scale": [{"N": 106496, "K": 16384, "TP_dim": "N"}, ...],
+    "rmsnorm": [{"N": 16384}],
+    "rope": [{"num_heads": 128, "num_kv_heads": 8, "head_dim": 128, ...}],
+    "mha": [{"hq": 128, "hkv": 8, "dqk": 128, "dv": 128}],
+    ...
+  }
+}
+```
+
+For each model, extract every kernel type and its shape parameters.
+
+### 1b. Per-model CSV configs (supplementary source)
+
+Also parse `aiter/configs/model_configs/*.csv`. These CSV files contain production-tuned kernel configurations including the winning kernel name, performance data, and additional parameters not in `model_shapes.json`.
 
 For each CSV file:
-1. **Identify the model name** from the filename (e.g. `bf16_tuned_gemm_dsv4.csv` → model `dsv4` which is DeepSeek-V4).
-2. **Filter to gfx1250 rows only** — we are targeting MI450. The `gfx` column will contain `gfx1250`.
-3. **Extract the shape parameters** for each row: M, N, K, dtype, and any other shape-defining columns (bias, scaleAB, bpreshuffle, splitK, etc.).
-4. **Extract the kernelName** — this encodes which kernel implementation wins for that shape. The kernel name prefix indicates the framework:
-   - `flydsl_*` → FlyDSL kernel
-   - Names matching entries in `aiter/ops/triton/_gluon_kernels/gfx1250/` → Gluon kernel
-   - Other names may map to CK/HIP or HSA implementations
-5. **Identify the op type** from the CSV filename and kernel name. Common op types: GEMM (various dtypes), fused MoE, attention (MLA, FMHA, MQA), normalization, quant/dequant, conv.
+1. **Identify the model name** from the filename (e.g. `dsv41_bf16_tuned_gemm.csv` → `deepseek-v4.1`). The reference script's `parse_model_name_from_filename()` has a comprehensive mapping.
+2. **Filter to gfx1250 rows only** — the `gfx` column must contain `gfx1250`.
+3. **Extract shape parameters**: M, N, K, dtype, and any other shape-defining columns.
+4. **Extract the kernelName** — this tells you which kernel implementation wins for that shape.
+5. **Extract performance data** (us, tflops, bw) when present — include in the manifest for reference.
 
-Also check `aiter/ops/triton/configs/gfx1250/` for Gluon tuning configuration JSONs — these contain the tuning parameters (tile sizes, wave counts, pipeline stages, etc.) needed to run each Gluon kernel at its tuned configuration.
+Merge the two sources: `model_shapes.json` provides the kernel types and shapes, the CSVs provide the tuned kernel names and performance data.
 
-Produce an intermediate data structure mapping:
-```
-model → [{ op_type, shapes: {M, N, K, dtype, ...}, kernel_name, framework_hint }]
-```
+## Phase 2: Locate aiter Triton kernel sources and benchmark scripts
 
-## Phase 2: Locate Triton kernel sources and build run commands
+For each kernel type identified in Phase 1, locate the corresponding source file and benchmark script **within the aiter repo**.
 
-For each unique kernel identified in Phase 1, find the corresponding Triton kernel source in the Triton repo. Search in this order:
+### Authoritative kernel type list
 
-### Gluon kernels (gfx1250-optimized)
-Look in the Triton repo under `third_party/amd/python/examples/gluon/` for gfx1250/cdna5 kernels:
-- `f16_gemm_cdna5.py` — FP16 GEMM with WMMA
-- `f16_gemm_streamk_cdna5.py` — stream-K persistent GEMM
-- `gemm_warp_pipeline_cdna5.py` — warp-pipelined GEMM
-- `mxfp_gemm_cdna5.py` — MxFP GEMM with TDM
-- `f16_fa_cdna5.py` — FP16 flash attention
-- `mxfp_fa_cdna5.py` — MxFP flash attention with TDM
-- `moe_cdna5.py` — full MoE kernel
+The authoritative list of supported Triton kernel types is `KERNEL_DICT` in `op_tests/op_benchmarks/triton/model_benchmarking_tool/bench_models.py`:
 
-Also check `third_party/amd/python/examples/gluon/` for any new kernels that may have been added since this prompt was written.
+| Kernel type | Benchmark script | Kernel source |
+|-------------|-----------------|---------------|
+| `gemm_a16w16` | `bench_gemm_a16w16.py` | `aiter/ops/triton/gemm/basic/gemm_a16w16.py` |
+| `gemm_a8w8_per_token_scale` | `bench_gemm_a8w8_per_token_scale.py` | `aiter/ops/triton/gemm/basic/gemm_a8w8.py` |
+| `gemm_a8w8_blockscale` | `bench_gemm_a8w8_blockscale.py` | `aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py` |
+| `gemm_afp4wfp4` | `bench_gemm_afp4wfp4.py` | `aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py` |
+| `batched_gemm_a8w8` | `bench_batched_gemm_a8w8.py` | `aiter/ops/triton/gemm/batched/` |
+| `batched_gemm_afp4wfp4` | `bench_batched_gemm_afp4wfp4.py` | `aiter/ops/triton/gemm/batched/` |
+| `batched_gemm_a16wfp4` | `bench_batched_gemm_a16wfp4.py` | `aiter/ops/triton/gemm/batched/` |
+| `moe_op_gemm_a8w8` | `bench_moe_gemm_a8w8.py` | `aiter/ops/triton/moe/` |
+| `moe_op_gemm_a8w8_blockscale` | `bench_moe_gemm_a8w8_blockscale.py` | `aiter/ops/triton/moe/` |
+| `moe_op_gemm_a8w4` | `bench_moe_gemm_a8w4.py` | `aiter/ops/triton/moe/` |
+| `moe_op_gemm_a4w4` | `bench_moe_gemm_a4w4.py` | `aiter/ops/triton/moe/` |
+| `rmsnorm` | `bench_rmsnorm.py` | `aiter/ops/triton/normalization/rmsnorm.py` |
+| `fused_rms_mxfp4_quant` | `bench_rmsnorm.py --quant mxfp4` | `aiter/ops/triton/normalization/` |
+| `rope` | `bench_rope.py` | `aiter/ops/triton/rope/rope.py` |
+| `mha` | `bench_mha.py` | `aiter/ops/triton/attention/mha.py` |
+| `mla` | `bench_mla_decode.py` | `aiter/ops/triton/attention/mla.py` |
+| `unified_attention` | `bench_unified_attention.py` | `aiter/ops/triton/attention/` |
 
-### Vanilla Triton kernels
-Look in:
-- `python/triton_kernels/` — the `triton-kernels` package (matmul, topk, swiglu, reduce, mxfp numerics)
-- `python/tutorials/` — tutorial kernels (fused softmax, matrix multiplication, layer norm, fused attention, grouped GEMM, persistent matmul, block-scaled matmul)
+**Do not assume this list is complete.** Check `bench_models.py` for the current `KERNEL_DICT` — new kernel types may have been added since this prompt was written. Also check `op_tests/op_benchmarks/triton/` for `bench_*.py` scripts that are not yet in `KERNEL_DICT` but cover additional ops (e.g. `bench_softmax.py`, `bench_cross_entropy.py`, `bench_conv2d.py`, `bench_chunk_kda.py`).
 
-### Aiter's own Triton/Gluon kernels
-If a kernel type exists in aiter but not in the Triton repo (e.g. MLA decode, index-score attention, delta attention, paged attention), look in the aiter repo under:
-- `aiter/ops/triton/_gluon_kernels/gfx1250/` — Gluon kernels
-- `aiter/ops/triton/_triton_kernels/` — vanilla Triton kernels
+### For each kernel type:
 
-For each kernel found, determine:
-1. **Source file path** (relative to the repo root)
-2. **Entry point** — the `@triton.jit` or `@triton.autotune` decorated function name
-3. **How to compile it** — the `triton.compile()` call or command-line invocation needed. For Gluon kernels, the target is `hip:gfx1250:64`. Check if the file has a `__main__` block, argument parser, or test harness that shows how to invoke it with specific shapes.
-4. **Shape parameters** — map the aiter config shapes (M, N, K, dtype) to the kernel's actual parameter names.
+1. **Run the benchmark script's `--help`** to discover the **actual, current** CLI interface. Do NOT rely on the table above or any hardcoded assumptions about argument formats — the aiter benchmark CLIs change frequently. Run:
+   ```bash
+   GPU_ARCHS=gfx1250 AITER_AOT_REPLAY=1 python -m op_tests.op_benchmarks.triton.bench_<kernel_type> --help
+   ```
+   Parse the help output to find every accepted flag, its type, and whether it requires a value.
+
+2. **Read the benchmark script** (`op_tests/op_benchmarks/triton/bench_<kernel_type>.py`) to find:
+   - The `argparse` definition — the definitive source of what flags the script accepts
+   - The `main()` function signature — it typically accepts `args: list[str] | None`
+   - Any model-specific logic triggered by `--model`
+   - **Early architecture checks** — some benchmarks call `arch_info.is_fp4_avail()`, `arch_info.is_gluon_avail()`, etc. at the top level and `assert` or `sys.exit` if the check fails. Note these in the manifest so the IR agent knows which kernels require architecture patching (see Architecture Detection below).
+
+3. **Read the kernel source** (`aiter/ops/triton/...`) to find:
+   - The `@triton.jit` decorated function name (this is the entry point)
+   - The kernel's block size and tuning parameters
+
+4. **Record both paths** — the benchmark script (for the `run_command`) and the kernel source (for the `source` field).
+
+### Architecture detection (critical for cross-compilation)
+
+Aiter's `arch_info` module (`aiter/ops/triton/utils/_triton/arch_info.py`) probes the GPU at import time via `triton.runtime.driver.active.get_current_target().arch`. This returns the **actual GPU** in the container (e.g. `gfx1030`), **not** the cross-compilation target (`TRITON_OVERRIDE_ARCH=gfx1250`). The `GPU_ARCHS` and `AITER_AOT_REPLAY` env vars only affect `import aiter`'s top-level gate — they do NOT affect `arch_info.get_arch()`.
+
+This means:
+- `arch_info.is_fp4_avail()` → `False` on a gfx1030 container (even when cross-compiling for gfx1250)
+- `arch_info.is_gluon_avail()` → `False`
+- Config file lookups go to `configs/gfx1030/` instead of `configs/gfx1250/`
+
+**The downstream IR collection script (`collect_ir.py`) must monkey-patch `arch_info._CACHED_ARCH` to `"gfx1250"` before running any benchmark.** Note in the manifest's `metadata` section which benchmarks have early arch assertions so the IR agent knows to expect this requirement.
 
 ## Phase 3: Build run commands
 
-For each (model, kernel, shape) triple, construct the exact command to compile and run the kernel. There are two cases:
+For each (model, kernel_type, shape) triple, construct the exact command to compile and run the kernel using the aiter benchmark script.
 
-### Gluon kernel available
-If a Gluon version exists for gfx1250, record **both**:
-- The Gluon command (targeting `hip:gfx1250:64`)
-- The vanilla Triton equivalent command (if one exists)
+### Command format
 
-### Vanilla Triton only
-If only a vanilla Triton kernel exists, record that command.
+All benchmark scripts live under `op_tests/op_benchmarks/triton/` and are invoked as Python modules from the aiter repo root:
 
-For each command, include:
-- The Python invocation or `triton.compile()` call
-- All shape arguments (M, N, K, batch, heads, etc.)
-- dtype arguments
-- The target architecture string
-- Any tuning parameters from the aiter config
+```bash
+cd /root/KernelExtract/aiter
+python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 1 -N 7168 -K 2048
+```
+
+### CLI flag conventions
+
+**You MUST read each benchmark script's argparse to get the exact flags.** The aiter benchmark CLIs have changed significantly — do not rely on assumptions. Run `--help` for each benchmark to discover the current interface.
+
+The two most common CLI patterns in the current aiter benchmarks are:
+
+1. **`--shape` (multi-value)** — Most GEMM and RMSNorm benchmarks now use `--shape DIM [DIM ...]` to accept dimensions. Example: `--shape 1 7168 2048` for a GEMM with M=1, N=7168, K=2048. The `-M` flag is typically only for selecting a single M value when using `--model`. **Do not use `-N` or `-K` as standalone flags** — they are not accepted by most current benchmarks.
+
+2. **Single-letter short flags** — Attention and RoPE benchmarks use single-dash short flags: `-hq`, `-hk`, `-sq`, `-sk`, `-d`, `-dv`, `-B`, `-S`, `-H`, `-Q`, `-D`, etc.
+
+Known current patterns (verify with `--help` before using):
+
+| Op type | Current CLI format | Notes |
+|---------|-------------------|-------|
+| GEMM (a16w16, a8w8, blockscale) | `--shape M N K` | Multi-value `--shape`, NOT `-N -K` |
+| Batched GEMM | `--shape M N K` with `-B <batch>` | `-B` for batch size |
+| MoE GEMM | Often no explicit shapes needed — runs default configs | Check if `--model` or `--shape` is used |
+| RMSNorm | `--shape M N` | Two-value `--shape`, NOT `-N` |
+| RoPE | `-S <seq> -H <heads> -Q <q_per_kv> -D <dim>` | Boolean-like args need explicit values: `--two_inputs true` NOT `--two_inputs` |
+| MHA / FlashAttention | `-hq <q> -hk <kv> -sq <sq> -sk <sk> -d <d>` | Note: `-hk` not `--hkv`, `-d` not `--dqk` |
+| Unified Attention | `-hq <q> -hk <kv> -sq <sq> -sk <sk> -d <d>` | Same pattern as MHA |
+| MLA | `-b <batch> --seqlen <seq> -tp <tp>` | Model-specific |
+
+**Critical: boolean-like arguments require explicit values.** Many aiter benchmarks use `argparse` with `type=str` or custom parsing for boolean flags. Always pass an explicit value:
+- Correct: `--two_inputs true`, `--causal true`, `--cached true`
+- Wrong: `--two_inputs` (causes "expected one argument" error)
+- Wrong: `--two_inputs` as a bare flag
+
+**When in doubt, use `--model <name>` instead of explicit shapes.** The `--model` flag reads shapes from `model_shapes.json` and passes them correctly through the benchmark's internal argument handling, bypassing CLI format issues. However, explicit shapes are preferred when they work because they make the manifest self-documenting.
+
+### Model-specific invocation
+
+Many benchmark scripts support `--model <name>` which reads shapes from `model_shapes.json` automatically. For the manifest, prefer explicit shape arguments over `--model` so the downstream IR agent knows exactly what shapes are being compiled.
+
+### Cross-compilation note
+
+The downstream IR agent will prepend `TRITON_OVERRIDE_ARCH=gfx1250 TRITON_ALWAYS_COMPILE=1` to every command. The run commands in the manifest should NOT include these env vars — they are added by the IR collection agent.
+
+### Validate run commands before including them
+
+**Before adding a run command to the manifest, test that it parses correctly.** For each unique benchmark script, run at least one representative command with `--help` or a dry parse to confirm the arguments are accepted:
+
+```bash
+GPU_ARCHS=gfx1250 AITER_AOT_REPLAY=1 \
+  python -m op_tests.op_benchmarks.triton.bench_<type> <your_args> 2>&1 | head -5
+```
+
+If the command fails with `error: unrecognized arguments` or `error: expected one argument`, the CLI format is wrong. Re-read the benchmark's `--help` output and fix the command.
+
+**Common pitfalls that cause failures:**
+1. Using `-N <val> -K <val>` instead of `--shape M N K` for GEMM/RMSNorm benchmarks
+2. Passing boolean flags without values (`--two_inputs` instead of `--two_inputs true`)
+3. Using `--hkv` instead of `-hk`, or `--dqk` instead of `-d` for attention benchmarks
+4. Some benchmarks (e.g. `bench_gemm_afp4wfp4`) have early `assert arch_info.is_fp4_avail()` checks that fail on non-gfx1250 hardware — these will fail during validation but should still be included in the manifest with a note that they require the arch_info monkey-patch in `collect_ir.py`
 
 ## Phase 4: Write the manifest
 
@@ -109,16 +206,23 @@ Write `aiter_model_manifest.json` with this schema:
     "generated_at": "ISO-8601 timestamp",
     "aiter_repo": "path from forks.txt",
     "aiter_branch": "branch from forks.txt",
-    "triton_repo": "path from forks.txt",
-    "triton_branch": "branch from forks.txt",
-    "target_arch": "gfx1250"
+    "target_arch": "gfx1250",
+    "description": "Model kernel manifest mapping AI models to aiter Triton kernel shapes and benchmark commands"
+  },
+  "kernel_types": {
+    "gemm_a16w16": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+      "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "entry_point": "gemm_a16w16"
+    }
   },
   "models": {
-    "deepseek-v4": {
-      "aiter_config_files": ["bf16_tuned_gemm_dsv4.csv", "..."],
+    "deepseek-v4.1": {
+      "aiter_config_files": ["dsv41_bf16_tuned_gemm.csv", "..."],
       "kernels": [
         {
           "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
           "shapes": {
             "M": 1,
             "N": 7168,
@@ -126,52 +230,32 @@ Write `aiter_model_manifest.json` with this schema:
             "dtype": "bf16"
           },
           "aiter_kernel_name": "flydsl_hgemm_256x128_gfx1250",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "entry_point": "matmul_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python f16_gemm_cdna5.py --M 1 --N 7168 --K 2048",
-            "compile_call": "triton.compile(src, target='hip:gfx1250:64', ...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/matmul/matmul.py",
-            "entry_point": "matmul_kernel",
-            "run_command": "python -m triton_kernels.matmul --M 1 --N 7168 --K 2048",
-            "compile_call": "triton.compile(src, ...)"
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 1 -N 7168 -K 2048"
           }
-        },
-        {
-          "op_type": "fused_moe",
-          "shapes": { "M": 2048, "N": 7168, "K": 2048, "experts": 256, "topk": 8, "dtype": "fp8" },
-          "aiter_kernel_name": "grouped_gemm1_a8w4_gugu",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-            "entry_point": "moe_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python moe_cdna5.py --M 2048 --N 7168 --K 2048 --experts 256 --topk 8"
-          },
-          "triton": null
         }
       ]
-    },
-    "kimi-k3": { "...": "..." }
+    }
   }
 }
 ```
 
-### Rules for the manifest:
-- **Limit to 15 invocations per unique kernel script.** Many models share the same kernel (e.g. `f16_gemm_cdna5.py`) at different shapes. Across the entire manifest, include at most 15 entries that invoke the same kernel source file. Select a diverse spread of shapes (small, medium, large M/N/K values, different dtypes) to maximize IR coverage. This limit applies within this manifest only — it is okay if the same kernel also appears in other manifests (gluon, vanilla, best).
-- If a Gluon kernel exists, `"gluon"` is populated and `"triton"` is populated only if a vanilla equivalent also exists. If no vanilla equivalent, set `"triton": null`.
-- If only a vanilla Triton kernel exists, `"gluon": null` and `"triton"` is populated.
-- If neither exists in the Triton repo (kernel is aiter-only), still include the entry but use aiter source paths and note `"source_repo": "aiter"` in both the gluon and triton objects.
-- Deduplicate: if multiple models use the same kernel at the same shape, each model still gets its own entry (the downstream agent needs per-model organization), but add a `"shared_with": ["model1", "model2"]` field.
-- Every `run_command` must be a complete, copy-pasteable command. Don't use placeholders. If the kernel doesn't have a CLI entry point, write the minimal Python one-liner that compiles it.
-- Record the `compile_call` as the Python code to compile the kernel with `triton.compile()`, including all necessary imports and arguments. This is what the downstream IR collection agent will actually execute.
+### Rules for the manifest
+
+- **Limit to 15 invocations per unique benchmark script.** Many models share the same kernel at different shapes. Across the entire manifest, include at most 15 entries that invoke the same benchmark script. Select a diverse spread of shapes (small, medium, large M/N/K values, different dtypes) to maximize IR coverage.
+- Every `run_command` must be a complete, copy-pasteable command runnable from the aiter repo root. No placeholders. Use `python` not `python3` (aiter's venv).
+- `run_command` must NOT include `TRITON_OVERRIDE_ARCH` or `TRITON_ALWAYS_COMPILE` — those are added by the downstream IR agent.
+- Source paths are relative to the aiter repo root.
+- Deduplicate: if multiple models use the same kernel at the same shape, each model still gets its own entry, but add a `"shared_with": ["model1", "model2"]` field.
+- Include `"performance"` data from CSV configs when available (us, tflops).
 
 ## Important notes
 
-- **Target architecture is gfx1250 only.** Ignore rows for other architectures.
-- **The aiter config structure may evolve.** Don't hardcode CSV column positions — read the header row to find column names.
-- **Some kernels may not have a direct Triton equivalent.** DeepSeek's MLA (Multi-Latent Attention), MiniMax's index-score attention, and Kimi's delta attention are model-specific and may only exist in aiter. Include them in the manifest with aiter source paths.
-- **Tuning configs matter.** The tuning parameters (tile size, num_warps, num_stages, etc.) determine the exact IR that gets generated. Include them in the manifest when available (from `aiter/ops/triton/configs/gfx1250/` or from the kernel's own autotuning configs).
-- **Both `gfx1250` and `gfx1250-strict` are valid arch variants.** Check aiter's `arch_info.py` for `is_gluon_avail()` / `is_tdm_avail()` to understand which features each variant enables.
+- **Target architecture is gfx1250 only.** Ignore rows for other architectures in CSV configs.
+- **Use aiter kernels directly.** Do not search the upstream Triton repo for equivalent kernels. The aiter benchmark scripts invoke aiter's own Triton kernels — that is what we want.
+- **The aiter config structure may evolve.** Don't hardcode CSV column positions — read the header row.
+- **Some kernels may not have a benchmark script.** If a kernel type from the CSVs has no corresponding `bench_*.py`, note it in the manifest with `"run": null` and `"note": "no benchmark script found"`.
+- **`model_shapes.json` is the primary source.** CSV configs are supplementary — they add tuned kernel names, performance data, and shapes not covered by `model_shapes.json`.

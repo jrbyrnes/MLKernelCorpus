@@ -3,7 +3,7 @@ source_filename = "LLVMDialectModule"
 target datalayout = "e-m:e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-p10:32:32-p11:32:32-p12:32:32-p13:32:32-p14:32:32-p15:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9"
 target triple = "amdgpu12.50-amd-amdhsa"
 
-@global_smem = external addrspace(3) global [0 x i8], align 16
+@global_smem = internal addrspace(3) global [104400 x i8] undef, align 16
 
 ; Function Attrs: norecurse nounwind
 define amdgpu_kernel void @_matmul_NNN_bf16xbf16xbf16_128x256x64x1(ptr addrspace(1) inreg nofree writeonly captures(none) %0, ptr addrspace(1) inreg nofree readnone captures(none) %1, i32 inreg %2, i32 inreg %3, i32 inreg %4, ptr addrspace(1) inreg nofree readonly captures(none) %5, ptr addrspace(1) inreg nofree readnone captures(none) %6, i32 inreg %7, i32 inreg %8, ptr addrspace(1) inreg nofree readonly captures(none) %9, ptr addrspace(1) inreg nofree readnone captures(none) %10, i32 inreg %11, i32 inreg %12, i32 inreg %13, i32 inreg %14, i32 inreg %15, i32 inreg %16, i32 inreg %17, i32 inreg %18, i32 inreg %19, ptr addrspace(1) inreg nofree readnone captures(none) %20, ptr addrspace(1) inreg nofree readnone captures(none) %21) local_unnamed_addr #0 !dbg !8 {
@@ -111,19 +111,19 @@ define amdgpu_kernel void @_matmul_NNN_bf16xbf16xbf16_128x256x64x1(ptr addrspace
   %116 = and i32 %115, 4080, !dbg !71
   %117 = and i32 %50, 240, !dbg !71
   %118 = add nuw nsw i32 %116, %117, !dbg !71
-  %119 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %118, !dbg !71
+  %119 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %118, !dbg !71
   %120 = select i1 %106, ptr addrspace(3) %119, ptr addrspace(3) inttoptr (i32 2147483647 to ptr addrspace(3)), !dbg !71
-  tail call void @llvm.amdgcn.global.load.async.to.lds.b128(ptr addrspace(1) %108, ptr addrspace(3) %120, i32 0, i32 0), !dbg !71
+  tail call void @llvm.amdgcn.global.load.async.to.lds.b128(ptr addrspace(1) %108, ptr addrspace(3) nonnull %120, i32 0, i32 0), !dbg !71
   %121 = add nuw nsw i32 %118, 4352, !dbg !71
-  %122 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %121, !dbg !71
+  %122 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %121, !dbg !71
   %123 = select i1 %106, ptr addrspace(3) %122, ptr addrspace(3) inttoptr (i32 2147483647 to ptr addrspace(3)), !dbg !71
   tail call void @llvm.amdgcn.global.load.async.to.lds.b128(ptr addrspace(1) %110, ptr addrspace(3) nonnull %123, i32 0, i32 0), !dbg !71
   %124 = add nuw nsw i32 %118, 8704, !dbg !71
-  %125 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %124, !dbg !71
+  %125 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %124, !dbg !71
   %126 = select i1 %106, ptr addrspace(3) %125, ptr addrspace(3) inttoptr (i32 2147483647 to ptr addrspace(3)), !dbg !71
   tail call void @llvm.amdgcn.global.load.async.to.lds.b128(ptr addrspace(1) %112, ptr addrspace(3) nonnull %126, i32 0, i32 0), !dbg !71
   %127 = add nuw nsw i32 %118, 13056, !dbg !71
-  %128 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %127, !dbg !71
+  %128 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %127, !dbg !71
   %129 = select i1 %106, ptr addrspace(3) %128, ptr addrspace(3) inttoptr (i32 2147483647 to ptr addrspace(3)), !dbg !71
   tail call void @llvm.amdgcn.global.load.async.to.lds.b128(ptr addrspace(1) %114, ptr addrspace(3) nonnull %129, i32 0, i32 0), !dbg !71
   %130 = sext i32 %97 to i64, !dbg !18
@@ -215,7 +215,7 @@ define amdgpu_kernel void @_matmul_NNN_bf16xbf16xbf16_128x256x64x1(ptr addrspace
 
 190:                                              ; preds = %.lr.ph, %190
   %191 = phi ptr addrspace(3) [ @global_smem, %.lr.ph ], [ %391, %190 ]
-  %192 = phi ptr addrspace(3) [ getelementptr (i8, ptr addrspace(3) @global_smem, i32 69600), %.lr.ph ], [ %341, %190 ]
+  %192 = phi ptr addrspace(3) [ getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 69600), %.lr.ph ], [ %341, %190 ]
   %193 = phi i32 [ 0, %.lr.ph ], [ %337, %190 ]
   %.pn79205 = phi i32 [ %104, %.lr.ph ], [ %334, %190 ]
   %.pn95204 = phi i32 [ %103, %.lr.ph ], [ %333, %190 ]
@@ -375,7 +375,7 @@ define amdgpu_kernel void @_matmul_NNN_bf16xbf16xbf16_128x256x64x1(ptr addrspace
   %336 = icmp slt i32 %335, 2, !dbg !72
   %337 = select i1 %336, i32 %335, i32 0, !dbg !72
   %338 = shl i32 %337, 13, !dbg !71
-  %339 = getelementptr [2 x i8], ptr addrspace(3) getelementptr (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %338, !dbg !71
+  %339 = getelementptr [2 x i8], ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 69600), i32 %338, !dbg !71
   %340 = lshr exact i32 %338, 3, !dbg !71
   %341 = getelementptr i8, ptr addrspace(3) %339, i32 %340, !dbg !71
   %342 = sext i32 %323 to i64, !dbg !71
@@ -946,7 +946,7 @@ define amdgpu_kernel void @_matmul_NNN_bf16xbf16xbf16_128x256x64x1(ptr addrspace
   %879 = phi float [ 0.000000e+00, %.._crit_edge_crit_edge ], [ %750, %190 ]
   %880 = phi float [ 0.000000e+00, %.._crit_edge_crit_edge ], [ %751, %190 ]
   %881 = phi float [ 0.000000e+00, %.._crit_edge_crit_edge ], [ %752, %190 ]
-  %.lcssa192 = phi ptr addrspace(3) [ getelementptr (i8, ptr addrspace(3) @global_smem, i32 69600), %.._crit_edge_crit_edge ], [ %341, %190 ], !dbg !71
+  %.lcssa192 = phi ptr addrspace(3) [ getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 69600), %.._crit_edge_crit_edge ], [ %341, %190 ], !dbg !71
   %.lcssa = phi ptr addrspace(3) [ @global_smem, %.._crit_edge_crit_edge ], [ %391, %190 ], !dbg !18
   tail call void @llvm.amdgcn.s.wait.asynccnt(i16 0), !dbg !71
   fence syncscope("workgroup") release, !dbg !71, !mmra !73

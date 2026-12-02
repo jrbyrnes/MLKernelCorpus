@@ -1,0 +1,840 @@
+; ModuleID = 'LLVMDialectModule'
+source_filename = "LLVMDialectModule"
+target datalayout = "e-m:e-p:64:64-p1:64:64-p2:32:32-p3:32:32-p4:64:64-p5:32:32-p6:32:32-p7:160:256:256:32-p8:128:128:128:48-p9:192:256:256:32-p10:32:32-p11:32:32-p12:32:32-p13:32:32-p14:32:32-p15:32:32-i64:64-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024-v2048:2048-n32:64-S32-A5-G1-ni:7:8:9"
+target triple = "amdgpu12.50-amd-amdhsa"
+
+@global_smem = internal addrspace(3) global [2304 x i8] undef, align 16
+
+; Function Attrs: norecurse nounwind
+define amdgpu_kernel void @_gluon_fused_rms_mxfp4_quant_kernel_BLOCK_SIZE_M_1_BLOCK_SIZE_N_512_BLOCK_SIZE_N2_1_MXFP4_QUANT_BLOCK_SIZE_32_HAS_SECOND_INPUT_0_FIRST_INPUT_RES_0_FIRST_INPUT_OUT_0_SCALE_N_16_SCALE_M_PAD_1_SCALE_N_PAD_16_SHUFFLE_0_SHUFFLE_PAD_0_EVEN_M_N_1_ROWS_PER_CTA_8(ptr addrspace(1) inreg %0, ptr addrspace(1) inreg %1, ptr addrspace(1) inreg %2, ptr addrspace(1) inreg nofree writeonly captures(none) %3, float inreg %4, float inreg %5, i32 inreg %6, i32 inreg %7, i32 inreg %8, i32 inreg %9, i32 inreg %10, i32 inreg %11, i32 inreg %12, i32 inreg %13, i32 inreg %14, i32 inreg %15, i32 inreg %16, ptr addrspace(1) inreg nofree readnone captures(none) %17, ptr addrspace(1) inreg nofree readnone captures(none) %18) local_unnamed_addr #0 !dbg !15 {
+  %20 = tail call i32 @llvm.amdgcn.workgroup.id.x(), !dbg !17
+  %21 = add i32 %6, 7, !dbg !22
+  %22 = sdiv i32 %21, 8, !dbg !23
+  %23 = shl i32 %20, 3, !dbg !24
+  %.not = icmp slt i32 %20, %22, !dbg !28
+  br i1 %.not, label %229, label %.loopexit, !dbg !28
+
+.loopexit.loopexit.peel.begin:                    ; preds = %606
+  %24 = or disjoint i32 %23, 7, !dbg !39
+  fence syncscope("workgroup") release, !dbg !41, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !41
+  fence syncscope("workgroup") acquire, !dbg !41, !mmra !37
+  %25 = load <4 x i16>, ptr addrspace(3) %334, align 8, !dbg !41
+  %26 = shufflevector <4 x i16> %25, <4 x i16> poison, <2 x i32> <i32 2, i32 3>, !dbg !41
+  %27 = zext <2 x i16> %26 to <2 x i32>, !dbg !41
+  %28 = shl nuw <2 x i32> %27, splat (i32 16), !dbg !41
+  %29 = shufflevector <4 x i16> %25, <4 x i16> poison, <2 x i32> <i32 0, i32 1>, !dbg !41
+  %30 = zext <2 x i16> %29 to <2 x i32>, !dbg !41
+  %31 = shl nuw <2 x i32> %30, splat (i32 16), !dbg !41
+  %32 = bitcast <2 x i32> %31 to <2 x float>, !dbg !47
+  %33 = fmul <2 x float> %32, %32, !dbg !47
+  %34 = bitcast <2 x i32> %28 to <2 x float>, !dbg !47
+  %35 = fmul <2 x float> %34, %34, !dbg !47
+  %36 = fadd <2 x float> %33, %35, !dbg !49
+  %37 = extractelement <2 x float> %36, i64 0, !dbg !49
+  %38 = extractelement <2 x float> %36, i64 1, !dbg !49
+  %39 = fadd float %37, %38, !dbg !50
+  %40 = tail call float @llvm.amdgcn.update.dpp.f32(float poison, float %39, i32 280, i32 15, i32 15, i1 true), !dbg !49
+  %41 = fadd float %39, %40, !dbg !50
+  %42 = tail call float @llvm.amdgcn.update.dpp.f32(float poison, float %41, i32 276, i32 15, i32 15, i1 true), !dbg !49
+  %43 = fadd float %41, %42, !dbg !50
+  %44 = tail call float @llvm.amdgcn.update.dpp.f32(float poison, float %43, i32 274, i32 15, i32 15, i1 true), !dbg !49
+  %45 = fadd float %43, %44, !dbg !50
+  %46 = tail call float @llvm.amdgcn.update.dpp.f32(float poison, float %45, i32 273, i32 15, i32 15, i1 true), !dbg !49
+  %47 = fadd float %45, %46, !dbg !50
+  %48 = bitcast float %47 to i32, !dbg !49
+  %49 = tail call i32 @llvm.amdgcn.permlanex16.i32(i32 poison, i32 %48, i32 -1, i32 -1, i1 true, i1 false), !dbg !49
+  %50 = bitcast i32 %49 to float, !dbg !49
+  %51 = fadd float %47, %50, !dbg !50
+  %52 = tail call float @llvm.amdgcn.readlane.f32(float %51, i32 31), !dbg !49
+  %53 = insertelement <1 x float> poison, float %52, i64 0, !dbg !49
+  store <1 x float> %53, ptr addrspace(3) %337, align 4, !dbg !49
+  fence syncscope("workgroup") release, !dbg !49, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !49
+  fence syncscope("workgroup") acquire, !dbg !49, !mmra !37
+  %54 = load <1 x float>, ptr addrspace(3) %340, align 4, !dbg !49
+  %55 = extractelement <1 x float> %54, i64 0, !dbg !49
+  %56 = bitcast float %55 to i32, !dbg !49
+  %57 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %56, i32 354, i32 15, i32 15, i1 true), !dbg !49
+  %58 = bitcast i32 %57 to float, !dbg !49
+  %59 = fadd float %55, %58, !dbg !50
+  %60 = bitcast float %59 to i32, !dbg !49
+  %61 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %60, i32 353, i32 15, i32 15, i1 true), !dbg !49
+  %62 = bitcast i32 %61 to float, !dbg !49
+  %63 = fadd float %59, %62, !dbg !50
+  %64 = fdiv float %63, %341, !dbg !51
+  %65 = fadd float %4, %64, !dbg !52
+  %66 = tail call float @llvm.amdgcn.rsq.f32(float %65), !dbg !53
+  %67 = insertelement <2 x float> poison, float %66, i64 0, !dbg !54
+  %68 = shufflevector <2 x float> %67, <2 x float> poison, <2 x i32> zeroinitializer, !dbg !54
+  %69 = fmul <2 x float> %68, %32, !dbg !54
+  %70 = fmul <2 x float> %68, %34, !dbg !54
+  %71 = fmul <2 x float> %69, %342, !dbg !54
+  %72 = extractelement <2 x float> %71, i64 0, !dbg !54
+  %73 = extractelement <2 x float> %71, i64 1, !dbg !54
+  %74 = fmul <2 x float> %70, %343, !dbg !54
+  %75 = extractelement <2 x float> %74, i64 0, !dbg !54
+  %76 = extractelement <2 x float> %74, i64 1, !dbg !54
+  %77 = tail call float @llvm.fabs.f32(float %72), !dbg !56
+  %78 = tail call float @llvm.fabs.f32(float %73), !dbg !56
+  %79 = tail call float @llvm.fabs.f32(float %75), !dbg !56
+  %80 = tail call float @llvm.fabs.f32(float %76), !dbg !56
+  %81 = tail call float @llvm.maxnum.f32(float %77, float %78), !dbg !59
+  %82 = tail call float @llvm.maxnum.f32(float %81, float %79), !dbg !59
+  %83 = tail call float @llvm.maxnum.f32(float %82, float %80), !dbg !59
+  %84 = bitcast float %83 to i32, !dbg !58
+  %85 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %84, i32 356, i32 15, i32 15, i1 true), !dbg !58
+  %86 = bitcast i32 %85 to float, !dbg !58
+  %87 = tail call float @llvm.maxnum.f32(float %83, float %86), !dbg !59
+  %88 = bitcast float %87 to i32, !dbg !58
+  %89 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %88, i32 354, i32 15, i32 15, i1 true), !dbg !58
+  %90 = bitcast i32 %89 to float, !dbg !58
+  %91 = tail call float @llvm.maxnum.f32(float %87, float %90), !dbg !59
+  %92 = bitcast float %91 to i32, !dbg !58
+  %93 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %92, i32 353, i32 15, i32 15, i1 true), !dbg !58
+  %94 = bitcast i32 %93 to float, !dbg !58
+  %95 = tail call float @llvm.maxnum.f32(float %91, float %94), !dbg !59
+  %96 = bitcast float %95 to i32, !dbg !60
+  %97 = add i32 %96, 2097152, !dbg !61
+  %98 = and i32 %97, -8388608, !dbg !62
+  %99 = bitcast i32 %98 to float, !dbg !63
+  %100 = tail call noundef float @llvm.log2.f32(float %99), !dbg !64
+  %101 = tail call noundef float @llvm.floor.f32(float %100), !dbg !64
+  %102 = fadd float %101, -2.000000e+00, !dbg !64
+  %103 = tail call float @llvm.amdgcn.fmed3.f32(float %102, float -1.270000e+02, float 1.270000e+02), !dbg !65
+  %104 = fneg float %103, !dbg !67
+  %105 = tail call float @llvm.amdgcn.exp2.f32(float %104), !dbg !68
+  %106 = insertelement <2 x float> poison, float %105, i64 0, !dbg !69
+  %107 = shufflevector <2 x float> %106, <2 x float> poison, <2 x i32> zeroinitializer, !dbg !69
+  %108 = fmul <2 x float> %71, %107, !dbg !69
+  %109 = fmul <2 x float> %74, %107, !dbg !69
+  %bc10.peel = bitcast <2 x float> %108 to <2 x i32>, !dbg !70
+  %110 = extractelement <2 x i32> %bc10.peel, i64 0, !dbg !70
+  %111 = extractelement <2 x i32> %bc10.peel, i64 1, !dbg !70
+  %bc12.peel = bitcast <2 x float> %109 to <2 x i32>, !dbg !70
+  %112 = extractelement <2 x i32> %bc12.peel, i64 0, !dbg !70
+  %113 = extractelement <2 x i32> %bc12.peel, i64 1, !dbg !70
+  %114 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %108), !dbg !72
+  %115 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %109), !dbg !72
+  %116 = extractelement <2 x float> %114, i64 0, !dbg !76
+  %117 = fcmp ult float %116, 6.000000e+00, !dbg !74
+  %118 = extractelement <2 x float> %114, i64 1, !dbg !76
+  %119 = fcmp ult float %118, 6.000000e+00, !dbg !74
+  %120 = extractelement <2 x float> %115, i64 0, !dbg !76
+  %121 = fcmp ult float %120, 6.000000e+00, !dbg !74
+  %122 = extractelement <2 x float> %115, i64 1, !dbg !76
+  %123 = fcmp ult float %122, 6.000000e+00, !dbg !74
+  %124 = fcmp uge float %116, 1.000000e+00, !dbg !76
+  %125 = fcmp uge float %118, 1.000000e+00, !dbg !76
+  %126 = fcmp uge float %120, 1.000000e+00, !dbg !76
+  %127 = fcmp uge float %122, 1.000000e+00, !dbg !76
+  %128 = fadd <2 x float> %114, splat (float f0x4A800000), !dbg !81
+  %129 = fadd <2 x float> %115, splat (float f0x4A800000), !dbg !81
+  %130 = bitcast <2 x float> %128 to <8 x i8>, !dbg !84
+  %131 = extractelement <8 x i8> %130, i64 0, !dbg !84
+  %132 = extractelement <8 x i8> %130, i64 4, !dbg !84
+  %133 = bitcast <2 x float> %129 to <8 x i8>, !dbg !84
+  %134 = extractelement <8 x i8> %133, i64 0, !dbg !84
+  %135 = extractelement <8 x i8> %133, i64 4, !dbg !84
+  %136 = lshr i32 %110, 22, !dbg !85
+  %137 = lshr i32 %111, 22, !dbg !85
+  %138 = lshr i32 %112, 22, !dbg !85
+  %139 = lshr i32 %113, 22, !dbg !85
+  %140 = and i32 %136, 1, !dbg !86
+  %141 = and i32 %137, 1, !dbg !86
+  %142 = and i32 %138, 1, !dbg !86
+  %143 = and i32 %139, 1, !dbg !86
+  %144 = add i32 %110, 18874367, !dbg !87
+  %145 = add i32 %111, 18874367, !dbg !87
+  %146 = add i32 %112, 18874367, !dbg !87
+  %147 = add i32 %113, 18874367, !dbg !87
+  %148 = add i32 %144, %140, !dbg !88
+  %149 = add i32 %145, %141, !dbg !88
+  %150 = add i32 %146, %142, !dbg !88
+  %151 = add i32 %147, %143, !dbg !88
+  %152 = lshr i32 %148, 22, !dbg !89
+  %153 = lshr i32 %149, 22, !dbg !89
+  %154 = lshr i32 %150, 22, !dbg !89
+  %155 = lshr i32 %151, 22, !dbg !89
+  %156 = trunc i32 %152 to i8, !dbg !90
+  %157 = trunc i32 %153 to i8, !dbg !90
+  %158 = trunc i32 %154 to i8, !dbg !90
+  %159 = trunc i32 %155 to i8, !dbg !90
+  %160 = select i1 %117, i8 %156, i8 7, !dbg !91
+  %161 = select i1 %119, i8 %157, i8 7, !dbg !91
+  %162 = select i1 %121, i8 %158, i8 7, !dbg !91
+  %163 = select i1 %123, i8 %159, i8 7, !dbg !91
+  %164 = select i1 %124, i8 %160, i8 %131, !dbg !92
+  %165 = select i1 %125, i8 %161, i8 %132, !dbg !92
+  %166 = select i1 %126, i8 %162, i8 %134, !dbg !92
+  %167 = select i1 %127, i8 %163, i8 %135, !dbg !92
+  %168 = lshr i32 %110, 28, !dbg !93
+  %169 = lshr i32 %111, 28, !dbg !93
+  %170 = lshr i32 %112, 28, !dbg !93
+  %171 = lshr i32 %113, 28, !dbg !93
+  %172 = trunc nuw nsw i32 %168 to i8, !dbg !94
+  %173 = and i8 %172, 8, !dbg !94
+  %174 = trunc nuw nsw i32 %169 to i8, !dbg !94
+  %175 = and i8 %174, 8, !dbg !94
+  %176 = trunc nuw nsw i32 %170 to i8, !dbg !94
+  %177 = and i8 %176, 8, !dbg !94
+  %178 = trunc nuw nsw i32 %171 to i8, !dbg !94
+  %179 = and i8 %178, 8, !dbg !94
+  %180 = or i8 %164, %173, !dbg !95
+  %181 = or i8 %165, %175, !dbg !95
+  %182 = or i8 %166, %177, !dbg !95
+  %183 = or i8 %167, %179, !dbg !95
+  %184 = shl i8 %181, 4, !dbg !96
+  %185 = shl i8 %183, 4, !dbg !96
+  %186 = or i8 %180, %184, !dbg !97
+  %187 = or i8 %182, %185, !dbg !97
+  %188 = insertelement <2 x i8> poison, i8 %186, i64 0, !dbg !98
+  %189 = insertelement <2 x i8> %188, i8 %187, i64 1, !dbg !98
+  store <2 x i8> %189, ptr addrspace(3) %345, align 2, !dbg !98
+  %190 = sext i32 %24 to i64, !dbg !16
+  %191 = mul i64 %351, %190, !dbg !16
+  %192 = add i64 %191, %353, !dbg !16
+  %193 = insertelement <2 x i64> %352, i64 %192, i64 1, !dbg !16
+  %194 = bitcast <2 x i64> %193 to <4 x i32>, !dbg !16
+  %195 = sub i32 %355, %24, !dbg !16
+  %196 = tail call i32 @llvm.smax.i32(i32 %195, i32 0), !dbg !16
+  %197 = select i1 %257, i32 0, i32 %196, !dbg !16
+  %198 = tail call i32 @llvm.fshl.i32(i32 %197, i32 %359, i32 16), !dbg !16
+  %199 = trunc i64 %192 to i32, !dbg !16
+  fence syncscope("workgroup") release, !dbg !16, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !16
+  fence syncscope("workgroup") acquire, !dbg !16, !mmra !37
+  %200 = shl i32 %198, 16, !dbg !16
+  %.reass34.peel = add i32 %200, %invariant.op33
+  %201 = tail call i32 @llvm.smax.i32(i32 %.reass34.peel, i32 0), !dbg !16
+  %202 = insertelement <4 x i32> %194, i32 %364, i64 1, !dbg !16
+  %203 = insertelement <4 x i32> %202, i32 %199, i64 2, !dbg !16
+  %204 = shufflevector <4 x i32> %203, <4 x i32> %194, <4 x i32> <i32 0, i32 1, i32 2, i32 7>, !dbg !16
+  %205 = bitcast <4 x i32> %204 to <2 x i64>, !dbg !16
+  %206 = extractelement <2 x i64> %205, i64 1, !dbg !16
+  %207 = add i64 %206, %362, !dbg !16
+  %208 = insertelement <2 x i64> %205, i64 %207, i64 1, !dbg !16
+  %209 = bitcast <2 x i64> %208 to <4 x i32>, !dbg !16
+  %210 = shl i32 %201, 16, !dbg !16
+  %211 = lshr i32 %201, 16, !dbg !16
+  %212 = and i32 %198, -65536, !dbg !16
+  %213 = or disjoint i32 %211, %212, !dbg !16
+  %214 = lshr i32 %197, 16, !dbg !16
+  %215 = or disjoint i32 %214, 4194304, !dbg !16
+  %216 = insertelement <8 x i32> <i32 0, i32 poison, i32 poison, i32 poison, i32 1, i32 poison, i32 poison, i32 0>, i32 %210, i64 1, !dbg !16
+  %217 = insertelement <8 x i32> %216, i32 %213, i64 2, !dbg !16
+  %218 = insertelement <8 x i32> %217, i32 %215, i64 3, !dbg !16
+  %219 = insertelement <8 x i32> %218, i32 %12, i64 5, !dbg !16
+  %220 = insertelement <8 x i32> %219, i32 %311, i64 6, !dbg !16
+  tail call void @llvm.amdgcn.tensor.store.from.lds(<4 x i32> %209, <8 x i32> %220, <4 x i32> zeroinitializer, <4 x i32> zeroinitializer, <8 x i32> zeroinitializer, i32 0), !dbg !16
+  br i1 %366, label %221, label %.loopexit.loopexit.peel.next, !dbg !100
+
+221:                                              ; preds = %.loopexit.loopexit.peel.begin
+  %222 = mul i32 %24, %13, !dbg !40
+  %223 = add i32 %222, %323, !dbg !40
+  %224 = sext i32 %223 to i64
+  %225 = getelementptr i8, ptr addrspace(1) %3, i64 %224
+  %226 = fptoui float %103 to i8
+  %227 = add i8 %226, 127
+  %228 = insertelement <1 x i8> poison, i8 %227, i64 0
+  store <1 x i8> %228, ptr addrspace(1) %225, align 1, !dbg !100
+  br label %.loopexit.loopexit.peel.next, !dbg !100
+
+.loopexit.loopexit.peel.next:                     ; preds = %221, %.loopexit.loopexit.peel.begin
+  tail call void @llvm.amdgcn.s.wait.tensorcnt(i16 0), !dbg !101
+  br label %.loopexit, !dbg !102
+
+.loopexit:                                        ; preds = %.loopexit.loopexit.peel.next, %19
+  fence syncscope("workgroup") release, !dbg !102, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !102
+  fence syncscope("workgroup") acquire, !dbg !102, !mmra !37
+  ret void, !dbg !102
+
+229:                                              ; preds = %19
+  %isneg = icmp slt i32 %9, 0, !dbg !25
+  %230 = select i1 %isneg, i32 65535, i32 0, !dbg !25
+  %231 = ptrtoint ptr addrspace(1) %1 to i64, !dbg !26
+  %232 = lshr i64 %231, 32, !dbg !26
+  %233 = trunc nuw i64 %232 to i32, !dbg !26
+  %234 = or i32 %233, -2147483648, !dbg !26
+  %235 = trunc i64 %231 to i32, !dbg !26
+  %236 = and i32 %6, -65536, !dbg !29
+  %237 = ptrtoint ptr addrspace(1) %0 to i64, !dbg !25
+  %238 = lshr i64 %237, 32, !dbg !25
+  %239 = trunc nuw i64 %238 to i32, !dbg !25
+  %240 = or i32 %239, -2147483648, !dbg !25
+  %241 = trunc i64 %237 to i32, !dbg !25
+  %242 = tail call i32 @llvm.amdgcn.wave.id(), !dbg !16
+  %243 = insertelement <4 x i32> poison, i32 %241, i64 2, !dbg !29
+  %244 = insertelement <4 x i32> %243, i32 %240, i64 3, !dbg !29
+  %245 = zext nneg i32 %230 to i64, !dbg !29
+  %246 = shl nuw nsw i64 %245, 32, !dbg !29
+  %247 = zext i32 %9 to i64, !dbg !29
+  %248 = or disjoint i64 %246, %247, !dbg !29
+  %249 = sext i32 %23 to i64, !dbg !29
+  %250 = shl nsw i64 %249, 1, !dbg !29
+  %251 = mul i64 %250, %248, !dbg !29
+  %252 = bitcast <4 x i32> %244 to <2 x i64>, !dbg !29
+  %253 = extractelement <2 x i64> %252, i64 1, !dbg !29
+  %254 = add i64 %251, %253, !dbg !29
+  %255 = sub i32 %6, %23, !dbg !29
+  %256 = tail call i32 @llvm.smax.i32(i32 %255, i32 0), !dbg !29
+  %257 = icmp slt i32 %23, 0, !dbg !29
+  %258 = select i1 %257, i32 0, i32 %256, !dbg !29
+  %259 = tail call i32 @llvm.smax.i32(i32 %7, i32 0), !dbg !29
+  %260 = tail call i32 @llvm.fshl.i32(i32 %258, i32 %259, i32 16), !dbg !29
+  %261 = trunc i64 %254 to i32, !dbg !29
+  %262 = lshr i64 %254, 32, !dbg !29
+  %263 = trunc nuw i64 %262 to i32, !dbg !29
+  %264 = and i32 %259, 65535, !dbg !29
+  %265 = shl i32 %260, 16, !dbg !29
+  %266 = or disjoint i32 %265, %264, !dbg !29
+  %267 = and i32 %242, 3, !dbg !29
+  %268 = shl nuw nsw i32 %267, 7, !dbg !29
+  %269 = getelementptr [2 x i8], ptr addrspace(3) @global_smem, i32 %268, !dbg !29
+  %270 = sub nsw i32 %266, %268, !dbg !29
+  %271 = tail call i32 @llvm.smax.i32(i32 %270, i32 0), !dbg !29
+  %272 = ptrtoint ptr addrspace(3) %269 to i32, !dbg !29
+  %273 = insertelement <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>, i32 %272, i64 1, !dbg !29
+  %274 = insertelement <4 x i32> %273, i32 %261, i64 2, !dbg !29
+  %275 = insertelement <4 x i32> %274, i32 %263, i64 3, !dbg !29
+  %276 = shl nuw nsw i32 %267, 8, !dbg !29
+  %277 = zext nneg i32 %276 to i64, !dbg !29
+  %278 = bitcast <4 x i32> %275 to <2 x i64>, !dbg !29
+  %279 = extractelement <2 x i64> %278, i64 1, !dbg !29
+  %280 = add i64 %279, %277, !dbg !29
+  %281 = insertelement <2 x i64> %278, i64 %280, i64 1, !dbg !29
+  %282 = bitcast <2 x i64> %281 to <4 x i32>, !dbg !29
+  %283 = shl i32 %271, 16, !dbg !29
+  %284 = lshr i32 %271, 16, !dbg !29
+  %285 = and i32 %260, -65536, !dbg !29
+  %286 = or disjoint i32 %284, %285, !dbg !29
+  %287 = lshr i32 %258, 16, !dbg !29
+  %288 = or disjoint i32 %287, 8388608, !dbg !29
+  %289 = insertelement <8 x i32> <i32 65536, i32 poison, i32 poison, i32 poison, i32 1, i32 poison, i32 poison, i32 0>, i32 %283, i64 1, !dbg !29
+  %290 = insertelement <8 x i32> %289, i32 %286, i64 2, !dbg !29
+  %291 = insertelement <8 x i32> %290, i32 %288, i64 3, !dbg !29
+  %292 = insertelement <8 x i32> %291, i32 %9, i64 5, !dbg !29
+  %293 = insertelement <8 x i32> %292, i32 %230, i64 6, !dbg !29
+  tail call void @llvm.amdgcn.tensor.load.to.lds(<4 x i32> %282, <8 x i32> %293, <4 x i32> zeroinitializer, <4 x i32> zeroinitializer, <8 x i32> zeroinitializer, i32 0), !dbg !29
+  %294 = getelementptr [2 x i8], ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 1024), i32 %268, !dbg !30
+  %295 = sub nsw i32 %259, %268, !dbg !30
+  %296 = tail call i32 @llvm.smax.i32(i32 %295, i32 0), !dbg !30
+  %297 = ptrtoint ptr addrspace(3) %294 to i32, !dbg !30
+  %298 = insertelement <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>, i32 %297, i64 1, !dbg !30
+  %299 = insertelement <4 x i32> %298, i32 %235, i64 2, !dbg !30
+  %300 = insertelement <4 x i32> %299, i32 %234, i64 3, !dbg !30
+  %301 = bitcast <4 x i32> %300 to <2 x i64>, !dbg !30
+  %302 = extractelement <2 x i64> %301, i64 1, !dbg !30
+  %303 = add nsw i64 %302, %277, !dbg !30
+  %304 = insertelement <2 x i64> %301, i64 %303, i64 1, !dbg !30
+  %305 = bitcast <2 x i64> %304 to <4 x i32>, !dbg !30
+  %306 = shl i32 %296, 16, !dbg !30
+  %307 = lshr i32 %296, 16, !dbg !30
+  %308 = insertelement <8 x i32> <i32 65536, i32 poison, i32 poison, i32 8388608, i32 0, i32 0, i32 0, i32 0>, i32 %306, i64 1, !dbg !30
+  %309 = insertelement <8 x i32> %308, i32 %307, i64 2, !dbg !30
+  tail call void @llvm.amdgcn.tensor.load.to.lds(<4 x i32> %305, <8 x i32> %309, <4 x i32> zeroinitializer, <4 x i32> zeroinitializer, <8 x i32> zeroinitializer, i32 0), !dbg !30
+  %310 = sdiv i32 %7, 2, !dbg !31
+  %isneg1 = icmp slt i32 %12, 0, !dbg !32
+  %311 = select i1 %isneg1, i32 65535, i32 0, !dbg !32
+  %312 = ptrtoint ptr addrspace(1) %2 to i64, !dbg !32
+  %313 = trunc i64 %312 to i32, !dbg !32
+  %314 = lshr i64 %312, 32, !dbg !32
+  %315 = trunc nuw i64 %314 to i32, !dbg !32
+  %316 = or i32 %315, -2147483648, !dbg !32
+  %317 = tail call i32 @llvm.fshl.i32(i32 %6, i32 %310, i32 16), !dbg !32
+  %318 = tail call i32 @llvm.amdgcn.workitem.id.x(), !dbg !34
+  %319 = and i32 %318, 31, !dbg !34
+  %320 = shl i32 %242, 5, !dbg !34
+  %321 = or disjoint i32 %319, %320, !dbg !34
+  %322 = lshr i32 %321, 3, !dbg !34
+  %323 = and i32 %322, 15, !dbg !34
+  tail call void @llvm.amdgcn.s.wait.tensorcnt(i16 0), !dbg !35
+  fence syncscope("workgroup") release, !dbg !36, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !36
+  fence syncscope("workgroup") acquire, !dbg !36, !mmra !37
+  %324 = and i32 %321, 127, !dbg !36
+  %325 = shl nuw nsw i32 %324, 3, !dbg !36
+  %326 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 1024), i32 %325, !dbg !36
+  %327 = load <4 x i16>, ptr addrspace(3) %326, align 8, !dbg !36
+  %328 = shufflevector <4 x i16> %327, <4 x i16> poison, <2 x i32> <i32 0, i32 1>, !dbg !36
+  %329 = zext <2 x i16> %328 to <2 x i32>, !dbg !36
+  %330 = shl nuw <2 x i32> %329, splat (i32 16), !dbg !36
+  %331 = shufflevector <4 x i16> %327, <4 x i16> poison, <2 x i32> <i32 2, i32 3>, !dbg !36
+  %332 = zext <2 x i16> %331 to <2 x i32>, !dbg !36
+  %333 = shl nuw <2 x i32> %332, splat (i32 16), !dbg !36
+  %334 = getelementptr inbounds nuw i8, ptr addrspace(3) @global_smem, i32 %325
+  %factor.op.mul = shl nuw nsw i64 %248, 1, !dbg !38
+  %invariant.op = sub nsw i32 %264, %268, !dbg !38
+  %335 = lshr exact i32 %320, 3
+  %336 = and i32 %335, 12
+  %337 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 1024), i32 %336
+  %338 = shl nuw nsw i32 %318, 2
+  %339 = and i32 %338, 12
+  %340 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 1024), i32 %339
+  %341 = sitofp i32 %7 to float
+  %342 = bitcast <2 x i32> %330 to <2 x float>
+  %343 = bitcast <2 x i32> %333 to <2 x float>
+  %344 = shl nuw nsw i32 %324, 1
+  %345 = getelementptr inbounds nuw i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 2048), i32 %344
+  %346 = insertelement <4 x i32> <i32 1, i32 0, i32 poison, i32 poison>, i32 %313, i64 2
+  %347 = insertelement <4 x i32> %346, i32 %316, i64 3
+  %348 = zext nneg i32 %311 to i64
+  %349 = shl nuw nsw i64 %348, 32
+  %350 = zext i32 %12 to i64
+  %351 = or disjoint i64 %349, %350
+  %352 = bitcast <4 x i32> %347 to <2 x i64>
+  %353 = extractelement <2 x i64> %352, i64 1
+  %354 = lshr i32 %317, 16
+  %355 = or disjoint i32 %354, %236
+  %356 = and i32 %310, 65535
+  %357 = shl i32 %317, 16
+  %358 = or disjoint i32 %357, %356
+  %359 = tail call i32 @llvm.smax.i32(i32 %358, i32 0)
+  %360 = and i32 %359, 65535
+  %361 = shl nuw nsw i32 %267, 6
+  %362 = zext nneg i32 %361 to i64
+  %363 = getelementptr i8, ptr addrspace(3) getelementptr inbounds nuw (i8, ptr addrspace(3) @global_smem, i32 2048), i32 %361
+  %invariant.op33 = sub nsw i32 %360, %361, !dbg !38
+  %364 = ptrtoint ptr addrspace(3) %363 to i32
+  %365 = and i32 %318, 7
+  %366 = icmp eq i32 %365, 0
+  %367 = insertelement <8 x i32> <i32 65536, i32 poison, i32 poison, i32 poison, i32 1, i32 poison, i32 poison, i32 0>, i32 %9, i64 5
+  %368 = insertelement <8 x i32> %367, i32 %230, i64 6
+  %369 = insertelement <8 x i32> <i32 0, i32 poison, i32 poison, i32 poison, i32 1, i32 poison, i32 poison, i32 0>, i32 %12, i64 5
+  %370 = insertelement <8 x i32> %369, i32 %311, i64 6
+  br label %371, !dbg !38
+
+371:                                              ; preds = %229, %606
+  %372 = phi i32 [ 0, %229 ], [ %381, %606 ]
+  %373 = or disjoint i32 %372, %23, !dbg !39
+  fence syncscope("workgroup") release, !dbg !41, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !41
+  fence syncscope("workgroup") acquire, !dbg !41, !mmra !37
+  %374 = load <4 x i16>, ptr addrspace(3) %334, align 8, !dbg !41
+  %375 = shufflevector <4 x i16> %374, <4 x i16> poison, <2 x i32> <i32 0, i32 1>, !dbg !41
+  %376 = zext <2 x i16> %375 to <2 x i32>, !dbg !41
+  %377 = shl nuw <2 x i32> %376, splat (i32 16), !dbg !41
+  %378 = shufflevector <4 x i16> %374, <4 x i16> poison, <2 x i32> <i32 2, i32 3>, !dbg !41
+  %379 = zext <2 x i16> %378 to <2 x i32>, !dbg !41
+  %380 = shl nuw <2 x i32> %379, splat (i32 16), !dbg !41
+  %381 = add nuw nsw i32 %372, 1, !dbg !42
+  %382 = add nuw i32 %373, 1, !dbg !44
+  %383 = sext i32 %382 to i64, !dbg !45
+  %.reass = mul i64 %factor.op.mul, %383
+  %384 = add i64 %.reass, %253, !dbg !45
+  %385 = sub i32 %6, %382, !dbg !45
+  %386 = tail call i32 @llvm.smax.i32(i32 %385, i32 0), !dbg !45
+  %387 = icmp slt i32 %382, 0, !dbg !45
+  %388 = select i1 %387, i32 0, i32 %386, !dbg !45
+  %389 = tail call i32 @llvm.fshl.i32(i32 %388, i32 %259, i32 16), !dbg !45
+  %390 = trunc i64 %384 to i32, !dbg !45
+  %391 = lshr i64 %384, 32, !dbg !45
+  %392 = trunc nuw i64 %391 to i32, !dbg !45
+  fence syncscope("workgroup") release, !dbg !45, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !45
+  fence syncscope("workgroup") acquire, !dbg !45, !mmra !37
+  %393 = shl i32 %389, 16, !dbg !45
+  %.reass32 = add i32 %393, %invariant.op
+  %394 = tail call i32 @llvm.smax.i32(i32 %.reass32, i32 0), !dbg !45
+  %395 = insertelement <4 x i32> %273, i32 %390, i64 2, !dbg !45
+  %396 = insertelement <4 x i32> %395, i32 %392, i64 3, !dbg !45
+  %397 = bitcast <4 x i32> %396 to <2 x i64>, !dbg !45
+  %398 = extractelement <2 x i64> %397, i64 1, !dbg !45
+  %399 = add i64 %398, %277, !dbg !45
+  %400 = insertelement <2 x i64> %397, i64 %399, i64 1, !dbg !45
+  %401 = bitcast <2 x i64> %400 to <4 x i32>, !dbg !45
+  %402 = shl i32 %394, 16, !dbg !45
+  %403 = lshr i32 %394, 16, !dbg !45
+  %404 = and i32 %389, -65536, !dbg !45
+  %405 = or disjoint i32 %403, %404, !dbg !45
+  %406 = lshr i32 %388, 16, !dbg !45
+  %407 = or disjoint i32 %406, 8388608, !dbg !45
+  %408 = insertelement <8 x i32> %368, i32 %402, i64 1, !dbg !45
+  %409 = insertelement <8 x i32> %408, i32 %405, i64 2, !dbg !45
+  %410 = insertelement <8 x i32> %409, i32 %407, i64 3, !dbg !45
+  tail call void @llvm.amdgcn.tensor.load.to.lds(<4 x i32> %401, <8 x i32> %410, <4 x i32> zeroinitializer, <4 x i32> zeroinitializer, <8 x i32> zeroinitializer, i32 0), !dbg !45
+  %411 = bitcast <2 x i32> %377 to <2 x float>, !dbg !47
+  %412 = fmul <2 x float> %411, %411, !dbg !47
+  %413 = bitcast <2 x i32> %380 to <2 x float>, !dbg !47
+  %414 = fmul <2 x float> %413, %413, !dbg !47
+  %415 = fadd <2 x float> %412, %414, !dbg !49
+  %416 = extractelement <2 x float> %415, i64 0, !dbg !49
+  %417 = extractelement <2 x float> %415, i64 1, !dbg !49
+  %418 = fadd float %416, %417, !dbg !50
+  %419 = tail call float @llvm.amdgcn.update.dpp.f32(float poison, float %418, i32 280, i32 15, i32 15, i1 true), !dbg !49
+  %420 = fadd float %418, %419, !dbg !50
+  %421 = tail call float @llvm.amdgcn.update.dpp.f32(float poison, float %420, i32 276, i32 15, i32 15, i1 true), !dbg !49
+  %422 = fadd float %420, %421, !dbg !50
+  %423 = tail call float @llvm.amdgcn.update.dpp.f32(float poison, float %422, i32 274, i32 15, i32 15, i1 true), !dbg !49
+  %424 = fadd float %422, %423, !dbg !50
+  %425 = tail call float @llvm.amdgcn.update.dpp.f32(float poison, float %424, i32 273, i32 15, i32 15, i1 true), !dbg !49
+  %426 = fadd float %424, %425, !dbg !50
+  %427 = bitcast float %426 to i32, !dbg !49
+  %428 = tail call i32 @llvm.amdgcn.permlanex16.i32(i32 poison, i32 %427, i32 -1, i32 -1, i1 true, i1 false), !dbg !49
+  %429 = bitcast i32 %428 to float, !dbg !49
+  %430 = fadd float %426, %429, !dbg !50
+  %431 = tail call float @llvm.amdgcn.readlane.f32(float %430, i32 31), !dbg !49
+  %432 = insertelement <1 x float> poison, float %431, i64 0, !dbg !49
+  store <1 x float> %432, ptr addrspace(3) %337, align 4, !dbg !49
+  fence syncscope("workgroup") release, !dbg !49, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !49
+  fence syncscope("workgroup") acquire, !dbg !49, !mmra !37
+  %433 = load <1 x float>, ptr addrspace(3) %340, align 4, !dbg !49
+  %434 = extractelement <1 x float> %433, i64 0, !dbg !49
+  %435 = bitcast float %434 to i32, !dbg !49
+  %436 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %435, i32 354, i32 15, i32 15, i1 true), !dbg !49
+  %437 = bitcast i32 %436 to float, !dbg !49
+  %438 = fadd float %434, %437, !dbg !50
+  %439 = bitcast float %438 to i32, !dbg !49
+  %440 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %439, i32 353, i32 15, i32 15, i1 true), !dbg !49
+  %441 = bitcast i32 %440 to float, !dbg !49
+  %442 = fadd float %438, %441, !dbg !50
+  %443 = fdiv float %442, %341, !dbg !51
+  %444 = fadd float %4, %443, !dbg !52
+  %445 = tail call float @llvm.amdgcn.rsq.f32(float %444), !dbg !53
+  %446 = insertelement <2 x float> poison, float %445, i64 0, !dbg !54
+  %447 = shufflevector <2 x float> %446, <2 x float> poison, <2 x i32> zeroinitializer, !dbg !54
+  %448 = fmul <2 x float> %447, %411, !dbg !54
+  %449 = fmul <2 x float> %447, %413, !dbg !54
+  %450 = fmul <2 x float> %448, %342, !dbg !54
+  %451 = extractelement <2 x float> %450, i64 0, !dbg !54
+  %452 = extractelement <2 x float> %450, i64 1, !dbg !54
+  %453 = fmul <2 x float> %449, %343, !dbg !54
+  %454 = extractelement <2 x float> %453, i64 0, !dbg !54
+  %455 = extractelement <2 x float> %453, i64 1, !dbg !54
+  %456 = tail call float @llvm.fabs.f32(float %451), !dbg !56
+  %457 = tail call float @llvm.fabs.f32(float %452), !dbg !56
+  %458 = tail call float @llvm.fabs.f32(float %454), !dbg !56
+  %459 = tail call float @llvm.fabs.f32(float %455), !dbg !56
+  %460 = tail call float @llvm.maxnum.f32(float %456, float %457), !dbg !59
+  %461 = tail call float @llvm.maxnum.f32(float %460, float %458), !dbg !59
+  %462 = tail call float @llvm.maxnum.f32(float %461, float %459), !dbg !59
+  %463 = bitcast float %462 to i32, !dbg !58
+  %464 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %463, i32 356, i32 15, i32 15, i1 true), !dbg !58
+  %465 = bitcast i32 %464 to float, !dbg !58
+  %466 = tail call float @llvm.maxnum.f32(float %462, float %465), !dbg !59
+  %467 = bitcast float %466 to i32, !dbg !58
+  %468 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %467, i32 354, i32 15, i32 15, i1 true), !dbg !58
+  %469 = bitcast i32 %468 to float, !dbg !58
+  %470 = tail call float @llvm.maxnum.f32(float %466, float %469), !dbg !59
+  %471 = bitcast float %470 to i32, !dbg !58
+  %472 = tail call i32 @llvm.amdgcn.update.dpp.i32(i32 poison, i32 %471, i32 353, i32 15, i32 15, i1 true), !dbg !58
+  %473 = bitcast i32 %472 to float, !dbg !58
+  %474 = tail call float @llvm.maxnum.f32(float %470, float %473), !dbg !59
+  %475 = bitcast float %474 to i32, !dbg !60
+  %476 = add i32 %475, 2097152, !dbg !61
+  %477 = and i32 %476, -8388608, !dbg !62
+  %478 = bitcast i32 %477 to float, !dbg !63
+  %479 = tail call noundef float @llvm.log2.f32(float %478), !dbg !64
+  %480 = tail call noundef float @llvm.floor.f32(float %479), !dbg !64
+  %481 = fadd float %480, -2.000000e+00, !dbg !64
+  %482 = tail call float @llvm.amdgcn.fmed3.f32(float %481, float -1.270000e+02, float 1.270000e+02), !dbg !65
+  %483 = fneg float %482, !dbg !67
+  %484 = tail call float @llvm.amdgcn.exp2.f32(float %483), !dbg !68
+  %485 = insertelement <2 x float> poison, float %484, i64 0, !dbg !69
+  %486 = shufflevector <2 x float> %485, <2 x float> poison, <2 x i32> zeroinitializer, !dbg !69
+  %487 = fmul <2 x float> %450, %486, !dbg !69
+  %488 = fmul <2 x float> %453, %486, !dbg !69
+  %bc10 = bitcast <2 x float> %487 to <2 x i32>, !dbg !70
+  %489 = extractelement <2 x i32> %bc10, i64 0, !dbg !70
+  %490 = extractelement <2 x i32> %bc10, i64 1, !dbg !70
+  %bc12 = bitcast <2 x float> %488 to <2 x i32>, !dbg !70
+  %491 = extractelement <2 x i32> %bc12, i64 0, !dbg !70
+  %492 = extractelement <2 x i32> %bc12, i64 1, !dbg !70
+  %493 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %487), !dbg !72
+  %494 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %488), !dbg !72
+  %495 = extractelement <2 x float> %493, i64 0, !dbg !76
+  %496 = fcmp ult float %495, 6.000000e+00, !dbg !74
+  %497 = extractelement <2 x float> %493, i64 1, !dbg !76
+  %498 = fcmp ult float %497, 6.000000e+00, !dbg !74
+  %499 = extractelement <2 x float> %494, i64 0, !dbg !76
+  %500 = fcmp ult float %499, 6.000000e+00, !dbg !74
+  %501 = extractelement <2 x float> %494, i64 1, !dbg !76
+  %502 = fcmp ult float %501, 6.000000e+00, !dbg !74
+  %503 = fcmp uge float %495, 1.000000e+00, !dbg !76
+  %504 = fcmp uge float %497, 1.000000e+00, !dbg !76
+  %505 = fcmp uge float %499, 1.000000e+00, !dbg !76
+  %506 = fcmp uge float %501, 1.000000e+00, !dbg !76
+  %507 = fadd <2 x float> %493, splat (float f0x4A800000), !dbg !81
+  %508 = fadd <2 x float> %494, splat (float f0x4A800000), !dbg !81
+  %509 = bitcast <2 x float> %507 to <8 x i8>, !dbg !84
+  %510 = extractelement <8 x i8> %509, i64 0, !dbg !84
+  %511 = extractelement <8 x i8> %509, i64 4, !dbg !84
+  %512 = bitcast <2 x float> %508 to <8 x i8>, !dbg !84
+  %513 = extractelement <8 x i8> %512, i64 0, !dbg !84
+  %514 = extractelement <8 x i8> %512, i64 4, !dbg !84
+  %515 = lshr i32 %489, 22, !dbg !85
+  %516 = lshr i32 %490, 22, !dbg !85
+  %517 = lshr i32 %491, 22, !dbg !85
+  %518 = lshr i32 %492, 22, !dbg !85
+  %519 = and i32 %515, 1, !dbg !86
+  %520 = and i32 %516, 1, !dbg !86
+  %521 = and i32 %517, 1, !dbg !86
+  %522 = and i32 %518, 1, !dbg !86
+  %523 = add i32 %489, 18874367, !dbg !87
+  %524 = add i32 %490, 18874367, !dbg !87
+  %525 = add i32 %491, 18874367, !dbg !87
+  %526 = add i32 %492, 18874367, !dbg !87
+  %527 = add i32 %523, %519, !dbg !88
+  %528 = add i32 %524, %520, !dbg !88
+  %529 = add i32 %525, %521, !dbg !88
+  %530 = add i32 %526, %522, !dbg !88
+  %531 = lshr i32 %527, 22, !dbg !89
+  %532 = lshr i32 %528, 22, !dbg !89
+  %533 = lshr i32 %529, 22, !dbg !89
+  %534 = lshr i32 %530, 22, !dbg !89
+  %535 = trunc i32 %531 to i8, !dbg !90
+  %536 = trunc i32 %532 to i8, !dbg !90
+  %537 = trunc i32 %533 to i8, !dbg !90
+  %538 = trunc i32 %534 to i8, !dbg !90
+  %539 = select i1 %496, i8 %535, i8 7, !dbg !91
+  %540 = select i1 %498, i8 %536, i8 7, !dbg !91
+  %541 = select i1 %500, i8 %537, i8 7, !dbg !91
+  %542 = select i1 %502, i8 %538, i8 7, !dbg !91
+  %543 = select i1 %503, i8 %539, i8 %510, !dbg !92
+  %544 = select i1 %504, i8 %540, i8 %511, !dbg !92
+  %545 = select i1 %505, i8 %541, i8 %513, !dbg !92
+  %546 = select i1 %506, i8 %542, i8 %514, !dbg !92
+  %547 = lshr i32 %489, 28, !dbg !93
+  %548 = lshr i32 %490, 28, !dbg !93
+  %549 = lshr i32 %491, 28, !dbg !93
+  %550 = lshr i32 %492, 28, !dbg !93
+  %551 = trunc nuw nsw i32 %547 to i8, !dbg !94
+  %552 = and i8 %551, 8, !dbg !94
+  %553 = trunc nuw nsw i32 %548 to i8, !dbg !94
+  %554 = and i8 %553, 8, !dbg !94
+  %555 = trunc nuw nsw i32 %549 to i8, !dbg !94
+  %556 = and i8 %555, 8, !dbg !94
+  %557 = trunc nuw nsw i32 %550 to i8, !dbg !94
+  %558 = and i8 %557, 8, !dbg !94
+  %559 = or i8 %543, %552, !dbg !95
+  %560 = or i8 %544, %554, !dbg !95
+  %561 = or i8 %545, %556, !dbg !95
+  %562 = or i8 %546, %558, !dbg !95
+  %563 = shl i8 %560, 4, !dbg !96
+  %564 = shl i8 %562, 4, !dbg !96
+  %565 = or i8 %559, %563, !dbg !97
+  %566 = or i8 %561, %564, !dbg !97
+  %567 = insertelement <2 x i8> poison, i8 %565, i64 0, !dbg !98
+  %568 = insertelement <2 x i8> %567, i8 %566, i64 1, !dbg !98
+  store <2 x i8> %568, ptr addrspace(3) %345, align 2, !dbg !98
+  %569 = sext i32 %373 to i64, !dbg !16
+  %570 = mul i64 %351, %569, !dbg !16
+  %571 = add i64 %570, %353, !dbg !16
+  %572 = insertelement <2 x i64> %352, i64 %571, i64 1, !dbg !16
+  %573 = bitcast <2 x i64> %572 to <4 x i32>, !dbg !16
+  %574 = sub i32 %355, %373, !dbg !16
+  %575 = tail call i32 @llvm.smax.i32(i32 %574, i32 0), !dbg !16
+  %576 = select i1 %257, i32 0, i32 %575, !dbg !16
+  %577 = tail call i32 @llvm.fshl.i32(i32 %576, i32 %359, i32 16), !dbg !16
+  %578 = trunc i64 %571 to i32, !dbg !16
+  fence syncscope("workgroup") release, !dbg !16, !mmra !37
+  tail call void @llvm.amdgcn.s.barrier(), !dbg !16
+  fence syncscope("workgroup") acquire, !dbg !16, !mmra !37
+  %579 = shl i32 %577, 16, !dbg !16
+  %.reass34 = add i32 %579, %invariant.op33
+  %580 = tail call i32 @llvm.smax.i32(i32 %.reass34, i32 0), !dbg !16
+  %581 = insertelement <4 x i32> %573, i32 %364, i64 1, !dbg !16
+  %582 = insertelement <4 x i32> %581, i32 %578, i64 2, !dbg !16
+  %583 = shufflevector <4 x i32> %582, <4 x i32> %573, <4 x i32> <i32 0, i32 1, i32 2, i32 7>, !dbg !16
+  %584 = bitcast <4 x i32> %583 to <2 x i64>, !dbg !16
+  %585 = extractelement <2 x i64> %584, i64 1, !dbg !16
+  %586 = add i64 %585, %362, !dbg !16
+  %587 = insertelement <2 x i64> %584, i64 %586, i64 1, !dbg !16
+  %588 = bitcast <2 x i64> %587 to <4 x i32>, !dbg !16
+  %589 = shl i32 %580, 16, !dbg !16
+  %590 = lshr i32 %580, 16, !dbg !16
+  %591 = and i32 %577, -65536, !dbg !16
+  %592 = or disjoint i32 %590, %591, !dbg !16
+  %593 = lshr i32 %576, 16, !dbg !16
+  %594 = or disjoint i32 %593, 4194304, !dbg !16
+  %595 = insertelement <8 x i32> %370, i32 %589, i64 1, !dbg !16
+  %596 = insertelement <8 x i32> %595, i32 %592, i64 2, !dbg !16
+  %597 = insertelement <8 x i32> %596, i32 %594, i64 3, !dbg !16
+  tail call void @llvm.amdgcn.tensor.store.from.lds(<4 x i32> %588, <8 x i32> %597, <4 x i32> zeroinitializer, <4 x i32> zeroinitializer, <8 x i32> zeroinitializer, i32 0), !dbg !16
+  br i1 %366, label %598, label %606, !dbg !100
+
+598:                                              ; preds = %371
+  %599 = mul i32 %373, %13, !dbg !40
+  %600 = add i32 %599, %323, !dbg !40
+  %601 = sext i32 %600 to i64
+  %602 = getelementptr i8, ptr addrspace(1) %3, i64 %601
+  %603 = fptoui float %482 to i8
+  %604 = add i8 %603, 127
+  %605 = insertelement <1 x i8> poison, i8 %604, i64 0
+  store <1 x i8> %605, ptr addrspace(1) %602, align 1, !dbg !100
+  br label %606, !dbg !100
+
+606:                                              ; preds = %598, %371
+  tail call void @llvm.amdgcn.s.wait.tensorcnt(i16 0), !dbg !101
+  %exitcond.not = icmp eq i32 %381, 7, !dbg !38
+  br i1 %exitcond.not, label %.loopexit.loopexit.peel.begin, label %371, !dbg !38, !llvm.loop !130
+}
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef i32 @llvm.amdgcn.wave.id() #1
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef i32 @llvm.amdgcn.workgroup.id.x() #1
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.smax.i32(i32, i32) #2
+
+; Function Attrs: convergent mustprogress nocallback nofree nounwind willreturn memory(argmem: readwrite, inaccessiblemem: readwrite)
+declare void @llvm.amdgcn.tensor.load.to.lds(<4 x i32>, <8 x i32>, <4 x i32>, <4 x i32>, <8 x i32>, i32 immarg) #3
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 0, 1024) i32 @llvm.amdgcn.workitem.id.x() #1
+
+; Function Attrs: mustprogress nocallback nofree nounwind willreturn memory(inaccessiblemem: readwrite)
+declare void @llvm.amdgcn.s.wait.tensorcnt(i16 immarg) #4
+
+; Function Attrs: convergent mustprogress nocallback nofree nounwind willreturn
+declare void @llvm.amdgcn.s.barrier() #5
+
+; Function Attrs: convergent mustprogress nocallback nofree nounwind willreturn memory(none)
+declare float @llvm.amdgcn.update.dpp.f32(float, float, i32 immarg, i32 immarg, i32 immarg, i1 immarg) #6
+
+; Function Attrs: convergent mustprogress nocallback nofree nounwind willreturn memory(none)
+declare i32 @llvm.amdgcn.permlanex16.i32(i32, i32, i32, i32, i1 immarg, i1 immarg) #6
+
+; Function Attrs: convergent mustprogress nocallback nofree nounwind willreturn memory(none)
+declare i32 @llvm.amdgcn.update.dpp.i32(i32, i32, i32 immarg, i32 immarg, i32 immarg, i1 immarg) #6
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.amdgcn.rsq.f32(float) #2
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.fabs.f32(float) #2
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.maxnum.f32(float, float) #2
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.amdgcn.fmed3.f32(float, float, float) #2
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.amdgcn.exp2.f32(float) #2
+
+; Function Attrs: convergent mustprogress nocallback nofree nounwind willreturn memory(argmem: readwrite, inaccessiblemem: readwrite)
+declare void @llvm.amdgcn.tensor.store.from.lds(<4 x i32>, <8 x i32>, <4 x i32>, <4 x i32>, <8 x i32>, i32 immarg) #3
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.floor.f32(float) #2
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.log2.f32(float) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.fshl.i32(i32, i32, i32) #7
+
+; Function Attrs: convergent nocallback nofree nounwind willreturn memory(none)
+declare float @llvm.amdgcn.readlane.f32(float, i32) #8
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x float> @llvm.fabs.v2f32(<2 x float>) #7
+
+attributes #0 = { norecurse nounwind "amdgpu-cluster-dims"="1,1,1" "amdgpu-expert-scheduling-mode"="true" "amdgpu-flat-work-group-size"="1,128" "amdgpu-no-cluster-id-x" "amdgpu-no-cluster-id-y" "amdgpu-no-cluster-id-z" "amdgpu-no-completion-action" "amdgpu-no-default-queue" "amdgpu-no-dispatch-id" "amdgpu-no-dispatch-ptr" "amdgpu-no-flat-scratch-init" "amdgpu-no-heap-ptr" "amdgpu-no-hostcall-ptr" "amdgpu-no-implicitarg-ptr" "amdgpu-no-lds-kernel-id" "amdgpu-no-multigrid-sync-arg" "amdgpu-no-queue-ptr" "amdgpu-no-workitem-id-x" "amdgpu-no-workitem-id-y" "amdgpu-no-workitem-id-z" "amdgpu-no-wwm" "amdgpu-sched-strategy"="coexec" "denormal-fp-math-f32"="ieee" "uniform-work-group-size" }
+attributes #1 = { mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #2 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #3 = { convergent mustprogress nocallback nofree nounwind willreturn memory(argmem: readwrite, inaccessiblemem: readwrite) }
+attributes #4 = { mustprogress nocallback nofree nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #5 = { convergent mustprogress nocallback nofree nounwind willreturn }
+attributes #6 = { convergent mustprogress nocallback nofree nounwind willreturn memory(none) }
+attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #8 = { convergent nocallback nofree nounwind willreturn memory(none) }
+
+!llvm.dbg.cu = !{!14}
+!llvm.module.flags = !{!103, !104, !105, !126}
+
+!0 = !DIFile(filename: "fused_mxfp4_quant.py", directory: "/root/KernelExtract/aiter/aiter/ops/triton/_gluon_kernels/gfx1250/quant")
+!1 = !DIBasicType(name: "float", size: 32, encoding: DW_ATE_float)
+!7 = !DIBasicType(name: "unknown_type", encoding: DW_ATE_signed)
+!8 = !DIDerivedType(tag: DW_TAG_pointer_type, name: "pointer", baseType: !7, size: 64, dwarfAddressSpace: 1)
+!9 = !DIBasicType(name: "int", size: 8, encoding: DW_ATE_signed)
+!10 = !DIDerivedType(tag: DW_TAG_pointer_type, name: "pointer", baseType: !9, size: 64, dwarfAddressSpace: 1)
+!11 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
+!12 = !{null, !8, !8, !10, !10, !1, !1, !11, !11, !11, !11, !11, !11, !11, !11, !11, !11, !11, !8, !8}
+!13 = !DISubroutineType(cc: DW_CC_normal, types: !12)
+!14 = distinct !DICompileUnit(language: DW_LANG_C, file: !0, producer: "triton", isOptimized: true, runtimeVersion: 0, emissionKind: LineTablesOnly)
+!15 = distinct !DISubprogram(name: "_gluon_fused_rms_mxfp4_quant_kernel_BLOCK_SIZE_M_1_BLOCK_SIZE_N_512_BLOCK_SIZE_N2_1_MXFP4_QUANT_BLOCK_SIZE_32_HAS_SECOND_INPUT_0_FIRST_INPUT_RES_0_FIRST_INPUT_OUT_0_SCALE_N_16_SCALE_M_PAD_1_SCALE_N_PAD_16_SHUFFLE_0_SHUFFLE_PAD_0_EVEN_M_N_1_ROWS_PER_CTA_8", linkageName: "_gluon_fused_rms_mxfp4_quant_kernel_BLOCK_SIZE_M_1_BLOCK_SIZE_N_512_BLOCK_SIZE_N2_1_MXFP4_QUANT_BLOCK_SIZE_32_HAS_SECOND_INPUT_0_FIRST_INPUT_RES_0_FIRST_INPUT_OUT_0_SCALE_N_16_SCALE_M_PAD_1_SCALE_N_PAD_16_SHUFFLE_0_SHUFFLE_PAD_0_EVEN_M_N_1_ROWS_PER_CTA_8", scope: !0, file: !0, line: 161, type: !13, scopeLine: 161, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !14)
+!16 = !DILocation(line: 441, column: 9, scope: !15)
+!17 = !DILocation(line: 201, column: 17, scope: !15)
+!18 = distinct !DILexicalBlockFile(scope: !15, file: !0, discriminator: 0)
+!19 = !DILocation(line: 203, column: 17, scope: !18)
+!20 = !DIFile(filename: "standard.py", directory: "/root/KernelExtract/triton/python/triton/language")
+!21 = distinct !DILexicalBlockFile(scope: !15, file: !20, discriminator: 0)
+!22 = !DILocation(line: 44, column: 13, scope: !21, inlinedAt: !19)
+!23 = !DILocation(line: 44, column: 12, scope: !21, inlinedAt: !19)
+!24 = !DILocation(line: 204, column: 16, scope: !15)
+!25 = !DILocation(line: 229, column: 16, scope: !15)
+!26 = !DILocation(line: 236, column: 16, scope: !15)
+!28 = !DILocation(line: 308, column: 8, scope: !15)
+!29 = !DILocation(line: 332, column: 5, scope: !15)
+!30 = !DILocation(line: 335, column: 5, scope: !15)
+!31 = !DILocation(line: 341, column: 13, scope: !15)
+!32 = !DILocation(line: 339, column: 22, scope: !15)
+!34 = !DILocation(line: 363, column: 17, scope: !15)
+!35 = !DILocation(line: 364, column: 5, scope: !15)
+!36 = !DILocation(line: 366, column: 10, scope: !15)
+!37 = !{!"amdgpu-synchronize-as", !"local"}
+!38 = !DILocation(line: 371, column: 5, scope: !15)
+!39 = !DILocation(line: 372, column: 19, scope: !15)
+!40 = !DILocation(line: 398, column: 17, scope: !15)
+!41 = !DILocation(line: 411, column: 14, scope: !15)
+!42 = !DILocation(line: 416, column: 12, scope: !15)
+!44 = !DILocation(line: 417, column: 54, scope: !15)
+!45 = !DILocation(line: 417, column: 13, scope: !15)
+!46 = !DILocation(line: 426, column: 17, scope: !18)
+!47 = !DILocation(line: 15, column: 16, scope: !18, inlinedAt: !46)
+!48 = !DILocation(line: 16, column: 16, scope: !18, inlinedAt: !46)
+!49 = !DILocation(line: 358, column: 12, scope: !21, inlinedAt: !48)
+!50 = !DILocation(line: 331, column: 12, scope: !21, inlinedAt: !49)
+!51 = !DILocation(line: 17, column: 34, scope: !18, inlinedAt: !46)
+!52 = !DILocation(line: 17, column: 33, scope: !18, inlinedAt: !46)
+!53 = !DILocation(line: 17, column: 19, scope: !18, inlinedAt: !46)
+!54 = !DILocation(line: 19, column: 20, scope: !18, inlinedAt: !46)
+!55 = !DILocation(line: 432, column: 29, scope: !18)
+!56 = !DILocation(line: 51, column: 19, scope: !18, inlinedAt: !55)
+!57 = !DILocation(line: 51, column: 12, scope: !18, inlinedAt: !55)
+!58 = !DILocation(line: 228, column: 17, scope: !21, inlinedAt: !57)
+!59 = !DILocation(line: 176, column: 12, scope: !21, inlinedAt: !58)
+!60 = !DILocation(line: 52, column: 12, scope: !18, inlinedAt: !55)
+!61 = !DILocation(line: 53, column: 13, scope: !18, inlinedAt: !55)
+!62 = !DILocation(line: 53, column: 12, scope: !18, inlinedAt: !55)
+!63 = !DILocation(line: 54, column: 12, scope: !18, inlinedAt: !55)
+!64 = !DILocation(line: 55, column: 27, scope: !18, inlinedAt: !55)
+!65 = !DILocation(line: 56, column: 27, scope: !18, inlinedAt: !55)
+!67 = !DILocation(line: 61, column: 27, scope: !18, inlinedAt: !55)
+!68 = !DILocation(line: 61, column: 19, scope: !18, inlinedAt: !55)
+!69 = !DILocation(line: 64, column: 10, scope: !18, inlinedAt: !55)
+!70 = !DILocation(line: 77, column: 10, scope: !18, inlinedAt: !55)
+!72 = !DILocation(line: 82, column: 10, scope: !18, inlinedAt: !55)
+!74 = !DILocation(line: 85, column: 21, scope: !18, inlinedAt: !55)
+!76 = !DILocation(line: 86, column: 44, scope: !18, inlinedAt: !55)
+!81 = !DILocation(line: 96, column: 18, scope: !18, inlinedAt: !55)
+!84 = !DILocation(line: 99, column: 18, scope: !18, inlinedAt: !55)
+!85 = !DILocation(line: 104, column: 17, scope: !18, inlinedAt: !55)
+!86 = !DILocation(line: 104, column: 16, scope: !18, inlinedAt: !55)
+!87 = !DILocation(line: 107, column: 5, scope: !18, inlinedAt: !55)
+!88 = !DILocation(line: 109, column: 5, scope: !18, inlinedAt: !55)
+!89 = !DILocation(line: 111, column: 16, scope: !18, inlinedAt: !55)
+!90 = !DILocation(line: 112, column: 16, scope: !18, inlinedAt: !55)
+!91 = !DILocation(line: 116, column: 18, scope: !18, inlinedAt: !55)
+!92 = !DILocation(line: 117, column: 18, scope: !18, inlinedAt: !55)
+!93 = !DILocation(line: 119, column: 15, scope: !18, inlinedAt: !55)
+!94 = !DILocation(line: 120, column: 15, scope: !18, inlinedAt: !55)
+!95 = !DILocation(line: 121, column: 18, scope: !18, inlinedAt: !55)
+!96 = !DILocation(line: 126, column: 22, scope: !18, inlinedAt: !55)
+!97 = !DILocation(line: 126, column: 13, scope: !18, inlinedAt: !55)
+!98 = !DILocation(line: 440, column: 9, scope: !15)
+!100 = !DILocation(line: 442, column: 9, scope: !15)
+!101 = !DILocation(line: 448, column: 9, scope: !15)
+!102 = !DILocation(line: 330, column: 9, scope: !15)
+!103 = !{i32 2, !"Debug Info Version", i32 3}
+!104 = !{i32 1, !"amdhsa_code_object_version", i32 500}
+!105 = !{i32 1, !"wchar_size", i32 4}
+!126 = !{i32 8, !"PIC Level", i32 0}
+!129 = !{!"llvm.loop.peeled.count", i32 1}
+!130 = distinct !{!130, !129}

@@ -1,865 +1,2125 @@
 {
   "source_manifest": "aiter_model_manifest.json",
   "target_arch": "gfx1250",
-  "triton_commit": "fd91c147ef635b9e86b87e9cf073448cf87d769d",
-  "generated_at": "2026-11-06T00:14:50.437064+00:00",
+  "triton_version": "3.9.0",
+  "source_commit": "unknown",
+  "generated_at": "2026-12-02T01:57:10.663517+00:00",
   "kernels": [
     {
-      "filename": null,
-      "label": "deepseek-r1_gemm_0",
+      "filename": "llama3_405b_gemm_0.llir",
+      "label": "Llama3 405B_gemm_0",
       "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 1536 --N 7168 --K 18432",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 106496 16384",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
       "shapes": {
-        "M": 1536,
-        "N": 7168,
-        "K": 18432,
-        "dtype": "fp4"
+        "N": 106496,
+        "K": 16384,
+        "TP_dim": "N"
       },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_405b_gemm_1.llir",
+      "label": "Llama3 405B_gemm_1",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 16384 53248",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 16384,
+        "K": 53248,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
     },
     {
       "filename": null,
-      "label": "deepseek-r1_gemm_1",
+      "label": "Llama3 405B_gemm_2",
       "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 4096 -N 36864 -K 7168 --scale_preshuffled -BK 256",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 18432 16384",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
       "shapes": {
-        "M": 4096,
+        "N": 18432,
+        "K": 16384,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_405b_gemm_0.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama3 405B_gemm_3",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 16384 16384",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 16384,
+        "K": 16384,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_405b_gemm_0.llir"
+    },
+    {
+      "filename": "llama3_405b_gemm_4.llir",
+      "label": "Llama3 405B_gemm_4",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 106496 16384",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 106496,
+        "K": 16384,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_405b_gemm_5.llir",
+      "label": "Llama3 405B_gemm_5",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 16384 53248",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 16384,
+        "K": 53248,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "Llama3 405B_gemm_6",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 18432 16384",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 18432,
+        "K": 16384,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_405b_gemm_4.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama3 405B_gemm_7",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 16384 16384",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 16384,
+        "K": 16384,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_405b_gemm_4.llir"
+    },
+    {
+      "filename": "llama3_405b_normalization_8.llir",
+      "label": "Llama3 405B_normalization_8",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 16384",
+      "source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "shapes": {
+        "N": 16384
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_405b_normalization_9.llir",
+      "label": "Llama3 405B_normalization_9",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 16384 --quant mxfp4",
+      "source": "aiter/ops/triton/normalization/",
+      "shapes": {
+        "N": 16384
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_405b_rope_10.llir",
+      "label": "Llama3 405B_rope_10",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 128 -D 128 -Q 16 --two_inputs true --rotate_style neox",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 128,
+        "num_kv_heads": 8,
+        "head_dim": 128,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "neox"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_405b_attention_11.llir",
+      "label": "Llama3 405B_attention_11",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 128 -hk 8 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "hq": 128,
+        "hkv": 8,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "success",
+      "additional_files": [
+        "llama3_405b_attention_11_helper1.llir",
+        "llama3_405b_attention_11_helper2.llir",
+        "llama3_405b_attention_11_helper3.llir",
+        "llama3_405b_attention_11_helper5.llir",
+        "llama3_405b_attention_11_helper6.llir"
+      ],
+      "deduplicated_helpers": [
+        {
+          "original": "llama3_405b_attention_11_helper4.llir",
+          "deduplicated_to": "aiter/llama3_405b_attention_11_helper3.llir"
+        },
+        {
+          "original": "llama3_405b_attention_11_helper7.llir",
+          "deduplicated_to": "aiter/llama3_405b_attention_11_helper5.llir"
+        }
+      ]
+    },
+    {
+      "filename": "llama3_405b_attention_12.llir",
+      "label": "Llama3 405B_attention_12",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention -b 1 -hq 128 -hk 8 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/",
+      "shapes": {
+        "hq": 128,
+        "hkv": 8,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_70b_gemm_0.llir",
+      "label": "Llama3 70B_gemm_0",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 57344 8192",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 57344,
+        "K": 8192,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_70b_gemm_1.llir",
+      "label": "Llama3 70B_gemm_1",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 8192 28672",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 8192,
+        "K": 28672,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "Llama3 70B_gemm_2",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 10240 8192",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 10240,
+        "K": 8192,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_70b_gemm_0.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama3 70B_gemm_3",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 8192 8192",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 8192,
+        "K": 8192,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_70b_gemm_0.llir"
+    },
+    {
+      "filename": "llama3_70b_gemm_4.llir",
+      "label": "Llama3 70B_gemm_4",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 57344 8192",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 57344,
+        "K": 8192,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_70b_gemm_5.llir",
+      "label": "Llama3 70B_gemm_5",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 8192 28672",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 8192,
+        "K": 28672,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "Llama3 70B_gemm_6",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 10240 8192",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 10240,
+        "K": 8192,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_70b_gemm_4.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama3 70B_gemm_7",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 8192 8192",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 8192,
+        "K": 8192,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_70b_gemm_4.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama3 70B_normalization_8",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 8192",
+      "source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "shapes": {
+        "N": 8192
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_normalization_20.llir"
+    },
+    {
+      "filename": "llama3_70b_normalization_9.llir",
+      "label": "Llama3 70B_normalization_9",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 8192 --quant mxfp4",
+      "source": "aiter/ops/triton/normalization/",
+      "shapes": {
+        "N": 8192
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_70b_rope_10.llir",
+      "label": "Llama3 70B_rope_10",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 64 -D 128 -Q 8 --two_inputs true --rotate_style neox",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 64,
+        "num_kv_heads": 8,
+        "head_dim": 128,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "neox"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_70b_attention_11.llir",
+      "label": "Llama3 70B_attention_11",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 64 -hk 8 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "hq": 64,
+        "hkv": 8,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "success",
+      "additional_files": [
+        "llama3_70b_attention_11_helper1.llir",
+        "llama3_70b_attention_11_helper2.llir",
+        "llama3_70b_attention_11_helper3.llir",
+        "llama3_70b_attention_11_helper4.llir",
+        "llama3_70b_attention_11_helper5.llir"
+      ],
+      "deduplicated_helpers": [
+        {
+          "original": "llama3_70b_attention_11_helper6.llir",
+          "deduplicated_to": "aiter/llama3_70b_attention_11_helper3.llir"
+        }
+      ]
+    },
+    {
+      "filename": "llama3_70b_attention_12.llir",
+      "label": "Llama3 70B_attention_12",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention -b 1 -hq 64 -hk 8 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/",
+      "shapes": {
+        "hq": 64,
+        "hkv": 8,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_8b_gemm_0.llir",
+      "label": "Llama3 8B_gemm_0",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 28672 4096",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 28672,
+        "K": 4096,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_8b_gemm_1.llir",
+      "label": "Llama3 8B_gemm_1",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 4096 14336",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 4096,
+        "K": 14336,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "Llama3 8B_gemm_2",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 6144 4096",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 6144,
+        "K": 4096,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_8b_gemm_0.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama3 8B_gemm_3",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 4096 4096",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 4096,
+        "K": 4096,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_8b_gemm_0.llir"
+    },
+    {
+      "filename": "llama3_8b_gemm_4.llir",
+      "label": "Llama3 8B_gemm_4",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 28672 4096",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 28672,
+        "K": 4096,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_8b_gemm_5.llir",
+      "label": "Llama3 8B_gemm_5",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 4096 14336",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 4096,
+        "K": 14336,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "Llama3 8B_gemm_6",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 6144 4096",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 6144,
+        "K": 4096,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_8b_gemm_4.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama3 8B_gemm_7",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 4096 4096",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 4096,
+        "K": 4096,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_8b_gemm_4.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama3 8B_normalization_8",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 4096",
+      "source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "shapes": {
+        "N": 4096
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/gpt-oss_120b_normalization_4.llir"
+    },
+    {
+      "filename": "llama3_8b_normalization_9.llir",
+      "label": "Llama3 8B_normalization_9",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 4096 --quant mxfp4",
+      "source": "aiter/ops/triton/normalization/",
+      "shapes": {
+        "N": 4096
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_8b_rope_10.llir",
+      "label": "Llama3 8B_rope_10",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 32 -D 128 -Q 4 --two_inputs true --rotate_style neox",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 32,
+        "num_kv_heads": 8,
+        "head_dim": 128,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "neox"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama3_8b_attention_11.llir",
+      "label": "Llama3 8B_attention_11",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 32 -hk 8 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "hq": 32,
+        "hkv": 8,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "success",
+      "additional_files": [
+        "llama3_8b_attention_11_helper1.llir",
+        "llama3_8b_attention_11_helper2.llir",
+        "llama3_8b_attention_11_helper3.llir",
+        "llama3_8b_attention_11_helper5.llir",
+        "llama3_8b_attention_11_helper6.llir"
+      ],
+      "deduplicated_helpers": [
+        {
+          "original": "llama3_8b_attention_11_helper7.llir",
+          "deduplicated_to": "aiter/llama3_8b_attention_11.llir"
+        },
+        {
+          "original": "llama3_8b_attention_11_helper4.llir",
+          "deduplicated_to": "aiter/llama3_8b_attention_11_helper2.llir"
+        }
+      ]
+    },
+    {
+      "filename": "llama3_8b_attention_12.llir",
+      "label": "Llama3 8B_attention_12",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention -b 1 -hq 32 -hk 8 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/",
+      "shapes": {
+        "hq": 32,
+        "hkv": 8,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "gpt-oss_120b_gemm_0.llir",
+      "label": "GPT-OSS 120B_gemm_0",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1 128 2880",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "N": 128,
+        "K": 2880,
+        "TP_dim": null
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "gpt-oss_120b_gemm_1.llir",
+      "label": "GPT-OSS 120B_gemm_1",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1 5120 2880",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "N": 5120,
+        "K": 2880,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "gpt-oss_120b_gemm_2.llir",
+      "label": "GPT-OSS 120B_gemm_2",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1 2880 4096",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "N": 2880,
+        "K": 4096,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "GPT-OSS 120B_moe_3",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w4",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "E": 128,
+        "Dim1": 2880,
+        "Dim2": 5760,
+        "TopK": 4
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_19.llir"
+    },
+    {
+      "filename": "gpt-oss_120b_normalization_4.llir",
+      "label": "GPT-OSS 120B_normalization_4",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 2880",
+      "source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "shapes": {
+        "N": 2880
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "gpt-oss_120b_normalization_5.llir",
+      "label": "GPT-OSS 120B_normalization_5",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 2880 --quant mxfp4",
+      "source": "aiter/ops/triton/normalization/",
+      "shapes": {
+        "N": 2880
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "gpt-oss_120b_rope_6.llir",
+      "label": "GPT-OSS 120B_rope_6",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 64 -D 64 -Q 8 --two_inputs true --rotate_style neox",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 64,
+        "num_kv_heads": 8,
+        "head_dim": 64,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "neox"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "gpt-oss_120b_attention_7.llir",
+      "label": "GPT-OSS 120B_attention_7",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 64 -hk 8 -d 64 -dv 64 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "hq": 64,
+        "hkv": 8,
+        "dqk": 64,
+        "dv": 64,
+        "sink": true,
+        "sliding_window_left": 128
+      },
+      "status": "success",
+      "additional_files": [
+        "gpt-oss_120b_attention_7_helper1.llir",
+        "gpt-oss_120b_attention_7_helper2.llir",
+        "gpt-oss_120b_attention_7_helper3.llir",
+        "gpt-oss_120b_attention_7_helper4.llir",
+        "gpt-oss_120b_attention_7_helper5.llir"
+      ]
+    },
+    {
+      "filename": "gpt-oss_120b_attention_8.llir",
+      "label": "GPT-OSS 120B_attention_8",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention -b 1 -hq 64 -hk 8 -d 64 -dv 64 -sq 4096",
+      "source": "aiter/ops/triton/attention/",
+      "shapes": {
+        "hq": 64,
+        "hkv": 8,
+        "dqk": 64,
+        "dv": 64,
+        "sliding_window": 128
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_gemm_0.llir",
+      "label": "DeepSeek-R1_gemm_0",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 36864 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
         "N": 36864,
         "K": 7168,
-        "dtype": "mxfp4"
+        "TP_dim": "N"
       },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
     },
     {
-      "filename": null,
-      "label": "deepseek-v3_gemm_0",
+      "filename": "deepseek-r1_gemm_1.llir",
+      "label": "DeepSeek-R1_gemm_1",
       "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 64 --N 7168 --K 4096",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 7168 18432",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
       "shapes": {
-        "M": 64,
         "N": 7168,
-        "K": 4096,
-        "dtype": "fp8"
+        "K": 18432,
+        "TP_dim": "K"
       },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
     },
     {
-      "filename": null,
-      "label": "deepseek-v4_gemm_0",
+      "filename": "deepseek-r1_gemm_2.llir",
+      "label": "DeepSeek-R1_gemm_2",
       "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 512 -N 32768 -K 1024 --scale_preshuffled -BK 256",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 4096 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
       "shapes": {
-        "M": 512,
+        "N": 4096,
+        "K": 7168,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_gemm_3.llir",
+      "label": "DeepSeek-R1_gemm_3",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 7168 2048",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 7168,
+        "K": 2048,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_gemm_4.llir",
+      "label": "DeepSeek-R1_gemm_4",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 2112,
+        "K": 7168,
+        "TP_dim": null
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_gemm_5.llir",
+      "label": "DeepSeek-R1_gemm_5",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 24576 1536",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 24576,
+        "K": 1536,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_gemm_6.llir",
+      "label": "DeepSeek-R1_gemm_6",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 32768 512",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
         "N": 32768,
-        "K": 1024,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4_gemm_1",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 2048 -N 16384 -K 1536 --scale_preshuffled -BK 256",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 2048,
-        "N": 16384,
-        "K": 1536,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4_gemm_2",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 16384 -N 2048 -K 7168 --scale_preshuffled -BK 256",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 16384,
-        "N": 2048,
-        "K": 7168,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_0",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 18 --N 384 --K 5120",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 18,
-        "N": 384,
-        "K": 5120,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_1",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 36 --N 384 --K 5120",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 36,
-        "N": 384,
-        "K": 5120,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_2",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 512 --N 32 --K 5120",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 512,
-        "N": 32,
-        "K": 5120,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_3",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 768 --N 512 --K 5120",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 768,
-        "N": 512,
-        "K": 5120,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_4",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 3072 --N 512 --K 5120",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 3072,
-        "N": 512,
-        "K": 5120,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_5",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 5120 --N 512 --K 5120",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 5120,
-        "N": 512,
-        "K": 5120,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": "deepseek_v4_1_batched_gemm_6.llir",
-      "label": "deepseek-v4.1_batched_gemm_6",
-      "op_type": "batched_gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 1 -N 1024 -K 4096 --scale_preshuffled -BK 128 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 1,
-        "N": 1024,
-        "K": 4096,
-        "B": 8,
-        "dtype": "mxfp8"
-      },
-      "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
-      "additional_files": []
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_7",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 5 -N 1792 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 5,
-        "N": 1792,
-        "K": 5120,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "aiter/deepseek_v4_1_gemm_10.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_8",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 15 -N 1792 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 15,
-        "N": 1792,
-        "K": 5120,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "aiter/deepseek_v4_1_gemm_10.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_9",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 20 -N 4608 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 20,
-        "N": 4608,
-        "K": 5120,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "aiter/deepseek_v4_1_gemm_10.llir"
-    },
-    {
-      "filename": "deepseek_v4_1_gemm_10.llir",
-      "label": "deepseek-v4.1_gemm_10",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 64 -N 1536 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 64,
-        "N": 1536,
-        "K": 5120,
-        "dtype": "mxfp8"
-      },
-      "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
-      "additional_files": []
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_11",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 200 -N 4608 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 200,
-        "N": 4608,
-        "K": 5120,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "aiter/deepseek_v4_1_gemm_10.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_12",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 320 -N 5120 -K 2304 --scale_preshuffled -BK 256",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 320,
-        "N": 5120,
-        "K": 2304,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_gemm_13",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 1024 -N 8192 -K 1280 --scale_preshuffled -BK 256",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 1024,
-        "N": 8192,
-        "K": 1280,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_moe_14",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 8,
-        "N": 5120,
-        "K": 2304,
-        "dtype": "bfloat16",
-        "expert": 96,
-        "topk": -1,
-        "model_dim": 5120,
-        "inter_dim": 2304,
-        "q_dtype_a": "float4_e2m1fn_x2",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_moe_15",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 16,
-        "N": 5120,
-        "K": 576,
-        "dtype": "bfloat16",
-        "expert": 384,
-        "topk": 6,
-        "model_dim": 5120,
-        "inter_dim": 576,
-        "q_dtype_a": "float4_e2m1fn_x2",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_moe_16",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 2048,
-        "N": 5120,
-        "K": 2304,
-        "dtype": "bfloat16",
-        "expert": 96,
-        "topk": -1,
-        "model_dim": 5120,
-        "inter_dim": 2304,
-        "q_dtype_a": "float4_e2m1fn_x2",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_moe_17",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 4096,
-        "N": 5120,
-        "K": 576,
-        "dtype": "bfloat16",
-        "expert": 384,
-        "topk": 6,
-        "model_dim": 5120,
-        "inter_dim": 576,
-        "q_dtype_a": "float8_e4m3fn",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.77 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "deepseek-v4.1_moe_18",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 16384,
-        "N": 5120,
-        "K": 2304,
-        "dtype": "bfloat16",
-        "expert": 96,
-        "topk": -1,
-        "model_dim": 5120,
-        "inter_dim": 2304,
-        "q_dtype_a": "float4_e2m1fn_x2",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "kimi-k2_gemm_0",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 256 --N 1536 --K 1536",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 256,
-        "N": 1536,
-        "K": 1536,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": "kimi-k3_gemm_0.llir",
-      "label": "kimi-k3_gemm_0",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 1 --N 12 --K 7168",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 1,
-        "N": 12,
-        "K": 7168,
-        "dtype": "bfloat16"
-      },
-      "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
-      "additional_files": []
-    },
-    {
-      "filename": "kimi_k3_gemm_1.llir",
-      "label": "kimi-k3_gemm_1",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 2 -N 1536 -K 128 --block_k 64",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 2,
-        "N": 1536,
-        "K": 128,
-        "dtype": "bfloat16"
-      },
-      "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
-      "additional_files": []
-    },
-    {
-      "filename": null,
-      "label": "kimi-k3_gemm_2",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 8 --N 40960 --K 7168",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 8,
-        "N": 40960,
-        "K": 7168,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "kimi-k3_gemm_3",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 128 --N 3072 --K 512",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 128,
-        "N": 3072,
         "K": 512,
-        "dtype": "bfloat16"
+        "TP_dim": "N"
       },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
     },
     {
-      "filename": null,
-      "label": "kimi-k3_gemm_4",
+      "filename": "deepseek-r1_gemm_7.llir",
+      "label": "DeepSeek-R1_gemm_7",
       "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 16384 --N 128 --K 7168",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 7168 16384",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
       "shapes": {
-        "M": 16384,
-        "N": 128,
-        "K": 7168,
-        "dtype": "bfloat16"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
-    },
-    {
-      "filename": null,
-      "label": "kimi-k3_gemm_5",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 2 -N 7168 -K 1024 --scale_preshuffled -BK 128 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 2,
         "N": 7168,
-        "K": 1024,
-        "dtype": "mxfp8"
+        "K": 16384,
+        "TP_dim": "K"
       },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "aiter/deepseek_v4_1_gemm_10.llir"
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
     },
     {
       "filename": null,
-      "label": "kimi-k3_gemm_6",
+      "label": "DeepSeek-R1_gemm_8",
       "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 32 -N 12288 -K 1536 --scale_preshuffled -BK 128 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 36864 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
       "shapes": {
-        "M": 32,
+        "N": 36864,
+        "K": 7168,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_10.llir"
+    },
+    {
+      "filename": "deepseek-r1_gemm_9.llir",
+      "label": "DeepSeek-R1_gemm_9",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 7168 18432",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 7168,
+        "K": 18432,
+        "TP_dim": "K"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_gemm_10.llir",
+      "label": "DeepSeek-R1_gemm_10",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 --shape 1 4096 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "shapes": {
+        "N": 4096,
+        "K": 7168,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_gemm_11.llir",
+      "label": "DeepSeek-R1_gemm_11",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1 256 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "N": 256,
+        "K": 7168,
+        "TP_dim": null
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_batched_gemm_12.llir",
+      "label": "DeepSeek-R1_batched_gemm_12",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a16wfp4 --shape 1 512 128",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 128,
+        "N": 512,
+        "K": 128,
+        "TP_dim": "B"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_batched_gemm_13.llir",
+      "label": "DeepSeek-R1_batched_gemm_13",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a16wfp4 --shape 1 128 512",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 128,
+        "N": 128,
+        "K": 512,
+        "TP_dim": "B"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_batched_gemm_14.llir",
+      "label": "DeepSeek-R1_batched_gemm_14",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8 --shape 1 512 128",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 128,
+        "N": 512,
+        "K": 128,
+        "TP_dim": "B"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "DeepSeek-R1_batched_gemm_15",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8 --shape 1 128 512",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 128,
+        "N": 128,
+        "K": 512,
+        "TP_dim": "B"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_14.llir"
+    },
+    {
+      "filename": "deepseek-r1_batched_gemm_16.llir",
+      "label": "DeepSeek-R1_batched_gemm_16",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_afp4wfp4 --shape 1 512 128",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 128,
+        "N": 512,
+        "K": 128,
+        "TP_dim": "B"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_batched_gemm_17.llir",
+      "label": "DeepSeek-R1_batched_gemm_17",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_afp4wfp4 --shape 1 128 512",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 128,
+        "N": 128,
+        "K": 512,
+        "TP_dim": "B"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_moe_18.llir",
+      "label": "DeepSeek-R1_moe_18",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8_blockscale",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "E": 256,
+        "Dim1": 7168,
+        "Dim2": 4096,
+        "TopK": 8
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_moe_19.llir",
+      "label": "DeepSeek-R1_moe_19",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a4w4",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "E": 256,
+        "Dim1": 7168,
+        "Dim2": 4096,
+        "TopK": 8
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_normalization_20.llir",
+      "label": "DeepSeek-R1_normalization_20",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 7168",
+      "source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "shapes": {
+        "N": 7168
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_normalization_21.llir",
+      "label": "DeepSeek-R1_normalization_21",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 1536",
+      "source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "shapes": {
+        "N": 1536
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_normalization_22.llir",
+      "label": "DeepSeek-R1_normalization_22",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 512",
+      "source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "shapes": {
+        "N": 512
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_normalization_23.llir",
+      "label": "DeepSeek-R1_normalization_23",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 7168 --quant mxfp4",
+      "source": "aiter/ops/triton/normalization/",
+      "shapes": {
+        "N": 7168
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_normalization_24.llir",
+      "label": "DeepSeek-R1_normalization_24",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 1536 --quant mxfp4",
+      "source": "aiter/ops/triton/normalization/",
+      "shapes": {
+        "N": 1536
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_normalization_25.llir",
+      "label": "DeepSeek-R1_normalization_25",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 512 --quant mxfp4",
+      "source": "aiter/ops/triton/normalization/",
+      "shapes": {
+        "N": 512
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_rope_26.llir",
+      "label": "DeepSeek-R1_rope_26",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 128 -D 64 --two_inputs true --rotate_style gptj",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 128,
+        "num_kv_heads": 128,
+        "head_dim": 64,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "gptj"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "DeepSeek-R1_rope_27",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 128 -D 64 -Q 128 --two_inputs true --rotate_style gptj",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 128,
+        "num_kv_heads": 1,
+        "head_dim": 64,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "gptj"
+      },
+      "status": "compilation_failed",
+      "additional_files": [],
+      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 15.98 GiB of which 7.73 GiB is free. Of the allocated memory 8.06 GiB is allocated by PyTorch, and"
+    },
+    {
+      "filename": "deepseek-r1_attention_28.llir",
+      "label": "DeepSeek-R1_attention_28",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 128 -hk 128 -d 192 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "comment": "Prefill",
+        "hq": 128,
+        "hkv": 128,
+        "dqk": 192,
+        "dv": 128
+      },
+      "status": "success",
+      "additional_files": [
+        "deepseek-r1_attention_28_helper1.llir",
+        "deepseek-r1_attention_28_helper2.llir",
+        "deepseek-r1_attention_28_helper3.llir",
+        "deepseek-r1_attention_28_helper4.llir",
+        "deepseek-r1_attention_28_helper5.llir",
+        "deepseek-r1_attention_28_helper6.llir",
+        "deepseek-r1_attention_28_helper7.llir"
+      ],
+      "deduplicated_helpers": [
+        {
+          "original": "deepseek-r1_attention_28_helper8.llir",
+          "deduplicated_to": "aiter/deepseek-r1_attention_28_helper2.llir"
+        }
+      ]
+    },
+    {
+      "filename": null,
+      "label": "DeepSeek-R1_attention_29",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mla_decode",
+      "source": "aiter/ops/triton/attention/mla.py",
+      "shapes": {
+        "comment": "Decode",
+        "hq": 128,
+        "hkv": 1,
+        "dqk": 576,
+        "dv": 512
+      },
+      "status": "compilation_failed",
+      "additional_files": [],
+      "error": "UnboundLocalError: cannot access local variable 'x_names' where it is not associated with a value"
+    },
+    {
+      "filename": "llama4_maverick_gemm_0.llir",
+      "label": "Llama4 Maverick_gemm_0",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 32768 5120",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 32768,
+        "K": 5120,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "Llama4 Maverick_gemm_1",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 5120 16384",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 5120,
+        "K": 16384,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_405b_gemm_0.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama4 Maverick_gemm_2",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale --shape 1 16384 5120",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "shapes": {
+        "N": 16384,
+        "K": 5120,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama4_maverick_gemm_0.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama4 Maverick_gemm_3",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1 128 5120",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "N": 128,
+        "K": 5120,
+        "TP_dim": null
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/gpt-oss_120b_gemm_1.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama4 Maverick_moe_4",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "E": 128,
+        "Dim1": 5120,
+        "Dim2": 16384,
+        "TopK": 1
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
+    },
+    {
+      "filename": null,
+      "label": "Llama4 Maverick_normalization_5",
+      "op_type": "normalization",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm --shape 4096 5120",
+      "source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "shapes": {
+        "N": 5120
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_normalization_20.llir"
+    },
+    {
+      "filename": "llama4_maverick_rope_6.llir",
+      "label": "Llama4 Maverick_rope_6",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 40 -D 128 -Q 5 --two_inputs true --rotate_style neox",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 40,
+        "num_kv_heads": 8,
+        "head_dim": 128,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "neox"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "llama4_maverick_attention_7.llir",
+      "label": "Llama4 Maverick_attention_7",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 40 -hk 8 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "comment": "Text",
+        "hq": 40,
+        "hkv": 8,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "success",
+      "additional_files": [
+        "llama4_maverick_attention_7_helper1.llir",
+        "llama4_maverick_attention_7_helper2.llir",
+        "llama4_maverick_attention_7_helper3.llir",
+        "llama4_maverick_attention_7_helper6.llir",
+        "llama4_maverick_attention_7_helper7.llir"
+      ],
+      "deduplicated_helpers": [
+        {
+          "original": "llama4_maverick_attention_7_helper4.llir",
+          "deduplicated_to": "aiter/llama4_maverick_attention_7.llir"
+        },
+        {
+          "original": "llama4_maverick_attention_7_helper5.llir",
+          "deduplicated_to": "aiter/llama4_maverick_attention_7_helper3.llir"
+        }
+      ]
+    },
+    {
+      "filename": "llama4_maverick_attention_8.llir",
+      "label": "Llama4 Maverick_attention_8",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 16 -hk 16 -d 88 -dv 88 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "comment": "Vision",
+        "hq": 16,
+        "hkv": 16,
+        "dqk": 88,
+        "dv": 88
+      },
+      "status": "success",
+      "additional_files": [
+        "llama4_maverick_attention_8_helper1.llir",
+        "llama4_maverick_attention_8_helper2.llir",
+        "llama4_maverick_attention_8_helper3.llir",
+        "llama4_maverick_attention_8_helper4.llir",
+        "llama4_maverick_attention_8_helper5.llir"
+      ]
+    },
+    {
+      "filename": null,
+      "label": "Llama4 Maverick_attention_9",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention -b 1 -hq 40 -hk 8 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/",
+      "shapes": {
+        "hq": 40,
+        "hkv": 8,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "compilation_failed",
+      "additional_files": [],
+      "error": "^"
+    },
+    {
+      "filename": "qwen3-235b-a22b_gemm_0.llir",
+      "label": "Qwen3-235B-A22B_gemm_0",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1 128 4096",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "N": 128,
+        "K": 4096,
+        "TP_dim": null
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "Qwen3-235B-A22B_moe_1",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "E": 128,
+        "Dim1": 4096,
+        "Dim2": 3072,
+        "TopK": 8
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
+    },
+    {
+      "filename": null,
+      "label": "Qwen3-235B-A22B_rope_2",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 64 -D 128 -Q 16 --two_inputs true --rotate_style neox",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 64,
+        "num_kv_heads": 4,
+        "head_dim": 128,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "neox"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/llama3_70b_rope_10.llir"
+    },
+    {
+      "filename": "qwen3-235b-a22b_attention_3.llir",
+      "label": "Qwen3-235B-A22B_attention_3",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 64 -hk 4 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "hq": 64,
+        "hkv": 4,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "success",
+      "additional_files": [
+        "qwen3-235b-a22b_attention_3_helper1.llir",
+        "qwen3-235b-a22b_attention_3_helper2.llir",
+        "qwen3-235b-a22b_attention_3_helper3.llir",
+        "qwen3-235b-a22b_attention_3_helper4.llir",
+        "qwen3-235b-a22b_attention_3_helper5.llir"
+      ]
+    },
+    {
+      "filename": "qwen3-235b-a22b_attention_4.llir",
+      "label": "Qwen3-235B-A22B_attention_4",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention -b 1 -hq 64 -hk 4 -d 128 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/",
+      "shapes": {
+        "hq": 64,
+        "hkv": 4,
+        "dqk": 128,
+        "dv": 128
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_gemm_0",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 36864 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 36864,
+        "K": 7168,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_0.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_gemm_1",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 7168 18432",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 7168,
+        "K": 18432,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_1.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_gemm_2",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 4096 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 4096,
+        "K": 7168,
+        "TP_dim": "N"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_2.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_gemm_3",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 7168 2048",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 7168,
+        "K": 2048,
+        "TP_dim": "K"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_3.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_gemm_4",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 2112,
+        "K": 7168,
+        "TP_dim": null
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_4.llir"
+    },
+    {
+      "filename": "kimi-k2_thinking_gemm_5.llir",
+      "label": "Kimi-K2 Thinking_gemm_5",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 12288 1536",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
         "N": 12288,
         "K": 1536,
-        "dtype": "mxfp8"
-      },
-      "status": "deduplicated",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "deduplicated_to": "aiter/deepseek_v4_1_gemm_10.llir"
-    },
-    {
-      "filename": "kimi_k3_gemm_7.llir",
-      "label": "kimi-k3_gemm_7",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 128 -N 1536 -K 128 --scale_preshuffled -BK 64 --schedule baseline",
-      "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-      "shapes": {
-        "M": 128,
-        "N": 1536,
-        "K": 128,
-        "dtype": "mxfp8"
+        "TP_dim": "N"
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
+      "additional_files": []
+    },
+    {
+      "filename": "kimi-k2_thinking_gemm_6.llir",
+      "label": "Kimi-K2 Thinking_gemm_6",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale --shape 1 16384 512",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "shapes": {
+        "N": 16384,
+        "K": 512,
+        "TP_dim": "N"
+      },
+      "status": "launch_failed_ir_captured",
       "additional_files": []
     },
     {
       "filename": null,
-      "label": "kimi-k3_moe_8",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
+      "label": "Kimi-K2 Thinking_gemm_7",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1 256 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
       "shapes": {
-        "M": 256,
-        "N": 3584,
-        "K": 3072,
-        "dtype": "bfloat16",
-        "expert": 56,
-        "topk": -1,
-        "model_dim": 3584,
-        "inter_dim": 3072,
-        "q_dtype_a": "float4_e2m1fn_x2",
-        "q_dtype_w": "float4_e2m1fn_x2"
+        "N": 256,
+        "K": 7168,
+        "TP_dim": null
       },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
+      "status": "deduplicated",
       "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
+      "deduplicated_to": "aiter/deepseek-r1_gemm_11.llir"
     },
     {
       "filename": null,
-      "label": "kimi-k3_moe_9",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
+      "label": "Kimi-K2 Thinking_batched_gemm_8",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a16wfp4 --shape 1 512 128",
+      "source": "aiter/ops/triton/gemm/batched/",
       "shapes": {
-        "M": 512,
-        "N": 3584,
-        "K": 768,
-        "dtype": "bfloat16",
-        "expert": 896,
-        "topk": 16,
-        "model_dim": 3584,
-        "inter_dim": 768,
-        "q_dtype_a": "float4_e2m1fn_x2",
-        "q_dtype_w": "float4_e2m1fn_x2"
+        "B": 64,
+        "N": 512,
+        "K": 128,
+        "TP_dim": "B"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_12.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_batched_gemm_9",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a16wfp4 --shape 1 128 512",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 64,
+        "N": 128,
+        "K": 512,
+        "TP_dim": "B"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_13.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_batched_gemm_10",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8 --shape 1 512 128",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 64,
+        "N": 512,
+        "K": 128,
+        "TP_dim": "B"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_14.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_batched_gemm_11",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8 --shape 1 128 512",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 64,
+        "N": 128,
+        "K": 512,
+        "TP_dim": "B"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_14.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_batched_gemm_12",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_afp4wfp4 --shape 1 512 128",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 64,
+        "N": 512,
+        "K": 128,
+        "TP_dim": "B"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_16.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_batched_gemm_13",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_afp4wfp4 --shape 1 128 512",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "B": 64,
+        "N": 128,
+        "K": 512,
+        "TP_dim": "B"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_17.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_moe_14",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8_blockscale",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "E": 384,
+        "Dim1": 7168,
+        "Dim2": 4096,
+        "TopK": 8
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_18.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_moe_15",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w4",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "E": 384,
+        "Dim1": 7168,
+        "Dim2": 4096,
+        "TopK": 8
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_19.llir"
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_moe_16",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a4w4",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "E": 384,
+        "Dim1": 7168,
+        "Dim2": 4096,
+        "TopK": 8
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_19.llir"
+    },
+    {
+      "filename": "kimi-k2_thinking_rope_17.llir",
+      "label": "Kimi-K2 Thinking_rope_17",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 64 -D 64 --two_inputs true --rotate_style gptj",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 64,
+        "num_kv_heads": 64,
+        "head_dim": 64,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "gptj"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "kimi-k2_thinking_rope_18.llir",
+      "label": "Kimi-K2 Thinking_rope_18",
+      "op_type": "rope",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope -H 64 -D 64 -Q 64 --two_inputs true --rotate_style gptj",
+      "source": "aiter/ops/triton/rope/rope.py",
+      "shapes": {
+        "num_heads": 64,
+        "num_kv_heads": 1,
+        "head_dim": 64,
+        "two_inputs": "true",
+        "positions": "true",
+        "rotate_style": "gptj"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "kimi-k2_thinking_attention_19.llir",
+      "label": "Kimi-K2 Thinking_attention_19",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha -b 1 -hq 64 -hk 64 -d 192 -dv 128 -sq 4096",
+      "source": "aiter/ops/triton/attention/mha.py",
+      "shapes": {
+        "comment": "Prefill",
+        "hq": 64,
+        "hkv": 64,
+        "dqk": 192,
+        "dv": 128
+      },
+      "status": "success",
+      "additional_files": [
+        "kimi-k2_thinking_attention_19_helper1.llir",
+        "kimi-k2_thinking_attention_19_helper2.llir",
+        "kimi-k2_thinking_attention_19_helper3.llir",
+        "kimi-k2_thinking_attention_19_helper4.llir",
+        "kimi-k2_thinking_attention_19_helper6.llir",
+        "kimi-k2_thinking_attention_19_helper8.llir",
+        "kimi-k2_thinking_attention_19_helper9.llir"
+      ],
+      "deduplicated_helpers": [
+        {
+          "original": "kimi-k2_thinking_attention_19_helper5.llir",
+          "deduplicated_to": "aiter/kimi-k2_thinking_attention_19.llir"
+        },
+        {
+          "original": "kimi-k2_thinking_attention_19_helper7.llir",
+          "deduplicated_to": "aiter/kimi-k2_thinking_attention_19_helper3.llir"
+        }
+      ]
+    },
+    {
+      "filename": null,
+      "label": "Kimi-K2 Thinking_attention_20",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_mla_decode",
+      "source": "aiter/ops/triton/attention/mla.py",
+      "shapes": {
+        "comment": "Decode",
+        "hq": 64,
+        "hkv": 1,
+        "dqk": 576,
+        "dv": 512
       },
       "status": "compilation_failed",
-      "has_amdgcn": false,
       "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
+      "error": "UnboundLocalError: cannot access local variable 'x_names' where it is not associated with a value"
+    },
+    {
+      "filename": "gemma-4_31b_attention_0.llir",
+      "label": "Gemma-4 31B_attention_0",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention -b 1 -hq 32 -hk 4 -d 512 -dv 512 -sq 4096",
+      "source": "aiter/ops/triton/attention/",
+      "shapes": {
+        "comment": "Full/global attention (10 of 60 layers)",
+        "hq": 32,
+        "hkv": 4,
+        "dqk": 512,
+        "dv": 512,
+        "block_size": 64
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "gemma-4_31b_attention_1.llir",
+      "label": "Gemma-4 31B_attention_1",
+      "op_type": "attention",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention -b 1 -hq 32 -hk 16 -d 256 -dv 256 -sq 4096",
+      "source": "aiter/ops/triton/attention/",
+      "shapes": {
+        "comment": "Sliding-window attention (50 of 60 layers)",
+        "hq": 32,
+        "hkv": 16,
+        "dqk": 256,
+        "dv": 256,
+        "sliding_window": 1024,
+        "block_size": 32
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
     },
     {
       "filename": null,
       "label": "kimi-k3-tp8_moe_0",
       "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
       "shapes": {
-        "M": 1,
-        "N": 3584,
-        "K": 384,
-        "dtype": "bfloat16",
-        "expert": 896,
-        "topk": 16,
-        "model_dim": 3584,
-        "inter_dim": 384,
-        "q_dtype_a": "float4_e2m1fn_x2",
-        "q_dtype_w": "float4_e2m1fn_x2"
+        "dtype": "bfloat16"
       },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
+      "status": "deduplicated",
       "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.77 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
     },
     {
       "filename": null,
       "label": "minimax-m3_moe_0",
       "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
       "shapes": {
-        "M": 1,
-        "N": 6144,
-        "K": 3072,
-        "dtype": "bfloat16",
-        "expert": 129,
-        "topk": 5,
-        "model_dim": 6144,
-        "inter_dim": 3072,
-        "q_dtype_a": "float4_e2m1fn_x2",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "minimax-m3-eagle_gemm_0",
-      "op_type": "gemm",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 4 --N 6144 --K 4608",
-      "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "shapes": {
-        "M": 4,
-        "N": 6144,
-        "K": 4608,
         "dtype": "bfloat16"
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
+    },
+    {
+      "filename": "deepseek-r1_gemm_0_1.llir",
+      "label": "deepseek-r1_gemm_0",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 768 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "M": 768,
+        "N": 2112,
+        "K": 7168,
+        "dtype": "bfloat16"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": "deepseek-r1_gemm_1_1.llir",
+      "label": "deepseek-r1_gemm_1",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1280 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "M": 1280,
+        "N": 2112,
+        "K": 7168,
+        "dtype": "bfloat16"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "deepseek-r1_gemm_2",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 1792 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "M": 1792,
+        "N": 2112,
+        "K": 7168,
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_1_1.llir"
+    },
+    {
+      "filename": "deepseek-r1_gemm_3_1.llir",
+      "label": "deepseek-r1_gemm_3",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 2560 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "M": 2560,
+        "N": 2112,
+        "K": 7168,
+        "dtype": "bfloat16"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "deepseek-r1_gemm_4",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 3072 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "M": 3072,
+        "N": 2112,
+        "K": 7168,
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_3_1.llir"
+    },
+    {
+      "filename": null,
+      "label": "deepseek-r1_gemm_5",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 3584 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "M": 3584,
+        "N": 2112,
+        "K": 7168,
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_3_1.llir"
+    },
+    {
+      "filename": null,
+      "label": "deepseek-r1_gemm_6",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 4608 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "M": 4608,
+        "N": 2112,
+        "K": 7168,
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_3_1.llir"
+    },
+    {
+      "filename": null,
+      "label": "deepseek-r1_gemm_7",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 --shape 5120 2112 7168",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": {
+        "M": 5120,
+        "N": 2112,
+        "K": 7168,
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_gemm_3_1.llir"
+    },
+    {
+      "filename": "deepseek-r1_moe_8.llir",
+      "label": "deepseek-r1_moe_8",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "dtype": "bfloat16"
+      },
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
+    },
+    {
+      "filename": null,
+      "label": "deepseek-v4.1_batched_gemm_0",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "dtype": "mxfp8"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_14.llir"
+    },
+    {
+      "filename": null,
+      "label": "deepseek-v4.1_moe_1",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
+    },
+    {
+      "filename": null,
+      "label": "deepseek-v4_batched_gemm_0",
+      "op_type": "batched_gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8",
+      "source": "aiter/ops/triton/gemm/batched/",
+      "shapes": {
+        "dtype": "mxfp8"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_batched_gemm_14.llir"
+    },
+    {
+      "filename": null,
+      "label": "gptoss_moe_0",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
+    },
+    {
+      "filename": null,
+      "label": "kimi-k2_moe_0",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
+    },
+    {
+      "filename": null,
+      "label": "kimi-k3_moe_0",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
+    },
+    {
+      "filename": null,
+      "label": "qwen3.8-flash-next_moe_0",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a4w4",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_19.llir"
+    },
+    {
+      "filename": null,
+      "label": "qwen3.5-35b_moe_0",
+      "op_type": "moe",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8",
+      "source": "aiter/ops/triton/moe/",
+      "shapes": {
+        "dtype": "bfloat16"
+      },
+      "status": "deduplicated",
+      "additional_files": [],
+      "deduplicated_to": "aiter/deepseek-r1_moe_8.llir"
     },
     {
       "filename": null,
       "label": "qwen3.5-397b_moe_0",
       "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w4",
+      "source": "aiter/ops/triton/moe/",
       "shapes": {
-        "M": 4,
-        "N": 4096,
-        "K": 1024,
-        "dtype": "bfloat16",
-        "expert": 512,
-        "topk": 10,
-        "model_dim": 4096,
-        "inter_dim": 1024,
-        "q_dtype_a": "float8_e4m3fn",
-        "q_dtype_w": "float4_e2m1fn_x2"
+        "dtype": "bfloat16"
       },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
+      "status": "deduplicated",
       "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.77 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "qwen3.5-397b_moe_1",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 32,
-        "N": 4096,
-        "K": 1024,
-        "dtype": "bfloat16",
-        "expert": 512,
-        "topk": 10,
-        "model_dim": 4096,
-        "inter_dim": 1024,
-        "q_dtype_a": "float8_e4m3fn",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.77 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "qwen3.5-397b_moe_2",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 64,
-        "N": 4096,
-        "K": 512,
-        "dtype": "bfloat16",
-        "expert": 512,
-        "topk": 10,
-        "model_dim": 4096,
-        "inter_dim": 512,
-        "q_dtype_a": "float8_e4m3fn",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.77 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "qwen3.5-397b_moe_3",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 128,
-        "N": 4096,
-        "K": 256,
-        "dtype": "bfloat16",
-        "expert": 512,
-        "topk": 10,
-        "model_dim": 4096,
-        "inter_dim": 256,
-        "q_dtype_a": "float8_e4m3fn",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "qwen3.5-397b_moe_4",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 1024,
-        "N": 4096,
-        "K": 256,
-        "dtype": "bfloat16",
-        "expert": 512,
-        "topk": 10,
-        "model_dim": 4096,
-        "inter_dim": 256,
-        "q_dtype_a": "float8_e4m3fn",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "qwen3.5-397b_moe_5",
-      "op_type": "moe",
-      "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/moe_cdna5.py --target hip:gfx1250:64",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "M": 8192,
-        "N": 4096,
-        "K": 1024,
-        "dtype": "bfloat16",
-        "expert": 512,
-        "topk": 10,
-        "model_dim": 4096,
-        "inter_dim": 1024,
-        "q_dtype_a": "float8_e4m3fn",
-        "q_dtype_w": "float4_e2m1fn_x2"
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
+      "deduplicated_to": "aiter/deepseek-r1_moe_19.llir"
     }
   ],
   "summary": {
-    "total": 45,
-    "unique_ir": 5,
-    "deduplicated": 25,
-    "failed": 15
+    "total": 136,
+    "unique_ir": 77,
+    "deduplicated": 55,
+    "failed": 4
   }
 }

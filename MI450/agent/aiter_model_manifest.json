@@ -1,237 +1,2444 @@
 {
   "metadata": {
-    "generated_at": "2026-11-05T23:28:24.359508+00:00",
+    "generated_at": "2026-12-02T00:14:50.447714+00:00",
     "aiter_repo": "https://github.com/ROCm/aiter.git",
     "aiter_branch": "main",
-    "triton_repo": "https://github.com/triton-lang/triton.git",
-    "triton_branch": "main",
-    "triton_commit": "fd91c147ef635b9e86b87e9cf073448cf87d769d",
     "target_arch": "gfx1250",
-    "description": "Model kernel manifest mapping AI models to gfx1250 Triton/Gluon/FlyDSL kernel shapes and sources"
+    "description": "Model kernel manifest mapping AI models to aiter Triton kernel shapes and benchmark commands"
   },
-  "gluon_tuning_configs": {
-    "base_path": "aiter/ops/triton/configs/gfx1250",
-    "count": 336,
-    "categories": [
-      "96cu",
-      "gluon",
-      "triton"
-    ]
-  },
-  "flydsl_kernel_sources": {
-    "base_path": "aiter/ops/flydsl",
-    "gfx1250_files": [
-      "aiter/ops/flydsl/a4w4_mxscale_bpreshuffle_gemm_gfx1250.py",
-      "aiter/ops/flydsl/batched_gemm_a8w8_gfx1250.py",
-      "aiter/ops/flydsl/bpreshuffle_gemm_gfx1250.py",
-      "aiter/ops/flydsl/conv3d_gfx1250.py",
-      "aiter/ops/flydsl/conv3d_policy_gfx1250.py",
-      "aiter/ops/flydsl/gemm_a16w16_gfx1250.py",
-      "aiter/ops/flydsl/grouped_moe_gfx1250.py",
-      "aiter/ops/flydsl/kernels/conv/conv3d_gfx1250_utils.py",
-      "aiter/ops/flydsl/kernels/conv/conv3d_implicit_gfx1250.py",
-      "aiter/ops/flydsl/kernels/fused_compress_attn_gfx1250.py",
-      "aiter/ops/flydsl/kernels/fused_compress_attn_hca_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gather_kv_b_proj_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gemm_a16w16_kernel_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gemm_a4w4_256x256_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gemm_a4w4_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gemm_a8w8_256x256_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gemm_a8w8_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gemm_a8w8_splitk_reduce_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gemm_common_gfx1250.py",
-      "aiter/ops/flydsl/kernels/gfx1250_cluster.py",
-      "aiter/ops/flydsl/kernels/mqa_logits/fp8_paged_mqa_logits_gfx1250.py",
-      "aiter/ops/flydsl/kernels/mxfp4_preshuffle_batched_gemm_gfx1250_tdm.py",
-      "aiter/ops/flydsl/kernels/mxfp4_preshuffle_gfx1250_tdm.py",
-      "aiter/ops/flydsl/kernels/splitk_fused_epilogue_gfx1250.py",
-      "aiter/ops/flydsl/kernels/tdm_ops_gfx1250.py",
-      "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-    ]
-  },
-  "gluon_kernel_sources": {
-    "triton_repo": [
-      "third_party/amd/python/examples/gluon/cdna5_utils.py",
-      "third_party/amd/python/examples/gluon/f16_fa_cdna5.py",
-      "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-      "third_party/amd/python/examples/gluon/f16_gemm_common_cdna5.py",
-      "third_party/amd/python/examples/gluon/f16_gemm_streamk_cdna5.py",
-      "third_party/amd/python/examples/gluon/gemm_warp_pipeline_cdna5.py",
-      "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "third_party/amd/python/examples/gluon/mxfp_fa_cdna5.py",
-      "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py"
-    ],
-    "aiter_repo_gfx1250": [
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/chunk_kda/prepare.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/chunk_kda/walk.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/fp8_mqa_logits.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/kda_decode.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/mha_fp8.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/mha_mxfp8.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/mla.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/pa_decode_sparse.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/pa_prefill_sparse.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/unified_attention_2d.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/unified_attention_3d.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/attention/unified_attention_reduce.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/comms/all_reduce.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/comms/fused/all_reduce_rmsnorm_quant.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/fusions/fused_clamp_act_mul.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/fusions/fused_compress_attn.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/fusions/fused_kv_cache.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/fusions/fused_qk_norm_rope_group_quant.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/fusions/mhc.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/gemm/basic/gemm_a16w16.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/gemm/basic/gemm_a16w16_persistent.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/gemm/basic/gemm_a8w8_blockscale.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/gemm/basic/gemm_mxfp4.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/gemm/basic/gemm_mxfp8.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/gemm/batched/batched_gemm_a16w8.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/gemm/batched/batched_gemm_bf16.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/kimi_delta_attn/flash_kda_k1.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/kimi_delta_attn/flash_kda_k2.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/moe/moe_op_gemm_a16w4.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/moe/moe_op_gemm_a4w4.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/moe/moe_op_gemm_a8w4.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/moe/reduce.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/normalization/fused_add_rmsnorm_pad.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/normalization/fused_rmsnorm_add.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/quant/__init__.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/quant/fused_mxfp4_quant.py",
-      "aiter/ops/triton/_gluon_kernels/gfx1250/quant/quant.py"
-    ]
+  "kernel_types": {
+    "gemm_a16w16": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+      "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "entry_point": "gemm_a16w16"
+    },
+    "gemm_a8w8_per_token_scale": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+      "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+      "entry_point": "gemm_a8w8"
+    },
+    "gemm_a8w8_blockscale": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+      "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+      "entry_point": "gemm_a8w8_blockscale"
+    },
+    "gemm_afp4wfp4": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+      "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+      "entry_point": "gemm_afp4wfp4"
+    },
+    "batched_gemm_a8w8": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a8w8.py",
+      "kernel_source": "aiter/ops/triton/gemm/batched/",
+      "entry_point": "batched_gemm_a8w8"
+    },
+    "batched_gemm_afp4wfp4": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_afp4wfp4.py",
+      "kernel_source": "aiter/ops/triton/gemm/batched/",
+      "entry_point": "batched_gemm_afp4wfp4"
+    },
+    "batched_gemm_a16wfp4": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a16wfp4.py",
+      "kernel_source": "aiter/ops/triton/gemm/batched/",
+      "entry_point": "batched_gemm_a16wfp4"
+    },
+    "moe_op_gemm_a8w8": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+      "kernel_source": "aiter/ops/triton/moe/",
+      "entry_point": "moe_gemm_a8w8"
+    },
+    "moe_op_gemm_a8w8_blockscale": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8_blockscale.py",
+      "kernel_source": "aiter/ops/triton/moe/",
+      "entry_point": "moe_gemm_a8w8_blockscale"
+    },
+    "moe_op_gemm_a8w4": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w4.py",
+      "kernel_source": "aiter/ops/triton/moe/",
+      "entry_point": "moe_gemm_a8w4"
+    },
+    "moe_op_gemm_a4w4": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a4w4.py",
+      "kernel_source": "aiter/ops/triton/moe/",
+      "entry_point": "moe_gemm_a4w4"
+    },
+    "rmsnorm": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+      "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+      "entry_point": "rmsnorm"
+    },
+    "fused_rms_mxfp4_quant": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+      "kernel_source": "aiter/ops/triton/normalization/",
+      "entry_point": "fused_rms_mxfp4_quant"
+    },
+    "rope": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+      "kernel_source": "aiter/ops/triton/rope/rope.py",
+      "entry_point": "rope"
+    },
+    "mha": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+      "kernel_source": "aiter/ops/triton/attention/mha.py",
+      "entry_point": "mha"
+    },
+    "mla": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_mla_decode.py",
+      "kernel_source": "aiter/ops/triton/attention/mla.py",
+      "entry_point": "mla_decode"
+    },
+    "unified_attention": {
+      "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+      "kernel_source": "aiter/ops/triton/attention/",
+      "entry_point": "unified_attention"
+    }
   },
   "models": {
-    "deepseek-r1": {
-      "aiter_config_files": [
-        "dsr1_a4w4_mxscale_bpreshuffle_tuned_gemm.csv",
-        "dsr1_bf16_tuned_gemm.csv"
-      ],
+    "Llama3 405B": {
+      "aiter_config_files": [],
       "kernels": [
         {
           "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
           "shapes": {
-            "M": 1536,
-            "N": 7168,
-            "K": 18432,
-            "dtype": "fp4"
+            "N": 106496,
+            "K": 16384,
+            "TP_dim": "N"
           },
-          "aiter_kernel_name": "flydsl_a4w4_bpreshuffle_compute_wmma_t192x256x256_mw2_nw2_nb4_sk1_cm4_cn2",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 1536 --N 7168 --K 18432",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 1536 --N 7168 --K 18432",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/a4w4_mxscale_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_a4w4_bpreshuffle_compute_wmma_t192x256x256_mw2_nw2_nb4_sk1_cm4_cn2",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/a4w4_mxscale_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1"
-          },
-          "performance": {
-            "us": 40.7208,
-            "tflops": 9967.25,
-            "bw": 2510.66
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 106496 -K 16384"
           }
         },
         {
           "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
           "shapes": {
-            "M": 4096,
-            "N": 36864,
-            "K": 7168,
-            "dtype": "mxfp4"
+            "N": 16384,
+            "K": 53248,
+            "TP_dim": "K"
           },
-          "aiter_kernel_name": "_ZN5aiter44f4gemm_bf16_mxfp4_BpreShuffle_256x256_4x4_psE",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 4096 -N 36864 -K 7168 --scale_preshuffled -BK 256",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 16384 -K 53248"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 18432,
+            "K": 16384,
+            "TP_dim": "N"
           },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 4096 --N 36864 --K 7168",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 18432 -K 16384"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 16384,
+            "K": 16384,
+            "TP_dim": "K"
           },
-          "extra_params": {
-            "libtype": "asm",
-            "splitK": "0"
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 16384 -K 16384"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 106496,
+            "K": 16384,
+            "TP_dim": "N"
           },
-          "performance": {
-            "us": 148.9218,
-            "tflops": 14535.57,
-            "bw": 3075.21
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 106496 -K 16384"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 16384,
+            "K": 53248,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 16384 -K 53248"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 18432,
+            "K": 16384,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 18432 -K 16384"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 16384,
+            "K": 16384,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 16384 -K 16384"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "rmsnorm",
+          "shapes": {
+            "N": 16384
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+            "entry_point": "rmsnorm",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 16384"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "fused_rms_mxfp4_quant",
+          "shapes": {
+            "N": 16384
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/",
+            "entry_point": "fused_rms_mxfp4_quant",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 16384 --quant mxfp4"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 128,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "neox"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 128 --num_kv_heads 8 --head_dim 128 --two_inputs --positions --rotate_style neox"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "hq": 128,
+            "hkv": 8,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 128 --hkv 8 --dqk 128 --dv 128"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "unified_attention",
+          "shapes": {
+            "hq": 128,
+            "hkv": 8,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+            "kernel_source": "aiter/ops/triton/attention/",
+            "entry_point": "unified_attention",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention --hq 128 --hkv 8 --dqk 128 --dv 128"
           }
         }
       ]
     },
-    "deepseek-v3": {
+    "Llama3 70B": {
+      "aiter_config_files": [],
+      "kernels": [
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 57344,
+            "K": 8192,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 57344 -K 8192"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 8192,
+            "K": 28672,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 8192 -K 28672"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 10240,
+            "K": 8192,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 10240 -K 8192"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 8192,
+            "K": 8192,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 8192 -K 8192"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 57344,
+            "K": 8192,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 57344 -K 8192"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 8192,
+            "K": 28672,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 8192 -K 28672"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 10240,
+            "K": 8192,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 10240 -K 8192"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 8192,
+            "K": 8192,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 8192 -K 8192"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "rmsnorm",
+          "shapes": {
+            "N": 8192
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+            "entry_point": "rmsnorm",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 8192"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "fused_rms_mxfp4_quant",
+          "shapes": {
+            "N": 8192
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/",
+            "entry_point": "fused_rms_mxfp4_quant",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 8192 --quant mxfp4"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 64,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "neox"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 64 --num_kv_heads 8 --head_dim 128 --two_inputs --positions --rotate_style neox"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "hq": 64,
+            "hkv": 8,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 64 --hkv 8 --dqk 128 --dv 128"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "unified_attention",
+          "shapes": {
+            "hq": 64,
+            "hkv": 8,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+            "kernel_source": "aiter/ops/triton/attention/",
+            "entry_point": "unified_attention",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention --hq 64 --hkv 8 --dqk 128 --dv 128"
+          }
+        }
+      ]
+    },
+    "Llama3 8B": {
+      "aiter_config_files": [],
+      "kernels": [
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 28672,
+            "K": 4096,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 28672 -K 4096"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 4096,
+            "K": 14336,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 4096 -K 14336"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 6144,
+            "K": 4096,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 6144 -K 4096"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 4096,
+            "K": 4096,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 4096 -K 4096"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 28672,
+            "K": 4096,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 28672 -K 4096"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 4096,
+            "K": 14336,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 4096 -K 14336"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 6144,
+            "K": 4096,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 6144 -K 4096"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 4096,
+            "K": 4096,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 4096 -K 4096"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "rmsnorm",
+          "shapes": {
+            "N": 4096
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+            "entry_point": "rmsnorm",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 4096"
+          },
+          "shared_with": [
+            "Qwen3-235B-A22B"
+          ]
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "fused_rms_mxfp4_quant",
+          "shapes": {
+            "N": 4096
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/",
+            "entry_point": "fused_rms_mxfp4_quant",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 4096 --quant mxfp4"
+          },
+          "shared_with": [
+            "Qwen3-235B-A22B"
+          ]
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 32,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "neox"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 32 --num_kv_heads 8 --head_dim 128 --two_inputs --positions --rotate_style neox"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "hq": 32,
+            "hkv": 8,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 32 --hkv 8 --dqk 128 --dv 128"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "unified_attention",
+          "shapes": {
+            "hq": 32,
+            "hkv": 8,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+            "kernel_source": "aiter/ops/triton/attention/",
+            "entry_point": "unified_attention",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention --hq 32 --hkv 8 --dqk 128 --dv 128"
+          }
+        }
+      ]
+    },
+    "GPT-OSS 120B": {
+      "aiter_config_files": [],
+      "kernels": [
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "N": 128,
+            "K": 2880,
+            "TP_dim": null
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -N 128 -K 2880"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "N": 5120,
+            "K": 2880,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -N 5120 -K 2880"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "N": 2880,
+            "K": 4096,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -N 2880 -K 4096"
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w4",
+          "shapes": {
+            "E": 128,
+            "Dim1": 2880,
+            "Dim2": 5760,
+            "TopK": 4
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w4.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w4"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "rmsnorm",
+          "shapes": {
+            "N": 2880
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+            "entry_point": "rmsnorm",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 2880"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "fused_rms_mxfp4_quant",
+          "shapes": {
+            "N": 2880
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/",
+            "entry_point": "fused_rms_mxfp4_quant",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 2880 --quant mxfp4"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 64,
+            "num_kv_heads": 8,
+            "head_dim": 64,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "neox"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 64 --num_kv_heads 8 --head_dim 64 --two_inputs --positions --rotate_style neox"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "hq": 64,
+            "hkv": 8,
+            "dqk": 64,
+            "dv": 64,
+            "sink": true,
+            "sliding_window_left": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 64 --hkv 8 --dqk 64 --dv 64"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "unified_attention",
+          "shapes": {
+            "hq": 64,
+            "hkv": 8,
+            "dqk": 64,
+            "dv": 64,
+            "sliding_window": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+            "kernel_source": "aiter/ops/triton/attention/",
+            "entry_point": "unified_attention",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention --hq 64 --hkv 8 --dqk 64 --dv 64"
+          }
+        }
+      ]
+    },
+    "DeepSeek-R1": {
+      "aiter_config_files": [],
+      "kernels": [
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 36864,
+            "K": 7168,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 36864 -K 7168"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 7168,
+            "K": 18432,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 7168 -K 18432"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 4096,
+            "K": 7168,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 4096 -K 7168"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 7168,
+            "K": 2048,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 7168 -K 2048"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 2112,
+            "K": 7168,
+            "TP_dim": null
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 2112 -K 7168"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 24576,
+            "K": 1536,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 24576 -K 1536"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 32768,
+            "K": 512,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 32768 -K 512"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 7168,
+            "K": 16384,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 7168 -K 16384"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 36864,
+            "K": 7168,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 36864 -K 7168"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 7168,
+            "K": 18432,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 7168 -K 18432"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_afp4wfp4",
+          "shapes": {
+            "N": 4096,
+            "K": 7168,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_afp4wfp4.py",
+            "entry_point": "gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_afp4wfp4 -N 4096 -K 7168"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "N": 256,
+            "K": 7168,
+            "TP_dim": null
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -N 256 -K 7168"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a16wfp4",
+          "shapes": {
+            "B": 128,
+            "N": 512,
+            "K": 128,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a16wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a16wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a16wfp4 -N 512 -K 128"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a16wfp4",
+          "shapes": {
+            "B": 128,
+            "N": 128,
+            "K": 512,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a16wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a16wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a16wfp4 -N 128 -K 512"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a8w8",
+          "shapes": {
+            "B": 128,
+            "N": 512,
+            "K": 128,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8 -N 512 -K 128"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a8w8",
+          "shapes": {
+            "B": 128,
+            "N": 128,
+            "K": 512,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8 -N 128 -K 512"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_afp4wfp4",
+          "shapes": {
+            "B": 128,
+            "N": 512,
+            "K": 128,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_afp4wfp4 -N 512 -K 128"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_afp4wfp4",
+          "shapes": {
+            "B": 128,
+            "N": 128,
+            "K": 512,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_afp4wfp4 -N 128 -K 512"
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8_blockscale",
+          "shapes": {
+            "E": 256,
+            "Dim1": 7168,
+            "Dim2": 4096,
+            "TopK": 8
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8_blockscale"
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a4w4",
+          "shapes": {
+            "E": 256,
+            "Dim1": 7168,
+            "Dim2": 4096,
+            "TopK": 8
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a4w4.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a4w4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a4w4"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "rmsnorm",
+          "shapes": {
+            "N": 7168
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+            "entry_point": "rmsnorm",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 7168"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "rmsnorm",
+          "shapes": {
+            "N": 1536
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+            "entry_point": "rmsnorm",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 1536"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "rmsnorm",
+          "shapes": {
+            "N": 512
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+            "entry_point": "rmsnorm",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 512"
+          },
+          "shared_with": [
+            "Kimi-K2 Thinking"
+          ]
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "fused_rms_mxfp4_quant",
+          "shapes": {
+            "N": 7168
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/",
+            "entry_point": "fused_rms_mxfp4_quant",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 7168 --quant mxfp4"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "fused_rms_mxfp4_quant",
+          "shapes": {
+            "N": 1536
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/",
+            "entry_point": "fused_rms_mxfp4_quant",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 1536 --quant mxfp4"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "fused_rms_mxfp4_quant",
+          "shapes": {
+            "N": 512
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/",
+            "entry_point": "fused_rms_mxfp4_quant",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 512 --quant mxfp4"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 128,
+            "num_kv_heads": 128,
+            "head_dim": 64,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "gptj"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 128 --num_kv_heads 128 --head_dim 64 --two_inputs --positions --rotate_style gptj"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 128,
+            "num_kv_heads": 1,
+            "head_dim": 64,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "gptj"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 128 --num_kv_heads 1 --head_dim 64 --two_inputs --positions --rotate_style gptj"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "comment": "Prefill",
+            "hq": 128,
+            "hkv": 128,
+            "dqk": 192,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 128 --hkv 128 --dqk 192 --dv 128"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mla",
+          "shapes": {
+            "comment": "Decode",
+            "hq": 128,
+            "hkv": 1,
+            "dqk": 576,
+            "dv": 512
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mla_decode.py",
+            "kernel_source": "aiter/ops/triton/attention/mla.py",
+            "entry_point": "mla_decode",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mla_decode"
+          }
+        }
+      ]
+    },
+    "Llama4 Maverick": {
+      "aiter_config_files": [],
+      "kernels": [
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 32768,
+            "K": 5120,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 32768 -K 5120"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 5120,
+            "K": 16384,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 5120 -K 16384"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_per_token_scale",
+          "shapes": {
+            "N": 16384,
+            "K": 5120,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_per_token_scale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8.py",
+            "entry_point": "gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_per_token_scale -N 16384 -K 5120"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "N": 128,
+            "K": 5120,
+            "TP_dim": null
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -N 128 -K 5120"
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
+          "shapes": {
+            "E": 128,
+            "Dim1": 5120,
+            "Dim2": 16384,
+            "TopK": 1
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
+          }
+        },
+        {
+          "op_type": "normalization",
+          "kernel_type": "rmsnorm",
+          "shapes": {
+            "N": 5120
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rmsnorm.py",
+            "kernel_source": "aiter/ops/triton/normalization/rmsnorm.py",
+            "entry_point": "rmsnorm",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rmsnorm -N 5120"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 40,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "neox"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 40 --num_kv_heads 8 --head_dim 128 --two_inputs --positions --rotate_style neox"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "comment": "Text",
+            "hq": 40,
+            "hkv": 8,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 40 --hkv 8 --dqk 128 --dv 128"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "comment": "Vision",
+            "hq": 16,
+            "hkv": 16,
+            "dqk": 88,
+            "dv": 88
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 16 --hkv 16 --dqk 88 --dv 88"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "unified_attention",
+          "shapes": {
+            "hq": 40,
+            "hkv": 8,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+            "kernel_source": "aiter/ops/triton/attention/",
+            "entry_point": "unified_attention",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention --hq 40 --hkv 8 --dqk 128 --dv 128"
+          }
+        }
+      ]
+    },
+    "Qwen3-235B-A22B": {
+      "aiter_config_files": [],
+      "kernels": [
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "N": 128,
+            "K": 4096,
+            "TP_dim": null
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -N 128 -K 4096"
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
+          "shapes": {
+            "E": 128,
+            "Dim1": 4096,
+            "Dim2": 3072,
+            "TopK": 8
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 64,
+            "num_kv_heads": 4,
+            "head_dim": 128,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "neox"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 64 --num_kv_heads 4 --head_dim 128 --two_inputs --positions --rotate_style neox"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "hq": 64,
+            "hkv": 4,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 64 --hkv 4 --dqk 128 --dv 128"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "unified_attention",
+          "shapes": {
+            "hq": 64,
+            "hkv": 4,
+            "dqk": 128,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+            "kernel_source": "aiter/ops/triton/attention/",
+            "entry_point": "unified_attention",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention --hq 64 --hkv 4 --dqk 128 --dv 128"
+          }
+        }
+      ]
+    },
+    "Kimi-K2 Thinking": {
+      "aiter_config_files": [],
+      "kernels": [
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 36864,
+            "K": 7168,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 36864 -K 7168"
+          },
+          "shared_with": [
+            "DeepSeek-R1"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 7168,
+            "K": 18432,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 7168 -K 18432"
+          },
+          "shared_with": [
+            "DeepSeek-R1"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 4096,
+            "K": 7168,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 4096 -K 7168"
+          },
+          "shared_with": [
+            "DeepSeek-R1"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 7168,
+            "K": 2048,
+            "TP_dim": "K"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 7168 -K 2048"
+          },
+          "shared_with": [
+            "DeepSeek-R1"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 2112,
+            "K": 7168,
+            "TP_dim": null
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 2112 -K 7168"
+          },
+          "shared_with": [
+            "DeepSeek-R1"
+          ]
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 12288,
+            "K": 1536,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 12288 -K 1536"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a8w8_blockscale",
+          "shapes": {
+            "N": 16384,
+            "K": 512,
+            "TP_dim": "N"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a8w8_blockscale.py",
+            "entry_point": "gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a8w8_blockscale -N 16384 -K 512"
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "N": 256,
+            "K": 7168,
+            "TP_dim": null
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -N 256 -K 7168"
+          },
+          "shared_with": [
+            "DeepSeek-R1"
+          ]
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a16wfp4",
+          "shapes": {
+            "B": 64,
+            "N": 512,
+            "K": 128,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a16wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a16wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a16wfp4 -N 512 -K 128"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a16wfp4",
+          "shapes": {
+            "B": 64,
+            "N": 128,
+            "K": 512,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a16wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a16wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a16wfp4 -N 128 -K 512"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a8w8",
+          "shapes": {
+            "B": 64,
+            "N": 512,
+            "K": 128,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8 -N 512 -K 128"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a8w8",
+          "shapes": {
+            "B": 64,
+            "N": 128,
+            "K": 512,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8 -N 128 -K 512"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_afp4wfp4",
+          "shapes": {
+            "B": 64,
+            "N": 512,
+            "K": 128,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_afp4wfp4 -N 512 -K 128"
+          }
+        },
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_afp4wfp4",
+          "shapes": {
+            "B": 64,
+            "N": 128,
+            "K": 512,
+            "TP_dim": "B"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_afp4wfp4.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_afp4wfp4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_afp4wfp4 -N 128 -K 512"
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8_blockscale",
+          "shapes": {
+            "E": 384,
+            "Dim1": 7168,
+            "Dim2": 4096,
+            "TopK": 8
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8_blockscale.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8_blockscale",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8_blockscale"
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w4",
+          "shapes": {
+            "E": 384,
+            "Dim1": 7168,
+            "Dim2": 4096,
+            "TopK": 8
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w4.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w4"
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a4w4",
+          "shapes": {
+            "E": 384,
+            "Dim1": 7168,
+            "Dim2": 4096,
+            "TopK": 8
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a4w4.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a4w4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a4w4"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 64,
+            "num_kv_heads": 64,
+            "head_dim": 64,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "gptj"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 64 --num_kv_heads 64 --head_dim 64 --two_inputs --positions --rotate_style gptj"
+          }
+        },
+        {
+          "op_type": "rope",
+          "kernel_type": "rope",
+          "shapes": {
+            "num_heads": 64,
+            "num_kv_heads": 1,
+            "head_dim": 64,
+            "two_inputs": "true",
+            "positions": "true",
+            "rotate_style": "gptj"
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_rope.py",
+            "kernel_source": "aiter/ops/triton/rope/rope.py",
+            "entry_point": "rope",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_rope --num_heads 64 --num_kv_heads 1 --head_dim 64 --two_inputs --positions --rotate_style gptj"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mha",
+          "shapes": {
+            "comment": "Prefill",
+            "hq": 64,
+            "hkv": 64,
+            "dqk": 192,
+            "dv": 128
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mha.py",
+            "kernel_source": "aiter/ops/triton/attention/mha.py",
+            "entry_point": "mha",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mha --hq 64 --hkv 64 --dqk 192 --dv 128"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "mla",
+          "shapes": {
+            "comment": "Decode",
+            "hq": 64,
+            "hkv": 1,
+            "dqk": 576,
+            "dv": 512
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_mla_decode.py",
+            "kernel_source": "aiter/ops/triton/attention/mla.py",
+            "entry_point": "mla_decode",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_mla_decode"
+          }
+        }
+      ]
+    },
+    "Gemma-4 31B": {
+      "aiter_config_files": [],
+      "kernels": [
+        {
+          "op_type": "attention",
+          "kernel_type": "unified_attention",
+          "shapes": {
+            "comment": "Full/global attention (10 of 60 layers)",
+            "hq": 32,
+            "hkv": 4,
+            "dqk": 512,
+            "dv": 512,
+            "block_size": 64
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+            "kernel_source": "aiter/ops/triton/attention/",
+            "entry_point": "unified_attention",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention --hq 32 --hkv 4 --dqk 512 --dv 512"
+          }
+        },
+        {
+          "op_type": "attention",
+          "kernel_type": "unified_attention",
+          "shapes": {
+            "comment": "Sliding-window attention (50 of 60 layers)",
+            "hq": 32,
+            "hkv": 16,
+            "dqk": 256,
+            "dv": 256,
+            "sliding_window": 1024,
+            "block_size": 32
+          },
+          "aiter_kernel_name": null,
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_unified_attention.py",
+            "kernel_source": "aiter/ops/triton/attention/",
+            "entry_point": "unified_attention",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_unified_attention --hq 32 --hkv 16 --dqk 256 --dv 256"
+          }
+        }
+      ]
+    },
+    "kimi-k3-tp8": {
       "aiter_config_files": [
-        "dsv3_a8w8_bpreshuffle_tuned_gemm.csv",
-        "dsv3_bf16_tuned_gemm.csv"
+        "a8w8_bpreshuffle_tuned_gemm_kimik3tp8.csv",
+        "kimik3tp8_tuned_grouped_fmoe.csv"
+      ],
+      "kernels": [
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
+          "shapes": {
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "grouped_gemm1_fp4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
+          },
+          "performance": {
+            "us": 6.3065
+          },
+          "shared_with": [
+            "deepseek-r1",
+            "deepseek-v4.1",
+            "gptoss",
+            "kimi-k2",
+            "kimi-k3",
+            "minimax-m3",
+            "qwen3.5-35b"
+          ]
+        }
+      ]
+    },
+    "minimax-m3": {
+      "aiter_config_files": [
+        "a8w8_bpreshuffle_tuned_gemm_minimax_m3.csv",
+        "minimax_m3_gfx1250_tuned_grouped_fmoe.csv"
+      ],
+      "kernels": [
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
+          "shapes": {
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "grouped_gemm1_fp4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
+          },
+          "performance": {
+            "us": 22.07
+          },
+          "shared_with": [
+            "deepseek-r1",
+            "deepseek-v4.1",
+            "gptoss",
+            "kimi-k2",
+            "kimi-k3",
+            "kimi-k3-tp8",
+            "qwen3.5-35b"
+          ]
+        }
+      ]
+    },
+    "deepseek-r1": {
+      "aiter_config_files": [
+        "dsr1_a4w4_mxscale_bpreshuffle_tuned_gemm.csv",
+        "dsr1_bf16_tuned_gemm.csv",
+        "dsr1_tuned_grouped_fmoe.csv"
       ],
       "kernels": [
         {
           "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
           "shapes": {
-            "M": 64,
-            "N": 7168,
-            "K": 4096,
-            "dtype": "fp8"
+            "M": 768,
+            "N": 2112,
+            "K": 7168,
+            "dtype": "bfloat16"
           },
-          "aiter_kernel_name": "flydsl_bpreshuffle_wmma_t64x64x512_mw2_nw2_nb4_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 64 --N 7168 --K 4096",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 64 --N 7168 --K 4096",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/gemm_a16w16_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_bpreshuffle_wmma_t64x64x512_mw2_nw2_nb4_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/gemm_a16w16_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "0"
+          "aiter_kernel_name": "auto",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 768 -N 2112 -K 7168"
           },
           "performance": {
-            "us": 6.5725,
-            "tflops": 571.79,
-            "bw": 4646.6
+            "us": 27.1251,
+            "tflops": 857.26,
+            "bw": 1641.72
           }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "M": 1280,
+            "N": 2112,
+            "K": 7168,
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "auto",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 1280 -N 2112 -K 7168"
+          },
+          "performance": {
+            "us": 28.9209,
+            "tflops": 1340.05,
+            "bw": 1868.35
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "M": 1792,
+            "N": 2112,
+            "K": 7168,
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "auto",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 1792 -N 2112 -K 7168"
+          },
+          "performance": {
+            "us": 32.9531,
+            "tflops": 1646.51,
+            "bw": 1928.11
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "M": 2560,
+            "N": 2112,
+            "K": 7168,
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "opus_gemm_gfx1250_4wave_wl_co_128x128x192x128_4x1_16x16x32_0x0x0_w2x2_c4x4_p3_v1024w1",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 2560 -N 2112 -K 7168"
+          },
+          "performance": {
+            "us": 40.0694,
+            "tflops": 1934.41,
+            "bw": 1941.41
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "M": 3072,
+            "N": 2112,
+            "K": 7168,
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "auto",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 3072 -N 2112 -K 7168"
+          },
+          "performance": {
+            "us": 51.0414,
+            "tflops": 1822.3,
+            "bw": 1710.26
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "M": 3584,
+            "N": 2112,
+            "K": 7168,
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "auto",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 3584 -N 2112 -K 7168"
+          },
+          "performance": {
+            "us": 54.8421,
+            "tflops": 1978.68,
+            "bw": 1765.01
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "M": 4608,
+            "N": 2112,
+            "K": 7168,
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "opus_gemm_gfx1250_4wave_wlr_co_128x256x256x64_4x1_16x16x32_0x0x0_w2x2_c4x4_p4_v1024w1",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 4608 -N 2112 -K 7168"
+          },
+          "performance": {
+            "us": 81.796,
+            "tflops": 1705.7,
+            "bw": 1415.74
+          }
+        },
+        {
+          "op_type": "gemm",
+          "kernel_type": "gemm_a16w16",
+          "shapes": {
+            "M": 5120,
+            "N": 2112,
+            "K": 7168,
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "opus_gemm_gfx1250_4wave_wl_co_128x128x192x128_4x1_16x16x32_0x0x0_w2x2_c4x4_p3_v1024w1",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_gemm_a16w16.py",
+            "kernel_source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+            "entry_point": "gemm_a16w16",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 5120 -N 2112 -K 7168"
+          },
+          "performance": {
+            "us": 86.2983,
+            "tflops": 1796.34,
+            "bw": 1452.0
+          }
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
+          "shapes": {
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "grouped_gemm1_fp4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
+          },
+          "shared_with": [
+            "deepseek-v4.1",
+            "gptoss",
+            "kimi-k2",
+            "kimi-k3",
+            "kimi-k3-tp8",
+            "minimax-m3",
+            "qwen3.5-35b"
+          ]
+        }
+      ]
+    },
+    "deepseek-v4.1": {
+      "aiter_config_files": [
+        "dsv41_a8w8_blockscale_mxscale_bpreshuffle_tuned_gemm.csv",
+        "dsv41_batched_gemm_a8w8_blockscale_mxscale_bpreshuffle_tuned.csv",
+        "dsv41_bf16_tuned_gemm.csv",
+        "dsv41_flash_tuned_grouped_fmoe.csv"
+      ],
+      "kernels": [
+        {
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a8w8",
+          "shapes": {
+            "dtype": "mxfp8"
+          },
+          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t16x64x1024_mw1_nw4_nb3_sk1_cm1_cn1",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8"
+          },
+          "performance": {
+            "us": 4.971,
+            "tflops": 13.5,
+            "bw": 6.76
+          },
+          "shared_with": [
+            "deepseek-v4"
+          ]
+        },
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
+          "shapes": {
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "grouped_gemm1_fp4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
+          },
+          "performance": {
+            "us": 17.8447
+          },
+          "shared_with": [
+            "deepseek-r1",
+            "gptoss",
+            "kimi-k2",
+            "kimi-k3",
+            "kimi-k3-tp8",
+            "minimax-m3",
+            "qwen3.5-35b"
+          ]
         }
       ]
     },
@@ -246,1147 +2453,209 @@
       ],
       "kernels": [
         {
-          "op_type": "gemm",
+          "op_type": "batched_gemm",
+          "kernel_type": "batched_gemm_a8w8",
           "shapes": {
-            "M": 512,
-            "N": 32768,
-            "K": 1024,
             "dtype": "mxfp8"
           },
-          "aiter_kernel_name": "flydsl_mxfp8_128_bpreshuffle_wmma_t256x256x128_mw2_nw2_nb4_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 512 -N 32768 -K 1024 --scale_preshuffled -BK 256",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 512 --N 32768 --K 1024",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_mxfp8_128_bpreshuffle_wmma_t256x256x128_mw2_nw2_nb4_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "128x128"
+          "aiter_kernel_name": "flydsl_bmm_mxfp8_128_wmma_t256x128x256_mw4_nw1_nb3_sk1_cm1_cn1_pre",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_batched_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/gemm/batched/",
+            "entry_point": "batched_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_batched_gemm_a8w8"
           },
           "performance": {
-            "us": 17.3261,
-            "tflops": 1983.12,
-            "bw": 3903.54
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 2048,
-            "N": 16384,
-            "K": 1536,
-            "dtype": "mxfp8"
+            "us": 24.214,
+            "tflops": 2838.0,
+            "bw": 2262.67
           },
-          "aiter_kernel_name": "flydsl_mxfp8_128_bpreshuffle_wmma_t256x256x256_mw2_nw2_nb2_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 2048 -N 16384 -K 1536 --scale_preshuffled -BK 256",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 2048 --N 16384 --K 1536",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_mxfp8_128_bpreshuffle_wmma_t256x256x256_mw2_nw2_nb2_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "128x128"
-          },
-          "performance": {
-            "us": 32.1791,
-            "tflops": 3203.3,
-            "bw": 2965.29
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 16384,
-            "N": 2048,
-            "K": 7168,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_mxfp8_128_bpreshuffle_compute_wmma_t256x256x128_mw2_nw2_nb4_sk1_cm4_cn4_ps2",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 16384 -N 2048 -K 7168 --scale_preshuffled -BK 256",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 16384 --N 2048 --K 7168",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_mxfp8_128_bpreshuffle_compute_wmma_t256x256x128_mw2_nw2_nb4_sk1_cm4_cn4_ps2",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "128x128"
-          },
-          "performance": {
-            "us": 80.433,
-            "tflops": 5980.58,
-            "bw": 2476.96
-          }
+          "shared_with": [
+            "deepseek-v4.1"
+          ]
         }
       ]
     },
-    "deepseek-v4.1": {
+    "gptoss": {
       "aiter_config_files": [
-        "dsv41_a8w8_blockscale_mxscale_bpreshuffle_tuned_gemm.csv",
-        "dsv41_batched_gemm_a8w8_blockscale_mxscale_bpreshuffle_tuned.csv",
-        "dsv41_bf16_tuned_gemm.csv",
-        "dsv41_tuned_grouped_fmoe.csv"
+        "gptoss_bf16_tuned_gemm.csv",
+        "gptoss_gfx1250_tuned_grouped_fmoe.csv"
       ],
       "kernels": [
         {
-          "op_type": "gemm",
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
           "shapes": {
-            "M": 18,
-            "N": 384,
-            "K": 5120,
             "dtype": "bfloat16"
           },
-          "aiter_kernel_name": "flydsl_hgemm_abf16_wbf16_bf16_t16x16x256x5_ks5_w1x1x1_bias0_ktail0_gm0_pht_gfx1250",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 18 --N 384 --K 5120",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 18 --N 384 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/gemm_a16w16_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_hgemm_abf16_wbf16_bf16_t16x16x256x5_ks5_w1x1x1_bias0_ktail0_gm0_pht_gfx1250",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/gemm_a16w16_gfx1250.py"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "flydsl",
-            "splitK": "5"
-          },
-          "performance": {
-            "us": 4.0365,
-            "tflops": 17.53,
-            "bw": 1023.24
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 36,
-            "N": 384,
-            "K": 5120,
-            "dtype": "bfloat16"
-          },
-          "aiter_kernel_name": "flydsl_hgemm_abf16_wbf16_bf16_t16x16x256x5_ks5_w1x1x1_bias0_ktail0_gm0_pft_gfx1250",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 36 --N 384 --K 5120",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 36 --N 384 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/gemm_a16w16_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_hgemm_abf16_wbf16_bf16_t16x16x256x5_ks5_w1x1x1_bias0_ktail0_gm0_pft_gfx1250",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/gemm_a16w16_gfx1250.py"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "flydsl",
-            "splitK": "5"
-          },
-          "performance": {
-            "us": 4.2087,
-            "tflops": 33.63,
-            "bw": 1028.45
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 512,
-            "N": 32,
-            "K": 5120,
-            "dtype": "bfloat16"
-          },
-          "aiter_kernel_name": "flydsl_hgemm_abf16_wbf16_bf16_t16x16x256x4_ks8_w1x1x1_bias0_ktail0_gm0_pht_gfx1250",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 512 --N 32 --K 5120",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 512 --N 32 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/gemm_a16w16_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_hgemm_abf16_wbf16_bf16_t16x16x256x4_ks8_w1x1x1_bias0_ktail0_gm0_pht_gfx1250",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/gemm_a16w16_gfx1250.py"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "flydsl",
-            "splitK": "8"
-          },
-          "performance": {
-            "us": 4.2019,
-            "tflops": 39.93,
-            "bw": 1333.52
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 768,
-            "N": 512,
-            "K": 5120,
-            "dtype": "bfloat16"
-          },
-          "aiter_kernel_name": "flydsl_hgemm_abf16_wbf16_bf16_t64x64x128x4_ks5_w4x2x1_bias0_ktail0_gm0_pht_gfx1250",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 768 --N 512 --K 5120",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 768 --N 512 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/gemm_a16w16_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_hgemm_abf16_wbf16_bf16_t64x64x128x4_ks5_w4x2x1_bias0_ktail0_gm0_pht_gfx1250",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/gemm_a16w16_gfx1250.py"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "flydsl",
-            "splitK": "5"
-          },
-          "performance": {
-            "us": 8.7452,
-            "tflops": 460.43,
-            "bw": 1588.72
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 3072,
-            "N": 512,
-            "K": 5120,
-            "dtype": "bfloat16"
-          },
-          "aiter_kernel_name": "flydsl_hgemm_abf16_wbf16_bf16_t64x128x128x5_ks1_w2x2x1_bias0_ktail0_gm0_pht_gfx1250",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 3072 --N 512 --K 5120",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 3072 --N 512 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/gemm_a16w16_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_hgemm_abf16_wbf16_bf16_t64x128x128x5_ks1_w2x2x1_bias0_ktail0_gm0_pht_gfx1250",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/gemm_a16w16_gfx1250.py"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "flydsl",
-            "splitK": "1"
-          },
-          "performance": {
-            "us": 18.4788,
-            "tflops": 871.6,
-            "bw": 2156.3
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 5120,
-            "N": 512,
-            "K": 5120,
-            "dtype": "bfloat16"
-          },
-          "aiter_kernel_name": "opus_gemm_gfx1250_4wave_wl_co_128x96x128x128_4x1_16x16x32_0x0x0_w2x2_c4x4_p3_v1024w1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 5120 --N 512 --K 5120",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 5120 --N 512 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "opus",
-            "splitK": "0"
-          },
-          "performance": {
-            "us": 21.224,
-            "tflops": 1264.77,
-            "bw": 2964.31
-          }
-        },
-        {
-          "op_type": "batched_gemm",
-          "shapes": {
-            "M": 1,
-            "N": 1024,
-            "K": 4096,
-            "B": 8,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t16x64x1024_mw1_nw4_nb3_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 1 -N 1024 -K 4096 --scale_preshuffled -BK 128 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 1 --N 1024 --K 4096",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "32x32"
-          },
-          "performance": {
-            "us": 4.971,
-            "tflops": 13.5,
-            "bw": 6.76
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 5,
-            "N": 1792,
-            "K": 5120,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t16x64x512_mw1_nw4_nb4_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 5 -N 1792 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 5 --N 1792 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_bmm_mxfp8_32_wmma_t16x64x512_mw1_nw4_nb4_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "32x32"
-          },
-          "performance": {
-            "us": 4.941,
-            "tflops": 18.57,
-            "bw": 1.87
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 15,
-            "N": 1792,
-            "K": 5120,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t32x32x1024_mw2_nw2_nb4_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 15 -N 1792 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 15 --N 1792 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_bmm_mxfp8_32_wmma_t32x32x1024_mw2_nw2_nb4_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "32x32"
-          },
-          "performance": {
-            "us": 5.136,
-            "tflops": 53.59,
-            "bw": 1.81
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 20,
-            "N": 4608,
-            "K": 5120,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t32x32x1024_mw2_nw2_nb3_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 20 -N 4608 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 20 --N 4608 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_bmm_mxfp8_32_wmma_t32x32x1024_mw2_nw2_nb3_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "32x32"
-          },
-          "performance": {
-            "us": 5.394,
-            "tflops": 174.97,
-            "bw": 4.43
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 64,
-            "N": 1536,
-            "K": 5120,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t32x32x512_mw2_nw2_nb2_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 64 -N 1536 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 64 --N 1536 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_bmm_mxfp8_32_wmma_t32x32x512_mw2_nw2_nb2_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "32x32"
-          },
-          "performance": {
-            "us": 14.774,
-            "tflops": 68.14
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 200,
-            "N": 4608,
-            "K": 5120,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t64x128x512_mw1_nw4_nb3_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 200 -N 4608 -K 5120 --scale_preshuffled -BK 128 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 200 --N 4608 --K 5120",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_bmm_mxfp8_32_wmma_t64x128x512_mw1_nw4_nb3_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "32x32"
-          },
-          "performance": {
-            "us": 8.876,
-            "tflops": 1063.26,
-            "bw": 2.98
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 320,
-            "N": 5120,
-            "K": 2304,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t64x128x256_mw1_nw4_nb4_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 320 -N 5120 -K 2304 --scale_preshuffled -BK 256",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 320 --N 5120 --K 2304",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_bmm_mxfp8_32_wmma_t64x128x256_mw1_nw4_nb4_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "32x32"
-          },
-          "performance": {
-            "us": 5.804,
-            "tflops": 1300.81,
-            "bw": 2.72
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 1024,
-            "N": 8192,
-            "K": 1280,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_bmm_mxfp8_32_wmma_t128x256x256_mw2_nw2_nb3_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 1024 -N 8192 -K 1280 --scale_preshuffled -BK 256",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 1024 --N 8192 --K 1280",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_bmm_mxfp8_32_wmma_t128x256x256_mw2_nw2_nb3_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "32x32"
-          },
-          "performance": {
-            "us": 18.054,
-            "tflops": 1189.5
-          }
+          "aiter_kernel_name": "grouped_gemm1_fp4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
+          },
+          "shared_with": [
+            "deepseek-r1",
+            "deepseek-v4.1",
+            "kimi-k2",
+            "kimi-k3",
+            "kimi-k3-tp8",
+            "minimax-m3",
+            "qwen3.5-35b"
+          ]
         }
       ]
     },
     "kimi-k2": {
       "aiter_config_files": [
-        "kimik2_bf16_tuned_gemm.csv"
+        "kimik2_bf16_tuned_gemm.csv",
+        "kimik2_gfx1250_tuned_grouped_fmoe.csv"
       ],
       "kernels": [
         {
-          "op_type": "gemm",
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
           "shapes": {
-            "M": 256,
-            "N": 1536,
-            "K": 1536,
             "dtype": "bfloat16"
           },
-          "aiter_kernel_name": "flydsl_hgemm_abf16_wbf16_bf16_t64x64x128x6_ks1_w4x2x1_bias0_ktail0_gm0_pht_gfx1250",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 256 --N 1536 --K 1536",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 256 --N 1536 --K 1536",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/gemm_a16w16_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_hgemm_abf16_wbf16_bf16_t64x64x128x6_ks1_w4x2x1_bias0_ktail0_gm0_pht_gfx1250",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/gemm_a16w16_gfx1250.py"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "flydsl",
-            "splitK": "1"
+          "aiter_kernel_name": "grouped_gemm1_fp4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
           },
           "performance": {
-            "us": 6.1866,
-            "tflops": 195.25,
-            "bw": 1016.95
-          }
+            "us": 22.04
+          },
+          "shared_with": [
+            "deepseek-r1",
+            "deepseek-v4.1",
+            "gptoss",
+            "kimi-k3",
+            "kimi-k3-tp8",
+            "minimax-m3",
+            "qwen3.5-35b"
+          ]
         }
       ]
     },
     "kimi-k3": {
       "aiter_config_files": [
+        "kimik3_a4w4_mxscale_bpreshuffle_tuned_gemm.csv",
         "kimik3_a8w8_blockscale_mxscale_bpreshuffle_tuned_gemm.csv",
         "kimik3_bf16_tuned_gemm.csv",
         "kimik3_gfx1250_tuned_grouped_fmoe.csv"
       ],
       "kernels": [
         {
-          "op_type": "gemm",
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
           "shapes": {
-            "M": 1,
-            "N": 12,
-            "K": 7168,
             "dtype": "bfloat16"
           },
-          "aiter_kernel_name": "opus_gemm_gfx1250_splitk_cluster_tdm_ws_128x16x32x512_1x2_16x16x32_0x0x0_p3w1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 1 --N 12 --K 7168",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 1 --N 12 --K 7168",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "opus",
-            "splitK": "6"
+          "aiter_kernel_name": "grouped_gemm1_fp4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
           },
           "performance": {
-            "us": 3.9181,
-            "tflops": 0.04,
-            "bw": 47.57
-          }
-        },
+            "us": 136.9740020891
+          },
+          "shared_with": [
+            "deepseek-r1",
+            "deepseek-v4.1",
+            "gptoss",
+            "kimi-k2",
+            "kimi-k3-tp8",
+            "minimax-m3",
+            "qwen3.5-35b"
+          ]
+        }
+      ]
+    },
+    "qwen3.8-flash-next": {
+      "aiter_config_files": [
+        "qwen38_flash_next_bf16_tuned_gemm.csv",
+        "qwen38_flash_next_gfx1250_tuned_grouped_fmoe.csv"
+      ],
+      "kernels": [
         {
-          "op_type": "gemm",
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a4w4",
           "shapes": {
-            "M": 2,
-            "N": 1536,
-            "K": 128,
             "dtype": "bfloat16"
           },
-          "aiter_kernel_name": "auto",
-          "framework": "auto",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 2 -N 1536 -K 128 --block_k 64",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 2 --N 1536 --K 128",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "triton",
-            "splitK": "0"
+          "aiter_kernel_name": "grouped_gemm1_a4w4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a4w4.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a4w4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a4w4"
           },
           "performance": {
-            "us": 3.9747,
-            "tflops": 0.2,
-            "bw": 100.6
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 8,
-            "N": 40960,
-            "K": 7168,
-            "dtype": "bfloat16"
-          },
-          "aiter_kernel_name": "auto",
-          "framework": "auto",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 8 --N 40960 --K 7168",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 8 --N 40960 --K 7168",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "triton",
-            "splitK": "0"
-          },
-          "performance": {
-            "us": 50.5856,
-            "tflops": 92.86,
-            "bw": 11623.32
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 128,
-            "N": 3072,
-            "K": 512,
-            "dtype": "bfloat16"
-          },
-          "aiter_kernel_name": "auto",
-          "framework": "auto",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 128 --N 3072 --K 512",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 128 --N 3072 --K 512",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "triton",
-            "splitK": "0"
-          },
-          "performance": {
-            "us": 5.8065,
-            "tflops": 69.35,
-            "bw": 699.77
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 16384,
-            "N": 128,
-            "K": 7168,
-            "dtype": "bfloat16"
-          },
-          "aiter_kernel_name": "auto",
-          "framework": "auto",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 16384 --N 128 --K 7168",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 16384 --N 128 --K 7168",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "triton",
-            "splitK": "0"
-          },
-          "performance": {
-            "us": 54.9906,
-            "tflops": 546.73,
-            "bw": 4380.94
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 2,
-            "N": 7168,
-            "K": 1024,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_mxfp8_128_bpreshuffle_wmma_t32x32x256_mw2_nw2_nb4_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 2 -N 7168 -K 1024 --scale_preshuffled -BK 128 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 2 --N 7168 --K 1024",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_mxfp8_128_bpreshuffle_wmma_t32x32x256_mw2_nw2_nb4_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "128x128"
-          },
-          "performance": {
-            "us": 3.3804,
-            "tflops": 8.69,
-            "bw": 2180.44
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 32,
-            "N": 12288,
-            "K": 1536,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_mxfp8_128_bpreshuffle_wmma_t32x64x256_mw2_nw2_nb4_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 32 -N 12288 -K 1536 --scale_preshuffled -BK 128 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 32 --N 12288 --K 1536",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_mxfp8_128_bpreshuffle_wmma_t32x64x256_mw2_nw2_nb4_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "128x128"
-          },
-          "performance": {
-            "us": 4.4827,
-            "tflops": 269.47,
-            "bw": 4396.89
-          }
-        },
-        {
-          "op_type": "gemm",
-          "shapes": {
-            "M": 128,
-            "N": 1536,
-            "K": 128,
-            "dtype": "mxfp8"
-          },
-          "aiter_kernel_name": "flydsl_mxfp8_128_bpreshuffle_wmma_t16x128x128_mw1_nw4_nb2_sk1_cm1_cn1",
-          "framework": "flydsl",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "mxfp_gemm_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/mxfp_gemm_cdna5.py -M 128 -N 1536 -K 128 --scale_preshuffled -BK 64 --schedule baseline",
-            "compile_call": "triton.compile(fn=mxfp_gemm_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 128 --N 1536 --K 128",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "flydsl": {
-            "source": "aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py",
-            "source_repo": "aiter",
-            "entry_point": "flydsl_mxfp8_128_bpreshuffle_wmma_t16x128x128_mw1_nw4_nb2_sk1_cm1_cn1",
-            "run_command": "python3 /root/KernelExtract/aiter/aiter/ops/flydsl/mxfp8_bpreshuffle_gemm_gfx1250.py"
-          },
-          "extra_params": {
-            "libtype": "flydsl",
-            "splitK": "1",
-            "w_scale_block": "128x128"
-          },
-          "performance": {
-            "us": 2.0239,
-            "tflops": 24.87,
-            "bw": 299.52
+            "us": 15.448193548387133
           }
         }
       ]
     },
-    "minimax-m3-eagle": {
+    "qwen3.5-35b": {
       "aiter_config_files": [
-        "minimax_m3_eagle_bf16_tuned_gemm.csv"
+        "qwen3_5_35b_a3b_tuned_grouped_fmoe.csv"
       ],
       "kernels": [
         {
-          "op_type": "gemm",
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w8",
           "shapes": {
-            "M": 4,
-            "N": 6144,
-            "K": 4608,
             "dtype": "bfloat16"
           },
-          "aiter_kernel_name": "auto",
-          "framework": "auto",
-          "gluon": {
-            "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
-            "source_repo": "triton",
-            "entry_point": "persistent_gemm_tdm_pipelined_kernel",
-            "target": "hip:gfx1250:64",
-            "run_command": "python3 /root/KernelExtract/triton/third_party/amd/python/examples/gluon/f16_gemm_cdna5.py --target hip:gfx1250:64 --M 4 --N 6144 --K 4608",
-            "compile_call": "triton.compile(fn=persistent_gemm_tdm_pipelined_kernel, target=triton.runtime.driver.active.get_current_target(), signature=...)"
-          },
-          "triton": {
-            "source": "python/triton_kernels/triton_kernels/matmul.py",
-            "source_repo": "triton",
-            "entry_point": "matmul",
-            "run_command": "python3 /root/KernelExtract/triton/python/triton_kernels/triton_kernels/matmul.py --M 4 --N 6144 --K 4608",
-            "compile_call": "triton.compile(fn=matmul, target='hip:gfx1250', signature=...)"
-          },
-          "extra_params": {
-            "bias": "False",
-            "scaleAB": "False",
-            "bpreshuffle": "False",
-            "libtype": "triton",
-            "splitK": "0"
+          "aiter_kernel_name": "grouped_gemm1_fp4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w8.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w8",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w8"
           },
           "performance": {
-            "us": 6.2501,
-            "tflops": 36.24,
-            "bw": 9073.31
+            "us": 8.776
+          },
+          "shared_with": [
+            "deepseek-r1",
+            "deepseek-v4.1",
+            "gptoss",
+            "kimi-k2",
+            "kimi-k3",
+            "kimi-k3-tp8",
+            "minimax-m3"
+          ]
+        }
+      ]
+    },
+    "qwen3.5-397b": {
+      "aiter_config_files": [
+        "qwen3_5_397b_bf16_tuned_gemm.csv",
+        "qwen3_5_397b_tuned_grouped_fmoe.csv"
+      ],
+      "kernels": [
+        {
+          "op_type": "moe",
+          "kernel_type": "moe_op_gemm_a8w4",
+          "shapes": {
+            "dtype": "bfloat16"
+          },
+          "aiter_kernel_name": "grouped_gemm1_a8w4_gugu",
+          "run": {
+            "benchmark_script": "op_tests/op_benchmarks/triton/bench_moe_gemm_a8w4.py",
+            "kernel_source": "aiter/ops/triton/moe/",
+            "entry_point": "moe_gemm_a8w4",
+            "run_command": "python -m op_tests.op_benchmarks.triton.bench_moe_gemm_a8w4"
+          },
+          "performance": {
+            "us": 52.234
           }
         }
       ]

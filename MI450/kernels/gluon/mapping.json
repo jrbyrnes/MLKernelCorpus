@@ -1,8 +1,9 @@
 {
   "source_manifest": "gluon_kernel_manifest.json",
   "target_arch": "gfx1250",
-  "triton_commit": "fd91c147ef635b9e86b87e9cf073448cf87d769d",
-  "generated_at": "2026-11-05T23:55:57.850043+00:00",
+  "triton_version": "unknown",
+  "source_commit": "fd91c147ef635b9e86b87e9cf073448cf87d769d",
+  "generated_at": "2026-12-02T18:55:57.895284+00:00",
   "kernels": [
     {
       "filename": "mxfp_fa_mha_prefill_e4m3_e4m3_b1_q1024_k1024_hq64_hk64.llir",
@@ -23,7 +24,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -45,7 +45,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -67,7 +66,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -89,11 +87,10 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
-      "filename": null,
+      "filename": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64.llir",
       "label": "MXFP FA MHA Prefill e4m3/e5m2 B1 Q1024 K1024 Hq64 Hk64",
       "op_type": "flash_attention",
       "run_command": "python3 third_party/amd/python/examples/gluon/mxfp_fa_cdna5.py --q_type e4m3 --kv_type e5m2 --batch 1 --seqlen_q 1024 --seqlen_k 1024 --num_q_heads 64 --num_k_heads 64 --head_sz 128 --pipelined --scale_type block --disable_p_scaling --profile",
@@ -110,63 +107,11 @@
         "num_warps": 4,
         "waves_per_eu": 1
       },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [
-        "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper3.llir",
-        "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper4.llir",
-        "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper10.llir"
-      ],
-      "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2.llir",
-      "deduplicated_helpers": [
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper1.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper1.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper12.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper10.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper14.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper12.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper2.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper2.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper5.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper3.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper6.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper4.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper7.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper5.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper8.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper6.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper9.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper7.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper11.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper8.llir"
-        },
-        {
-          "original": "mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper13.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper11.llir"
-        }
-      ]
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
     },
     {
-      "filename": null,
+      "filename": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8.llir",
       "label": "MXFP FA GQA Prefill e4m3/e5m2 B1 Q1024 K1024 Hq64 Hk8",
       "op_type": "flash_attention",
       "run_command": "python3 third_party/amd/python/examples/gluon/mxfp_fa_cdna5.py --q_type e4m3 --kv_type e5m2 --batch 1 --seqlen_q 1024 --seqlen_k 1024 --num_q_heads 64 --num_k_heads 8 --head_sz 128 --pipelined --scale_type block --disable_p_scaling --profile",
@@ -183,54 +128,8 @@
         "num_warps": 4,
         "waves_per_eu": 1
       },
-      "status": "deduplicated",
-      "has_amdgcn": true,
-      "additional_files": [
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper1.llir"
-      ],
-      "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2.llir",
-      "deduplicated_helpers": [
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper2.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper1.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper10.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper10.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper11.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper12.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper3.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper2.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper4.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper3.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper5.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper4.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper6.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper5.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper7.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper6.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper8.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper7.llir"
-        },
-        {
-          "original": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk8_helper9.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper8.llir"
-        }
-      ]
+      "status": "launch_failed_ir_captured",
+      "additional_files": []
     },
     {
       "filename": "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2.llir",
@@ -251,21 +150,7 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
-      "additional_files": [
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper1.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper2.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper3.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper4.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper5.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper6.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper7.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper8.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper9.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper10.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper11.llir",
-        "mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper12.llir"
-      ]
+      "additional_files": []
     },
     {
       "filename": "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1.llir",
@@ -286,21 +171,7 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
-      "additional_files": [
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper1.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper2.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper3.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper4.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper5.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper6.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper7.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper8.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper9.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper10.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper11.llir",
-        "mxfp_fa_mqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk1_helper12.llir"
-      ]
+      "additional_files": []
     },
     {
       "filename": "mxfp_fa_mha_prefill_e4m3_e2m1_b1_q1024_k1024_hq64_hk64.llir",
@@ -321,7 +192,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -343,7 +213,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -365,7 +234,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -387,7 +255,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -409,7 +276,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -431,7 +297,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -453,7 +318,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -475,7 +339,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -497,7 +360,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -519,7 +381,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -541,7 +402,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -563,7 +423,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -585,7 +444,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -607,7 +465,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -629,7 +486,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -651,7 +507,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -673,7 +528,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -695,7 +549,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -717,7 +570,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_fa_prefill_mxfp_e4m3_e4m3_gqa_b1_q8192_k8192.llir"
     },
@@ -740,7 +592,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "OAI/oai_8_mqa_prefill_e4m3_e4m3_b1_q8192_k8192.llir"
     },
@@ -763,7 +614,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -785,7 +635,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -807,7 +656,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -829,7 +677,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -851,7 +698,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -873,7 +719,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -895,7 +740,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -917,7 +761,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -939,7 +782,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_fa_decode_mxfp_e4m3_e4m3_gqa_b64_q1_k8192.llir"
     },
@@ -962,7 +804,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "OAI/oai_3_gqa_decode_e4m3_e4m3_b64_q1_k32768.llir"
     },
@@ -985,7 +826,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "OAI/oai_4_mqa_decode_e4m3_e4m3_b64_q1_k8192.llir"
     },
@@ -1008,7 +848,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -1030,7 +869,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "OAI/oai_2_gqa_decode_e4m3_e2m1_b64_q1_k8192.llir"
     },
@@ -1053,7 +891,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -1075,7 +912,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "OAI/oai_5_mqa_decode_e4m3_e2m1_b64_q1_k8192.llir"
     },
@@ -1098,7 +934,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -1122,7 +957,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_default_seqlen_1024_hq8_hk2.llir"
     },
@@ -1147,7 +981,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pipeline_seqlen_1024_hq8_hk2.llir"
     },
@@ -1172,7 +1005,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pingpong_seqlen_1024_hq8_hk2.llir"
     },
@@ -1197,7 +1029,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1221,7 +1052,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1245,7 +1075,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1269,7 +1098,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_default_seqlen_1024_hq8_hk2.llir"
     },
@@ -1294,7 +1122,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pipeline_seqlen_1024_hq8_hk2.llir"
     },
@@ -1319,7 +1146,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pingpong_seqlen_1024_hq8_hk2.llir"
     },
@@ -1344,7 +1170,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_default_seqlen_4096_hq8_hk2.llir"
     },
@@ -1369,7 +1194,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pipeline_seqlen_4096_hq8_hk2.llir"
     },
@@ -1394,7 +1218,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pingpong_seqlen_4096_hq8_hk2.llir"
     },
@@ -1419,7 +1242,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1443,7 +1265,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1467,7 +1288,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1491,7 +1311,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_default_seqlen_4096_hq8_hk2.llir"
     },
@@ -1516,7 +1335,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pipeline_seqlen_4096_hq8_hk2.llir"
     },
@@ -1541,7 +1359,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pingpong_seqlen_4096_hq8_hk2.llir"
     },
@@ -1566,7 +1383,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_default_seqlen_8192_hq8_hk2.llir"
     },
@@ -1591,7 +1407,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_fa_prefill_fp16_pipeline_gqa_seqlen_8192.llir"
     },
@@ -1616,7 +1431,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pingpong_seqlen_8192_hq8_hk2.llir"
     },
@@ -1641,7 +1455,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1665,7 +1478,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_fa_prefill_fp16_pipeline_gqa_seqlen_8192.llir"
     },
@@ -1690,7 +1502,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1714,7 +1525,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_default_seqlen_8192_hq8_hk2.llir"
     },
@@ -1739,7 +1549,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_fa_prefill_fp16_pipeline_gqa_seqlen_8192.llir"
     },
@@ -1764,7 +1573,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_pingpong_seqlen_8192_hq8_hk2.llir"
     },
@@ -1789,7 +1597,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1813,7 +1620,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_fa_gqa_decode_b64_q1_k8192_hq8_hk2.llir"
     },
@@ -1837,7 +1643,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -1861,7 +1666,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -1885,7 +1689,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -1909,7 +1712,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_gemm_fp8_8192x8192x8192_mxfp_gemm_slicemnk.llir"
     },
@@ -1933,7 +1735,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -1957,7 +1758,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -1981,7 +1781,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -2005,7 +1804,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicemnk_m_16384_n_4096_k_8192.llir"
     },
@@ -2029,7 +1827,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -2053,7 +1850,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -2077,7 +1873,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -2101,7 +1896,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicemnk_m_16384_n_4096_k_8192.llir"
     },
@@ -2125,7 +1919,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -2149,7 +1942,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -2173,7 +1965,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -2197,7 +1988,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_gemm_fp8_8192x8192x8192_mxfp_gemm_slicemnk.llir"
     },
@@ -2221,7 +2011,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -2245,7 +2034,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -2269,7 +2057,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -2293,7 +2080,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicemnk_m_16384_n_4096_k_8192.llir"
     },
@@ -2317,7 +2103,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -2341,7 +2126,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -2365,7 +2149,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -2389,7 +2172,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicemnk_m_16384_n_4096_k_8192.llir"
     },
@@ -2413,7 +2195,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -2437,7 +2218,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -2461,7 +2241,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_fp8_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -2485,7 +2264,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_gemm_fp8_8192x8192x8192_mxfp_gemm_slicemnk.llir"
     },
@@ -2509,7 +2287,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -2533,7 +2310,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -2557,7 +2333,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -2581,7 +2356,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_fp8_mxfp4_slicemnk_m_16384_n_4096_k_8192.llir"
     },
@@ -2605,7 +2379,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_baseline_m_16384_n_4096_k_8192.llir"
     },
@@ -2629,7 +2402,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicek_m_16384_n_4096_k_8192.llir"
     },
@@ -2653,7 +2425,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicenk_m_16384_n_4096_k_8192.llir"
     },
@@ -2677,7 +2448,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "gluon/mxfp_gemm_mxfp4_mxfp4_slicemnk_m_16384_n_4096_k_8192.llir"
     },
@@ -2701,7 +2471,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -2724,7 +2493,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2747,7 +2515,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2770,7 +2537,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_gemm_fp8_8192x8192x8192_mxfp_gemm_slicemnk.llir"
     },
@@ -2794,7 +2560,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -2817,7 +2582,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2840,7 +2604,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2863,7 +2626,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2886,7 +2648,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2909,7 +2670,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2932,7 +2692,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2955,7 +2714,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -2978,7 +2736,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_gemm_fp16_decode_m_1_n_4096_k_4096_f16_gemm_default.llir"
     },
@@ -3002,14 +2759,13 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
-      "filename": "f16_gemm_warp_specialized_m_1_n_4096_k_4096.llir",
+      "filename": "f16_gemm_warp-specialized_m_1_n_4096_k_4096.llir",
       "label": "F16 GEMM warp-specialized M=1 N=4096 K=4096",
       "op_type": "gemm",
-      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 1 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 1 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
       "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
       "shapes": {
         "M": 1,
@@ -3025,11 +2781,10 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
-      "filename": "f16_gemm_single_warp_m_1_n_4096_k_4096.llir",
+      "filename": "f16_gemm_single-warp_m_1_n_4096_k_4096.llir",
       "label": "F16 GEMM single-warp M=1 N=4096 K=4096",
       "op_type": "gemm",
       "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 1 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 4 --num-buffers 2 --single-warp-schedule --prefetch-lds",
@@ -3048,7 +2803,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -3071,7 +2825,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
     },
@@ -3095,7 +2848,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_gemm_persistent_prefetch-lds_m_16384_n_4096_k_8192.llir"
     },
@@ -3103,7 +2855,7 @@
       "filename": null,
       "label": "F16 GEMM warp-specialized M=4096 N=4096 K=4096",
       "op_type": "gemm",
-      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 4096 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 4096 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
       "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
       "shapes": {
         "M": 4096,
@@ -3119,9 +2871,8 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_warp_specialized_m_16384_n_4096_k_8192.llir"
+      "deduplicated_to": "gluon/f16_gemm_warp-specialized_m_16384_n_4096_k_8192.llir"
     },
     {
       "filename": null,
@@ -3143,9 +2894,8 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_single_warp_m_16384_n_4096_k_8192.llir"
+      "deduplicated_to": "gluon/f16_gemm_single-warp_m_16384_n_4096_k_8192.llir"
     },
     {
       "filename": null,
@@ -3167,7 +2917,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
     },
@@ -3191,7 +2940,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_gemm_persistent_prefetch-lds_m_16384_n_4096_k_8192.llir"
     },
@@ -3199,7 +2947,7 @@
       "filename": null,
       "label": "F16 GEMM warp-specialized M=8192 N=4096 K=4096",
       "op_type": "gemm",
-      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 8192 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 8192 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
       "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
       "shapes": {
         "M": 8192,
@@ -3215,9 +2963,8 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_warp_specialized_m_16384_n_4096_k_8192.llir"
+      "deduplicated_to": "gluon/f16_gemm_warp-specialized_m_16384_n_4096_k_8192.llir"
     },
     {
       "filename": null,
@@ -3239,9 +2986,8 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_single_warp_m_16384_n_4096_k_8192.llir"
+      "deduplicated_to": "gluon/f16_gemm_single-warp_m_16384_n_4096_k_8192.llir"
     },
     {
       "filename": null,
@@ -3263,7 +3009,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_gemm_default_m_16384_n_4096_k_8192.llir"
     },
@@ -3287,7 +3032,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/f16_gemm_persistent_prefetch-lds_m_16384_n_4096_k_8192.llir"
     },
@@ -3295,7 +3039,7 @@
       "filename": null,
       "label": "F16 GEMM warp-specialized M=8192 N=8192 K=8192",
       "op_type": "gemm",
-      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 8192 -N 8192 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 8192 -N 8192 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
       "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
       "shapes": {
         "M": 8192,
@@ -3311,9 +3055,8 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_warp_specialized_m_16384_n_4096_k_8192.llir"
+      "deduplicated_to": "gluon/f16_gemm_warp-specialized_m_16384_n_4096_k_8192.llir"
     },
     {
       "filename": null,
@@ -3335,9 +3078,8 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
-      "deduplicated_to": "gluon/f16_gemm_single_warp_m_16384_n_4096_k_8192.llir"
+      "deduplicated_to": "gluon/f16_gemm_single-warp_m_16384_n_4096_k_8192.llir"
     },
     {
       "filename": "f16_gemm_default_m_16384_n_4096_k_8192.llir",
@@ -3359,7 +3101,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3382,14 +3123,13 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
-      "filename": "f16_gemm_warp_specialized_m_16384_n_4096_k_8192.llir",
+      "filename": "f16_gemm_warp-specialized_m_16384_n_4096_k_8192.llir",
       "label": "F16 GEMM warp-specialized M=16384 N=4096 K=8192",
       "op_type": "gemm",
-      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 16384 -N 4096 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+      "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 16384 -N 4096 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
       "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
       "shapes": {
         "M": 16384,
@@ -3405,11 +3145,10 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
-      "filename": "f16_gemm_single_warp_m_16384_n_4096_k_8192.llir",
+      "filename": "f16_gemm_single-warp_m_16384_n_4096_k_8192.llir",
       "label": "F16 GEMM single-warp M=16384 N=4096 K=8192",
       "op_type": "gemm",
       "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 16384 -N 4096 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 4 --num-buffers 2 --single-warp-schedule --prefetch-lds",
@@ -3428,7 +3167,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -3452,7 +3190,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/streamk_gemm_default_m_16384_n_4096_k_8192.llir"
     },
@@ -3477,7 +3214,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_streamk_gemm_fp16_8192x8192x8192_f16_streamk_prefetch.llir"
     },
@@ -3502,7 +3238,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/streamk_gemm_default_m_16384_n_4096_k_8192.llir"
     },
@@ -3527,7 +3262,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_streamk_gemm_fp16_8192x8192x8192_f16_streamk_prefetch.llir"
     },
@@ -3552,7 +3286,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/streamk_gemm_default_m_16384_n_4096_k_8192.llir"
     },
@@ -3577,7 +3310,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_streamk_gemm_fp16_8192x8192x8192_f16_streamk_prefetch.llir"
     },
@@ -3602,7 +3334,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3626,7 +3357,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_streamk_gemm_fp16_8192x8192x8192_f16_streamk_prefetch.llir"
     },
@@ -3645,7 +3375,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3663,7 +3392,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3681,7 +3409,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3699,7 +3426,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3717,7 +3443,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3735,7 +3460,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3753,7 +3477,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3771,7 +3494,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3789,7 +3511,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_gemm_mxfp4_8192x8192x8192_warp_pipeline.llir"
     },
@@ -3808,7 +3529,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3826,7 +3546,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3844,7 +3563,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3869,7 +3587,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -3894,7 +3611,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/moe_small_bf16_mx4_baseline_batch_256_expts_8.llir"
     },
@@ -3920,7 +3636,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/moe_small_bf16_mx4_baseline_batch_256_expts_8.llir"
     },
@@ -3946,7 +3661,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/moe_small_bf16_mx4_baseline_batch_256_expts_8.llir"
     },
@@ -3972,7 +3686,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/moe_small_bf16_mx4_baseline_batch_256_expts_8.llir"
     },
@@ -3998,561 +3711,14 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "gluon/moe_small_bf16_mx4_baseline_batch_256_expts_8.llir"
-    },
-    {
-      "filename": null,
-      "label": "MoE small fp8/fp8 baseline batch=256 expts=8",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 256 --dim1 5760 --dim2 5760 --n_expts_tot 8 --n_expts_act 4 --x_dtype fp8 --w_dtype fp8 --schedule baseline --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 256,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 8,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "baseline",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "TypeError: make_opt_flags() missing 1 required positional argument: 'intermediate_out_dtype'"
-    },
-    {
-      "filename": null,
-      "label": "MoE small fp8/fp8 sliceK batch=256 expts=8",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 256 --dim1 5760 --dim2 5760 --n_expts_tot 8 --n_expts_act 4 --x_dtype fp8 --w_dtype fp8 --schedule sliceK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 256,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 8,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "sliceK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "TypeError: make_opt_flags() missing 1 required positional argument: 'intermediate_out_dtype'"
-    },
-    {
-      "filename": null,
-      "label": "MoE small fp8/fp8 sliceNK batch=256 expts=8",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 256 --dim1 5760 --dim2 5760 --n_expts_tot 8 --n_expts_act 4 --x_dtype fp8 --w_dtype fp8 --schedule sliceNK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 256,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 8,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "sliceNK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "TypeError: make_opt_flags() missing 1 required positional argument: 'intermediate_out_dtype'"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium bf16/mx4 baseline batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype bf16 --w_dtype mx4 --schedule baseline --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "bf16",
-        "w_dtype": "mx4",
-        "schedule": "baseline",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.77 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium bf16/mx4 sliceK batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype bf16 --w_dtype mx4 --schedule sliceK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "bf16",
-        "w_dtype": "mx4",
-        "schedule": "sliceK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.43 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium bf16/mx4 sliceNK batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype bf16 --w_dtype mx4 --schedule sliceNK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "bf16",
-        "w_dtype": "mx4",
-        "schedule": "sliceNK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.25 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium fp8/mx4 baseline batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype fp8 --w_dtype mx4 --schedule baseline --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "mx4",
-        "schedule": "baseline",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.77 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium fp8/mx4 sliceK batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype fp8 --w_dtype mx4 --schedule sliceK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "mx4",
-        "schedule": "sliceK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium fp8/mx4 sliceNK batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype fp8 --w_dtype mx4 --schedule sliceNK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "mx4",
-        "schedule": "sliceNK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium fp8/fp8 baseline batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype fp8 --w_dtype fp8 --schedule baseline --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "baseline",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium fp8/fp8 sliceK batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype fp8 --w_dtype fp8 --schedule sliceK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "sliceK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE medium fp8/fp8 sliceNK batch=2048 expts=128",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 2048 --dim1 5760 --dim2 5760 --n_expts_tot 128 --n_expts_act 4 --x_dtype fp8 --w_dtype fp8 --schedule sliceNK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 2048,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 128,
-        "n_expts_act": 4,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "sliceNK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 15.82 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 2.81 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large bf16/mx4 baseline batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype bf16 --w_dtype mx4 --schedule baseline --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "bf16",
-        "w_dtype": "mx4",
-        "schedule": "baseline",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large bf16/mx4 sliceK batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype bf16 --w_dtype mx4 --schedule sliceK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "bf16",
-        "w_dtype": "mx4",
-        "schedule": "sliceK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.60 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large bf16/mx4 sliceNK batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype bf16 --w_dtype mx4 --schedule sliceNK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "bf16",
-        "w_dtype": "mx4",
-        "schedule": "sliceNK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large fp8/mx4 baseline batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype fp8 --w_dtype mx4 --schedule baseline --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "fp8",
-        "w_dtype": "mx4",
-        "schedule": "baseline",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large fp8/mx4 sliceK batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype fp8 --w_dtype mx4 --schedule sliceK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "fp8",
-        "w_dtype": "mx4",
-        "schedule": "sliceK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large fp8/mx4 sliceNK batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype fp8 --w_dtype mx4 --schedule sliceNK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "fp8",
-        "w_dtype": "mx4",
-        "schedule": "sliceNK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.78 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large fp8/fp8 baseline batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype fp8 --w_dtype fp8 --schedule baseline --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "baseline",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.60 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large fp8/fp8 sliceK batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype fp8 --w_dtype fp8 --schedule sliceK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "sliceK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
-    },
-    {
-      "filename": null,
-      "label": "MoE large fp8/fp8 sliceNK batch=8192 expts=256",
-      "op_type": "moe",
-      "run_command": "python3 third_party/amd/python/examples/gluon/moe_cdna5.py --batch_per_expt 8192 --dim1 5760 --dim2 5760 --n_expts_tot 256 --n_expts_act 8 --x_dtype fp8 --w_dtype fp8 --schedule sliceNK --num_warps 4 --block_m 256 --block_n 256 --block_k 256 --action e2e",
-      "source": "third_party/amd/python/examples/gluon/moe_cdna5.py",
-      "shapes": {
-        "batch_per_expt": 8192,
-        "dim1": 5760,
-        "dim2": 5760,
-        "n_expts_tot": 256,
-        "n_expts_act": 8,
-        "x_dtype": "fp8",
-        "w_dtype": "fp8",
-        "schedule": "sliceNK",
-        "BLOCK_M": 256,
-        "BLOCK_N": 256,
-        "BLOCK_K": 256,
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 31.64 GiB. GPU 0 has a total capacity of 15.98 GiB of which 15.62 GiB is free. Of the allocated memory 5.62 MiB is allocated by PyTorch, a"
     }
   ],
   "summary": {
-    "total": 188,
-    "unique_ir": 75,
-    "deduplicated": 92,
-    "failed": 21
+    "total": 167,
+    "unique_ir": 77,
+    "deduplicated": 90,
+    "failed": 0
   }
 }

@@ -1,8 +1,9 @@
 {
   "source_manifest": "vanilla_kernel_manifest.json",
   "target_arch": "gfx1250",
-  "triton_commit": "fd91c147ef635b9e86b87e9cf073448cf87d769d",
-  "generated_at": "2026-11-05T23:48:12.117277+00:00",
+  "triton_version": "unknown",
+  "source_commit": "fd91c147ef635b9e86b87e9cf073448cf87d769d",
+  "generated_at": "2026-12-02T19:02:32.333756+00:00",
   "kernels": [
     {
       "filename": "vector_add_n_1024.llir",
@@ -18,7 +19,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -35,7 +35,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/vector_add_n_1024.llir"
     },
@@ -53,7 +52,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/vector_add_n_1024.llir"
     },
@@ -71,7 +69,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/vector_add_n_1024.llir"
     },
@@ -89,7 +86,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_softmax_m_4096_n_8192_tutorial.llir"
     },
@@ -107,7 +103,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_softmax_m_4096_n_8192_tutorial.llir"
     },
@@ -125,7 +120,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_softmax_m_4096_n_8192_tutorial.llir"
     },
@@ -143,7 +137,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_softmax_m_4096_n_8192_tutorial.llir"
     },
@@ -166,7 +159,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -189,7 +181,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -212,7 +203,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -235,7 +225,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -258,7 +247,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -281,7 +269,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -304,7 +291,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -327,7 +313,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -350,7 +335,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_gemm_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -373,7 +357,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -391,7 +374,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -409,7 +391,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/seeded_dropout_n_1024.llir"
     },
@@ -428,7 +409,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/seeded_dropout_n_1024.llir"
     },
@@ -447,7 +427,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/seeded_dropout_n_1024.llir"
     },
@@ -465,7 +444,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_layer_norm_m_4096_n_8192_tutorial.llir"
     },
@@ -483,7 +461,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_layer_norm_m_4096_n_8192_tutorial.llir"
     },
@@ -501,7 +478,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_layer_norm_m_4096_n_8192_tutorial.llir"
     },
@@ -519,7 +495,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_layer_norm_m_4096_n_8192_tutorial.llir"
     },
@@ -540,7 +515,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -560,7 +534,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_fa_causal_seqlen_1024_short.llir"
     },
@@ -581,7 +554,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_fa_causal_seqlen_1024_short.llir"
     },
@@ -602,7 +574,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_fa_causal_seqlen_1024_short.llir"
     },
@@ -623,7 +594,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_fa_causal_seqlen_1024_short.llir"
     },
@@ -644,7 +614,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_fa_causal_seqlen_1024_short.llir"
     },
@@ -666,7 +635,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/tutorial_fa_causal_seqlen_1024_short.llir"
     },
@@ -684,7 +652,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -703,7 +670,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/grouped_gemm_n_1024_group_size_4.llir"
     },
@@ -723,7 +689,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "triton/grouped_gemm_n_1024_group_size_4.llir"
     },
@@ -743,7 +708,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -765,72 +729,36 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
+      "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096.llir",
       "deduplicated_helpers": [
         {
           "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper1.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper3.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper1.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper20.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper10.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper23.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper12.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper5.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper2.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper9.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper3.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper11.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper4.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper12.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper5.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper13.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper6.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper15.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper7.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper18.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper8.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper22.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper11.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper6.llir",
-          "deduplicated_to": "gluon/mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper3.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper8.llir",
-          "deduplicated_to": "gluon/mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper4.llir"
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper1.llir"
         },
         {
           "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper10.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper10.llir"
         },
         {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper11.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper11.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper12.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper12.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper13.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper13.llir"
+        },
+        {
           "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper14.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper14.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper15.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper15.llir"
         },
         {
           "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper16.llir",
@@ -841,6 +769,10 @@
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper17.llir"
         },
         {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper18.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper18.llir"
+        },
+        {
           "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper19.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper19.llir"
         },
@@ -849,19 +781,50 @@
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper2.llir"
         },
         {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper20.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper20.llir"
+        },
+        {
           "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper21.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper21.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper22.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper22.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper23.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper23.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper3.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper3.llir"
         },
         {
           "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper4.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper4.llir"
         },
         {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper5.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper5.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper6.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper6.llir"
+        },
+        {
           "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper7.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper7.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper8.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper8.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_4096_n_4096_k_512_helper9.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper9.llir"
         }
-      ],
-      "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096.llir"
+      ]
     },
     {
       "filename": null,
@@ -882,72 +845,36 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
+      "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096.llir",
       "deduplicated_helpers": [
         {
           "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper1.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper3.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper1.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper20.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper10.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper23.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper12.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper5.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper2.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper9.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper3.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper11.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper4.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper12.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper5.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper13.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper6.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper15.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper7.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper18.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper8.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper22.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper11.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper6.llir",
-          "deduplicated_to": "gluon/mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper3.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper8.llir",
-          "deduplicated_to": "gluon/mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper4.llir"
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper1.llir"
         },
         {
           "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper10.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper10.llir"
         },
         {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper11.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper11.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper12.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper12.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper13.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper13.llir"
+        },
+        {
           "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper14.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper14.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper15.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper15.llir"
         },
         {
           "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper16.llir",
@@ -958,6 +885,10 @@
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper17.llir"
         },
         {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper18.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper18.llir"
+        },
+        {
           "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper19.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper19.llir"
         },
@@ -966,19 +897,50 @@
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper2.llir"
         },
         {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper20.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper20.llir"
+        },
+        {
           "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper21.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper21.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper22.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper22.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper23.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper23.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper3.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper3.llir"
         },
         {
           "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper4.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper4.llir"
         },
         {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper5.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper5.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper6.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper6.llir"
+        },
+        {
           "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper7.llir",
           "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper7.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper8.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper8.llir"
+        },
+        {
+          "original": "persistent_gemm_fp16_m_8192_n_8192_k_4096_helper9.llir",
+          "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096_helper9.llir"
         }
-      ],
-      "deduplicated_to": "triton/persistent_gemm_fp16_m_4096_n_4096_k_4096.llir"
+      ]
     },
     {
       "filename": "persistent_gemm_fp16_m_4096_n_4096_k_4096.llir",
@@ -999,139 +961,31 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": [
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper1.llir",
         "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper2.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper3.llir",
         "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper4.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper5.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper6.llir",
         "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper7.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper8.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper9.llir",
         "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper10.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper11.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper12.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper13.llir",
         "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper14.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper15.llir",
         "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper16.llir",
         "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper17.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper18.llir",
         "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper19.llir",
-        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper21.llir"
-      ],
-      "deduplicated_helpers": [
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper1.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper3.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper1.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper20.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper10.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper23.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper12.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper5.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper2.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper9.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper3.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper11.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper4.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper12.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper5.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper13.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper6.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper15.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper7.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper18.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper8.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper22.llir",
-          "deduplicated_to": "gluon/mxfp_fa_gqa_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk2_helper11.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper6.llir",
-          "deduplicated_to": "gluon/mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper3.llir"
-        },
-        {
-          "original": "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper8.llir",
-          "deduplicated_to": "gluon/mxfp_fa_mha_prefill_e4m3_e5m2_b1_q1024_k1024_hq64_hk64_helper4.llir"
-        }
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper20.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper21.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper22.llir",
+        "persistent_gemm_fp16_m_4096_n_4096_k_4096_helper23.llir"
       ]
-    },
-    {
-      "filename": null,
-      "label": "Block-Scaled GEMM mxfp4 M=4096 N=4096 K=512",
-      "op_type": "block_scaled_gemm",
-      "run_command": "python3 python/tutorials/10-block-scaled-matmul.py -K 512 --format mxfp4",
-      "source": "python/tutorials/10-block-scaled-matmul.py",
-      "shapes": {
-        "M": 4096,
-        "N": 4096,
-        "K": 512,
-        "block_scale_type": "mxfp4",
-        "mfma_nonkdim": 16,
-        "dtype": "mxfp4",
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "--- DUMP fallback ---"
-    },
-    {
-      "filename": null,
-      "label": "Block-Scaled GEMM mxfp4 M=4096 N=4096 K=4096",
-      "op_type": "block_scaled_gemm",
-      "run_command": "python3 python/tutorials/10-block-scaled-matmul.py -K 4096 --format mxfp4",
-      "source": "python/tutorials/10-block-scaled-matmul.py",
-      "shapes": {
-        "M": 4096,
-        "N": 4096,
-        "K": 4096,
-        "block_scale_type": "mxfp4",
-        "mfma_nonkdim": 16,
-        "dtype": "mxfp4",
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "--- DUMP fallback ---"
-    },
-    {
-      "filename": null,
-      "label": "Block-Scaled GEMM mxfp4 M=4096 N=4096 K=8192",
-      "op_type": "block_scaled_gemm",
-      "run_command": "python3 python/tutorials/10-block-scaled-matmul.py -K 8192 --format mxfp4",
-      "source": "python/tutorials/10-block-scaled-matmul.py",
-      "shapes": {
-        "M": 4096,
-        "N": 4096,
-        "K": 8192,
-        "block_scale_type": "mxfp4",
-        "mfma_nonkdim": 16,
-        "dtype": "mxfp4",
-        "num_warps": 4,
-        "waves_per_eu": 1
-      },
-      "status": "compilation_failed",
-      "has_amdgcn": false,
-      "additional_files": [],
-      "error": "--- DUMP fallback ---"
     },
     {
       "filename": "production_matmul_fp16_m_1_n_4096_k_4096.llir",
@@ -1151,7 +1005,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1172,7 +1025,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1193,7 +1045,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/production_matmul_fp16_m_16384_n_4096_k_8192.llir"
     },
@@ -1215,7 +1066,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/production_matmul_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -1237,7 +1087,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/production_matmul_fp16_m_16384_n_4096_k_8192.llir"
     },
@@ -1259,7 +1108,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/production_matmul_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -1281,7 +1129,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/production_matmul_fp16_m_16384_n_4096_k_8192.llir"
     },
@@ -1303,7 +1150,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "triton/production_matmul_bf16_m_16384_n_4096_k_8192.llir"
     },
@@ -1325,7 +1171,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1346,7 +1191,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1363,7 +1207,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1380,7 +1223,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1397,7 +1239,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_reduce_m_4096_n_8192_production.llir"
     },
@@ -1415,7 +1256,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": false,
       "additional_files": []
     },
     {
@@ -1434,7 +1274,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_swiglu_m_4096_n_8192_production.llir"
     },
@@ -1454,7 +1293,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_swiglu_m_4096_n_8192_production.llir"
     },
@@ -1474,7 +1312,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": false,
       "additional_files": [],
       "deduplicated_to": "best/best_swiglu_m_4096_n_8192_production.llir"
     },
@@ -1495,7 +1332,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -1515,7 +1351,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -1535,7 +1370,6 @@
         "waves_per_eu": 1
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_topk_n_tokens_4096_n_expts_256_k_32_production.llir"
     },
@@ -1553,7 +1387,6 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -1570,14 +1403,13 @@
         "waves_per_eu": 1
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     }
   ],
   "summary": {
-    "total": 65,
+    "total": 62,
     "unique_ir": 18,
     "deduplicated": 44,
-    "failed": 3
+    "failed": 0
   }
 }

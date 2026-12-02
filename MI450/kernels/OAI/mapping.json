@@ -1,8 +1,9 @@
 {
   "source_manifest": "OAI_kernel_manifest.json",
   "target_arch": "gfx1250",
-  "triton_commit": "32f06df4bf1c30885ff61ee3488836ca81ed65f0",
-  "generated_at": "2026-11-05T23:32:36.512265+00:00",
+  "triton_version": "unknown",
+  "source_commit": "32f06df4bf1c30885ff61ee3488836ca81ed65f0",
+  "generated_at": "2026-12-02T19:05:48.082120+00:00",
   "kernels": [
     {
       "filename": null,
@@ -21,7 +22,6 @@
         "kv_type": "e4m3"
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_fa_prefill_mxfp_e4m3_e4m3_gqa_b1_q8192_k8192.llir"
     },
@@ -42,7 +42,6 @@
         "kv_type": "e4m3"
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -62,7 +61,6 @@
         "kv_type": "e4m3"
       },
       "status": "deduplicated",
-      "has_amdgcn": true,
       "additional_files": [],
       "deduplicated_to": "best/best_fa_decode_mxfp_e4m3_e4m3_gqa_b64_q1_k8192.llir"
     },
@@ -83,7 +81,6 @@
         "kv_type": "e2m1"
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -103,7 +100,6 @@
         "kv_type": "e4m3"
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -123,7 +119,6 @@
         "kv_type": "e4m3"
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -143,7 +138,6 @@
         "kv_type": "e2m1"
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     },
     {
@@ -163,7 +157,6 @@
         "kv_type": "e4m3"
       },
       "status": "launch_failed_ir_captured",
-      "has_amdgcn": true,
       "additional_files": []
     }
   ],

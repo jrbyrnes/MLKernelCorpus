@@ -3229,7 +3229,7 @@
             "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
             "entry_point": "gemm_tdm_warp_specialized_kernel",
             "target": "hip:gfx1250:64",
-            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 1 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 1 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
             "compile_call": "_run_runtime_gemm_tdm_pipelined(BLOCK_M=256, BLOCK_N=256, BLOCK_K=128, NUM_BUFFERS=2, M=1, N=4096, K=4096)"
           },
           "triton": null
@@ -3333,7 +3333,7 @@
             "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
             "entry_point": "gemm_tdm_warp_specialized_kernel",
             "target": "hip:gfx1250:64",
-            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 4096 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 4096 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
             "compile_call": "_run_runtime_gemm_tdm_pipelined(BLOCK_M=256, BLOCK_N=256, BLOCK_K=128, NUM_BUFFERS=2, M=4096, N=4096, K=4096)"
           },
           "triton": null
@@ -3437,7 +3437,7 @@
             "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
             "entry_point": "gemm_tdm_warp_specialized_kernel",
             "target": "hip:gfx1250:64",
-            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 8192 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 8192 -N 4096 -K 4096 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
             "compile_call": "_run_runtime_gemm_tdm_pipelined(BLOCK_M=256, BLOCK_N=256, BLOCK_K=128, NUM_BUFFERS=2, M=8192, N=4096, K=4096)"
           },
           "triton": null
@@ -3541,7 +3541,7 @@
             "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
             "entry_point": "gemm_tdm_warp_specialized_kernel",
             "target": "hip:gfx1250:64",
-            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 8192 -N 8192 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 8192 -N 8192 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
             "compile_call": "_run_runtime_gemm_tdm_pipelined(BLOCK_M=256, BLOCK_N=256, BLOCK_K=128, NUM_BUFFERS=2, M=8192, N=8192, K=8192)"
           },
           "triton": null
@@ -3645,7 +3645,7 @@
             "source": "third_party/amd/python/examples/gluon/f16_gemm_cdna5.py",
             "entry_point": "gemm_tdm_warp_specialized_kernel",
             "target": "hip:gfx1250:64",
-            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 16384 -N 4096 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 3 --warp-specialized",
+            "run_command": "python3 third_party/amd/python/examples/gluon/f16_gemm_cdna5.py -M 16384 -N 4096 -K 8192 --block_m 256 --block_n 256 --block_k 128 --num-warps 8 --num-buffers 2 --warp-specialized",
             "compile_call": "_run_runtime_gemm_tdm_pipelined(BLOCK_M=256, BLOCK_N=256, BLOCK_K=128, NUM_BUFFERS=2, M=16384, N=4096, K=8192)"
           },
           "triton": null

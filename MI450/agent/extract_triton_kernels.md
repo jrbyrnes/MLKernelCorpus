@@ -246,6 +246,57 @@ Each manifest follows the same JSON schema. Use the structure from `OAI_kernel_m
 - The `shapes` dict should contain all shape-defining parameters for that kernel invocation (problem sizes, dtypes, block sizes, num_warps, waves_per_eu, and any variant flags like schedule or attention_type).
 - Deduplicate: do not generate identical kernel configs across different size categories if the parameters are the same.
 
+## Known failures and fixes
+
+The following failure patterns have been observed when generating and compiling kernels. When building manifests, check for and prevent these issues.
+
+### Gluon kernel issues
+
+**MXFP GEMM: non-baseline schedules require `--scale_preshuffled`**
+The `mxfp_gemm_cdna5.py` script skips non-baseline schedules (`sliceMNK`, `sliceNK`, `sliceK`) unless `SCALE_PRESHUFFLE` and `TRANSPOSE_B` are both set. Always add `--scale_preshuffled` to `mxfp_gemm_cdna5.py` run commands that use a non-baseline schedule. The flag is not needed for `--schedule baseline`. **Important:** this flag is specific to `mxfp_gemm_cdna5.py` — do NOT add it to other scripts (like `moe_cdna5.py`) even if they use non-baseline schedules.
+
+**MXFP GEMM: use `float4` not `float8_e2m1` for MXFP4 dtypes**
+The argparse for `mxfp_gemm_cdna5.py` only accepts `float8_e4m3`, `float8_e5m2`, and `float4` as dtype values. MXFP4 must be specified as `float4`, not `float8_e2m1`.
+
+**F16 GEMM: warp-specialized requires `--num-warps 8`**
+The `f16_gemm_cdna5.py` script asserts `NUM_WARPS == 8` when `--warp-specialized` is enabled. Always use `--num-warps 8` (not 4) with `--warp-specialized` and `--persistent --warp-specialized` variants.
+
+**F16 FA: GQA reference check fails with large head ratios**
+The `f16_fa_cdna5.py` script runs a reference SDPA comparison that fails when `num_heads_q` and `num_heads_k` differ significantly (e.g. 64:2). The kernel itself compiles correctly and produces IR — the failure is in the post-compilation validation. This is an upstream limitation in the reference check, not a kernel compilation issue. The IR is still captured before the reference check runs, so these entries should produce `.llir` files despite the error.
+
+**Warp Pipeline GEMM: MXFP8 requires `--mxfp8-tile` and `--mxfp8-cluster`**
+The `gemm_warp_pipeline_cdna5.py` script requires explicit `--mxfp8-tile <size>` and `--mxfp8-cluster <count>` flags when `--dtype mxfp8` is used. Use `--mxfp8-tile 128 --mxfp8-cluster 1` as default values.
+
+**MoE: `e2d` action does not exist — use `e2e`**
+The `moe_cdna5.py` script only accepts `--action` values of `gating`, `dispatch`, `combine`, and `e2e` (end-to-end). The `e2d` value does not exist. Use `e2e` for end-to-end MoE kernels.
+
+**StreamK GEMM: `--num-warps 8 --num-buffers 3` causes PassManager failure**
+This combination triggers an internal MLIR `PassManager::run` failure. This is an upstream Triton compiler bug. Avoid this specific combination; use `--num-buffers 2` or `--num-warps 4` instead.
+
+### Vanilla Triton issues
+
+**Layer Norm tutorial: fails due to `apex` → `aiter` import chain**
+The `05-layer-norm.py` tutorial imports `apex`, which transitively imports `aiter`, which calls `get_gfx_runtime()` and detects the container's real GPU (e.g. gfx1030) instead of respecting `TRITON_OVERRIDE_ARCH`. This causes a `KeyError` on non-gfx1250 hardware. The fix is to set `GPU_ARCHS=gfx1250 AITER_AOT_REPLAY=1` in the subprocess environment, or uninstall `apex` before running Stage A tutorials. The `collect_ir.py` script should set these env vars for all runs when `apex` or `aiter` is installed.
+
+**Block Scaled Matmul tutorial: CDNA4-only**
+The `10-block-scaled-matmul.py` tutorial only supports `gfx950` (MI300) on the AMD path. It has no gfx1250 code path. The equivalent gfx1250 functionality is covered by `mxfp_gemm_cdna5.py` in the Gluon manifest. These entries will not produce `.llir` files.
+
+**Programmatic Dependent Launch: no IR produced**
+The `11-programmatic-dependent-launch.py` tutorial may use kernel launch mechanisms that bypass Triton's standard JIT cache and DUMP paths. Neither the cache nor the `TRITON_KERNEL_DUMP` fallback produces `.llir` files. This requires investigation.
+
+**triton_kernels API renames**
+The `triton_kernels` package frequently renames public functions. Always verify imports before generating run commands:
+- `swiglu_fwd` → `swiglu` (requires `PrecisionConfig` argument)
+- `topk_fwd` → `topk_forward`
+- `compact` → `compaction` (signature changed: now takes `(yv, yi, bitmask)`)
+
+Run `python3 -c "from triton_kernels.<module> import <func>"` to verify each import before including it in the manifest.
+
+### Cross-compilation environment issues
+
+**`arch_info.get_arch()` reads real GPU, not `TRITON_OVERRIDE_ARCH`**
+Aiter's `arch_info` module (and any code that imports it via `apex` → `aiter`) probes the real GPU at import time. This affects both Stage A (via Layer Norm → apex) and Stage B (all aiter benchmarks). The `collect_ir.py` script uses a wrapper (`_aiter_arch_wrapper.py`) for Stage B to monkey-patch `arch_info._CACHED_ARCH = 'gfx1250'`. For Stage A, setting `GPU_ARCHS=gfx1250 AITER_AOT_REPLAY=1` in the env is sufficient to pass the top-level `import aiter` gate, but `arch_info.get_arch()` will still return the real GPU arch.
+
 ## Important notes
 
 - **Target architecture is gfx1250 only.** Only include kernels that can target gfx1250.

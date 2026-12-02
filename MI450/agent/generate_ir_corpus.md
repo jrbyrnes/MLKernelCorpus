@@ -2,13 +2,15 @@
 
 ## Objective
 
-Orchestrate the full pipeline to generate a library of LLVM IR files for AMDGPU MI450 (gfx1250) kernels. This involves:
+Orchestrate the full pipeline to generate a library of LLVM IR files for AMDGPU MI450 (gfx1250) kernels. The corpus covers two independent sources:
 
-1. Setting up a Docker environment with ROCm + PyTorch
-2. Cloning and installing Triton from source
-3. Generating kernel manifests (via subagents)
-4. Cross-compiling every kernel for gfx1250 and collecting the LLVM IR
-5. Organizing the IR files into `MI450/kernels/` with meaningful names and mappings
+1. **Upstream Triton kernels** — vanilla Triton tutorials/`triton_kernels` and Gluon examples from the upstream Triton repo, compiled with upstream Triton
+2. **Aiter model kernels** — Triton kernels from the aiter repo (the kernels actually used in production ML inference), compiled with aiter's own bundled Triton
+
+These require **two separate Triton installs** (upstream Triton and aiter's pinned Triton), so the pipeline runs in two stages:
+
+- **Stage A**: Install upstream Triton → generate vanilla/Gluon/best manifests → compile those kernels → collect IR
+- **Stage B**: Install aiter (which installs its own Triton, overwriting upstream) → generate aiter manifest → compile those kernels → collect IR
 
 The base working directory for this agent is the **MI450KernelCorpus** repository root.
 
@@ -50,9 +52,11 @@ Once the user provides a Docker image/container:
    cd /root/KernelExtract
    ```
 
-## Phase 1: Clone / Update Triton
+## Phase 1: Clone / Update Repos
 
-Read `MI450/agent/forks.txt` (relative to the MI450KernelCorpus repo root) to find the Triton repository URL and branch.
+Read `MI450/agent/forks.txt` (relative to the MI450KernelCorpus repo root) to find the repository URLs and branches for both Triton and aiter.
+
+### Clone Triton
 
 - If `/root/KernelExtract/triton` already exists, update it:
   ```bash
@@ -66,14 +70,36 @@ Read `MI450/agent/forks.txt` (relative to the MI450KernelCorpus repo root) to fi
 - If it does not exist, clone it:
   ```bash
   cd /root/KernelExtract
-  git clone --branch <branch> <repo_url> triton
+  git clone --branch <branch> <triton_repo_url> triton
   cd triton
   git submodule update --init
   ```
 
-Record the Triton commit hash for later use in manifests:
+Record the Triton commit hash:
 ```bash
 cd /root/KernelExtract/triton
+git rev-parse HEAD
+```
+
+### Clone aiter
+
+- If `/root/KernelExtract/aiter` already exists, update it:
+  ```bash
+  cd /root/KernelExtract/aiter
+  git fetch origin
+  git checkout <branch>
+  git pull origin <branch>
+  ```
+
+- If it does not exist, clone it:
+  ```bash
+  cd /root/KernelExtract
+  git clone --branch <branch> <aiter_repo_url> aiter
+  ```
+
+Record the aiter commit hash:
+```bash
+cd /root/KernelExtract/aiter
 git rev-parse HEAD
 ```
 
@@ -99,23 +125,28 @@ If **any** requirement is not met, **stop immediately** and report to the user:
 
 Do not attempt to work around missing requirements by installing them — the user chose the Docker image and must provide one that works.
 
-## Phase 3: Launch Subagents (Manifest Generation + Triton Install)
+---
+
+# STAGE A: Upstream Triton Kernels
+
+This stage installs upstream Triton and compiles vanilla/Gluon kernels from the Triton repo.
+
+## Phase 3A: Launch Subagents (Triton Manifests + Triton Install)
 
 Launch **three subagents in parallel**. Each subagent operates on different tasks and can run concurrently.
 
-### Subagent 1: Aiter Kernel Manifest
+### Subagent A1: Aiter Model Manifest
 
 Launch a subagent using the prompt from `MI450/agent/extract_aiter_triton_kernels.md`.
 
 When launching this subagent, provide these additional instructions:
 
-- The Triton repository is already cloned at `/root/KernelExtract/triton` on branch `<branch>` — use this checkout instead of cloning a new one. Set the triton path in your working context accordingly.
-- The aiter repository must be cloned separately. Read `MI450/agent/forks.txt` for the aiter repo URL and branch. Clone it to `/root/KernelExtract/aiter`.
+- The aiter repository is already cloned at `/root/KernelExtract/aiter` on branch `<branch>`.
 - Write the output manifest to `/root/MI450KernelCorpus/MI450/agent/aiter_model_manifest.json`. Overwrite if it already exists.
 - Your working directory for reading `forks.txt` is `/root/MI450KernelCorpus/MI450/agent/`.
-- A reference script exists at `MI450/agent/resources/build_aiter_manifest.py` that can accelerate manifest generation. It parses aiter CSV configs for gfx1250, maps kernels to Triton sources, and builds run commands. You can run it directly (after adjusting the hardcoded paths at the top: `AITER_ROOT`, `TRITON_ROOT`, `OUTPUT_PATH`, `TRITON_COMMIT`) or use it as a reference for the model-name mapping and kernel-to-source logic. **Known issues in the script's output that must be corrected:** (1) it generates `--target hip:gfx1250:64` in run commands, which is not a valid argparse flag — strip it; (2) it uses `--M`/`--N`/`--K` instead of the correct `-M`/`-N`/`-K` short flags; (3) it does not enforce the 15-invocations-per-kernel-script limit — you must trim the output. See `MI450/agent/knowledge/aiter_configs.md` for the full list of known command sanitization issues.
+- A reference script exists at `MI450/agent/resources/build_aiter_manifest.py` that can accelerate manifest generation. See `extract_aiter_triton_kernels.md` for details.
 
-### Subagent 2: Triton Kernel Manifests
+### Subagent A2: Triton Kernel Manifests
 
 Launch a subagent using the prompt from `MI450/agent/extract_triton_kernels.md`.
 
@@ -129,7 +160,7 @@ When launching this subagent, provide these additional instructions:
 - Overwrite any existing manifests.
 - Your working directory for reading `forks.txt` is `/root/MI450KernelCorpus/MI450/agent/`.
 
-### Subagent 3: Install Triton
+### Subagent A3: Install Upstream Triton
 
 Launch a subagent using the prompt from `MI450/agent/install_triton_amdgpu.md`.
 
@@ -143,9 +174,9 @@ When launching this subagent, provide these additional instructions:
 - Skip the "run a Gluon kernel" verification — kernels will not run without the target GPU.
 - Do verify that IR dumping works by checking that `TRITON_KERNEL_DUMP=1` produces `.llir` files from the vector-add tutorial (this tutorial may work even without a GPU, or may fail at launch but still produce cached IR — either is acceptable as long as .llir files appear).
 
-### Wait for all subagents
+### Wait for all Stage A subagents
 
-Wait for all three subagents to complete before proceeding to Phase 4. If any subagent fails, report the failure to the user and stop.
+Wait for all three subagents to complete before proceeding. If any subagent fails, report the failure to the user and stop.
 
 After all subagents complete, verify these files exist:
 
@@ -155,15 +186,15 @@ After all subagents complete, verify these files exist:
 - `MI450/agent/best_kernel_manifest.json`
 - `MI450/agent/OAI_kernel_manifest.json` (this one was pre-created — do not overwrite it)
 
-Also verify that Triton is importable:
+Also verify that upstream Triton is importable:
 ```bash
 cd /root/KernelExtract/triton
 python3 -c "import triton; print(triton.__version__)"
 ```
 
-## Phase 4: Generate LLVM IR
+## Phase 4A: Generate LLVM IR (Upstream Triton Kernels)
 
-This is the core work. For each manifest, compile every kernel and collect the LLVM IR.
+Compile every kernel from the upstream Triton manifests and collect the LLVM IR. **Do NOT process the aiter manifest in this phase** — it requires aiter's own Triton (Stage B).
 
 ### Setup
 
@@ -181,12 +212,12 @@ export TRITON_ALWAYS_COMPILE=1
 Create the output directories:
 
 ```bash
-mkdir -p /root/MI450KernelCorpus/MI450/kernels/{OAI,gluon,triton,best,aiter}
+mkdir -p /root/MI450KernelCorpus/MI450/kernels/{OAI,gluon,triton,best}
 ```
 
 ### IR Collection Procedure
 
-For **each manifest file**, process **each kernel entry** using this procedure:
+For **each manifest file** (OAI, gluon, best, vanilla — NOT aiter), process **each kernel entry** using this procedure:
 
 1. **Clear the Triton cache** to ensure a clean mapping:
    ```bash
@@ -233,7 +264,7 @@ For **each manifest file**, process **each kernel entry** using this procedure:
    find /tmp/triton_ir_dump -name "*.llir" -type f
    ```
 
-### Manifest-to-Directory Mapping
+### Manifest-to-Directory Mapping (Stage A)
 
 | Manifest File | Output Directory |
 |---------------|-----------------|
@@ -241,9 +272,8 @@ For **each manifest file**, process **each kernel entry** using this procedure:
 | `gluon_kernel_manifest.json` | `MI450/kernels/gluon/` |
 | `vanilla_kernel_manifest.json` | `MI450/kernels/triton/` |
 | `best_kernel_manifest.json` | `MI450/kernels/best/` |
-| `aiter_model_manifest.json` | `MI450/kernels/aiter/` |
 
-### Processing Order
+### Processing Order (Stage A)
 
 Process manifests in this order (OAI kernels are highest priority):
 
@@ -251,34 +281,105 @@ Process manifests in this order (OAI kernels are highest priority):
 2. `gluon_kernel_manifest.json` → `MI450/kernels/gluon/`
 3. `best_kernel_manifest.json` → `MI450/kernels/best/`
 4. `vanilla_kernel_manifest.json` → `MI450/kernels/triton/`
-5. `aiter_model_manifest.json` → `MI450/kernels/aiter/`
 
-## Phase 5: Create Mapping Files
+## Phase 5A: Create Mapping Files (Stage A)
 
-In each output subdirectory under `MI450/kernels/`, create a `mapping.json` file that documents which kernel + command produced which `.llir` file. Schema:
+In each output subdirectory, create a `mapping.json` with the schema documented in Phase 5B below (same schema for both stages).
+
+---
+
+# STAGE B: Aiter Triton Kernels
+
+This stage installs aiter (which brings its own Triton, overwriting upstream Triton) and compiles the kernels that production ML models actually use.
+
+## Phase 3B: Install Aiter
+
+Launch a subagent using the prompt from `MI450/agent/install_aiter.md`.
+
+When launching this subagent, provide these additional instructions:
+
+- The aiter repository is already cloned at `/root/KernelExtract/aiter`.
+- Install aiter in Triton-only mode: `AITER_TRITON_ONLY=1 pip install -e .` from `/root/KernelExtract/aiter`.
+- **This will overwrite the upstream Triton installed in Stage A.** This is expected — aiter pins its own Triton version.
+- Install `pybind11` before aiter (`pip install pybind11`).
+- After installation, verify that `import aiter` and `import triton` work. **Important:** aiter requires `GPU_ARCHS=gfx1250 AITER_AOT_REPLAY=1` env vars when no gfx1250 GPU is present — these bypass aiter's live GPU detection.
+- Verify that IR dumping works by running a simple aiter benchmark with `GPU_ARCHS=gfx1250 AITER_AOT_REPLAY=1 TRITON_OVERRIDE_ARCH=gfx1250 TRITON_ALWAYS_COMPILE=1` and checking for `.llir` files.
+- Skip the GPU visibility check — there is no gfx1250 GPU. We are cross-compiling.
+
+Wait for this subagent to complete before proceeding. Verify that aiter's Triton is importable:
+
+```bash
+cd /root/KernelExtract/aiter
+python3 -c "import triton; print(triton.__version__)"
+```
+
+**Note:** the Triton version printed here may differ from the upstream Triton version used in Stage A. This is correct — aiter pins its own Triton.
+
+## Phase 4B: Generate LLVM IR (Aiter Kernels)
+
+Now compile every kernel from the **aiter manifest only** using aiter's Triton.
+
+### Setup
+
+```bash
+cd /root/KernelExtract/aiter
+export GPU_ARCHS=gfx1250
+export AITER_AOT_REPLAY=1
+export TRITON_OVERRIDE_ARCH=gfx1250
+export TRITON_ALWAYS_COMPILE=1
+mkdir -p /root/MI450KernelCorpus/MI450/kernels/aiter
+```
+
+**Note:** `GPU_ARCHS=gfx1250` and `AITER_AOT_REPLAY=1` are required because aiter's `__init__` unconditionally detects the live GPU via `rocminfo`. Without these, `import aiter` will fail on non-gfx1250 hardware. These env vars bypass GPU detection and use the AOT replay codepath instead.
+
+### IR Collection Procedure
+
+Same procedure as Phase 4A, but:
+- Working directory is `/root/KernelExtract/aiter` (not `/root/KernelExtract/triton`)
+- The `run_command` is in the `run` object of each kernel entry (not `gluon` or `triton`)
+- Run commands invoke aiter benchmark scripts as Python modules (e.g. `python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 1 -N 7168 -K 2048`)
+- All four env vars must be set: `GPU_ARCHS`, `AITER_AOT_REPLAY`, `TRITON_OVERRIDE_ARCH`, `TRITON_ALWAYS_COMPILE`
+
+For each kernel entry in `aiter_model_manifest.json`:
+
+1. Clear Triton cache: `rm -rf ~/.triton/cache`
+2. Run the command: `GPU_ARCHS=gfx1250 AITER_AOT_REPLAY=1 TRITON_OVERRIDE_ARCH=gfx1250 TRITON_ALWAYS_COMPILE=1 <run_command> 2>&1 || true`
+3. Find `.llir` files: `find ~/.triton/cache -name "*.llir" -type f`
+4. Copy to `MI450/kernels/aiter/`
+
+### Manifest-to-Directory Mapping (Stage B)
+
+| Manifest File | Output Directory |
+|---------------|-----------------|
+| `aiter_model_manifest.json` | `MI450/kernels/aiter/` |
+
+## Phase 5B: Create Mapping Files
+
+In each output subdirectory under `MI450/kernels/` (from both stages), create a `mapping.json` file that documents which kernel + command produced which `.llir` file. Schema:
 
 ```json
 {
-  "source_manifest": "OAI_kernel_manifest.json",
+  "source_manifest": "aiter_model_manifest.json",
   "target_arch": "gfx1250",
-  "triton_commit": "<commit_hash>",
+  "triton_version": "<triton.__version__ used for this stage>",
+  "source_commit": "<triton or aiter commit hash>",
   "generated_at": "ISO-8601 timestamp",
   "kernels": [
     {
-      "filename": "oai7_gqa_prefill_e4m3_B1_Q8192_K8192.llir",
-      "label": "OAI #7 GQA Prefill e4m3/e4m3 B1 Q8192 K8192",
-      "op_type": "flash_attention",
-      "run_command": "python3 third_party/amd/python/examples/gluon/mxfp_fa_cdna5.py --q_type e4m3 ...",
-      "source": "third_party/amd/python/examples/gluon/mxfp_fa_cdna5.py",
-      "shapes": { "batch": 1, "seqlen_q": 8192, "..." : "..." },
+      "filename": "deepseek_v4_1_gemm_bf16_m1_n7168_k2048.llir",
+      "label": "DeepSeek-V4.1 BF16 GEMM M=1 N=7168 K=2048",
+      "op_type": "gemm",
+      "run_command": "python -m op_tests.op_benchmarks.triton.bench_gemm_a16w16 -M 1 -N 7168 -K 2048",
+      "source": "aiter/ops/triton/gemm/basic/gemm_a16w16.py",
+      "shapes": { "M": 1, "N": 7168, "K": 2048, "dtype": "bf16" },
       "status": "success",
       "additional_files": []
     },
     {
       "filename": null,
       "label": "Some kernel that failed",
-      "op_type": "gemm",
-      "run_command": "python3 ...",
+      "op_type": "moe",
+      "run_command": "...",
       "source": "...",
       "shapes": {},
       "status": "compilation_failed",
@@ -299,16 +400,20 @@ In each output subdirectory under `MI450/kernels/`, create a `mapping.json` file
 - **Every kernel entry** from the manifest must appear in the mapping, even if it failed.
 - `"status"` is one of: `"success"`, `"compilation_failed"`, `"launch_failed_ir_captured"`, `"import_error"`, `"skipped"`, `"deduplicated"`.
 - `"launch_failed_ir_captured"` means the kernel launch failed (no GPU) but the `.llir` was captured from the cache — this is the expected outcome for most kernels during cross-compilation.
-- `"deduplicated"` means this kernel produced a `.llir` file identical to another kernel's IR. The original file was removed and `"deduplicated_to"` points to the canonical copy that was kept. This status is set by Phase 5.5.
+- `"deduplicated"` means this kernel produced a `.llir` file identical to another kernel's IR. The original file was removed and `"deduplicated_to"` points to the canonical copy that was kept. This status is set by Phase 6.
 - `"filename"` is `null` when no `.llir` was produced (or when deduplicated).
 - `"additional_files"` lists any extra `.llir` files from helper kernels.
 - `"error"` is included only on failure, with a brief (one-line) description.
 
-## Phase 5.5: Deduplicate Kernels
+---
+
+# Post-Processing (after both stages)
+
+## Phase 6: Deduplicate Kernels
 
 Many kernels compiled with different runtime shape parameters (M, N, K, batch size, dtype) produce identical LLVM IR because those parameters are runtime arguments, not compile-time constants. The same Triton kernel function compiled across different manifests (e.g. aiter model configs mapping to the same gluon kernel) also produces identical IR. This phase removes those redundant copies.
 
-**After Phase 5 (mapping files are written) and before the Final Report**, run the deduplication script:
+**After both stages complete (all mapping files are written) and before the Final Report**, run the deduplication script:
 
 ```bash
 cd /root/MI450KernelCorpus
@@ -330,40 +435,65 @@ The script supports `--dry-run` to preview what would be removed without changin
 
 **Do not skip this phase.** The deduplication is essential — without it, the corpus contains 60%+ redundant files that add no unique IR content.
 
-## Phase 6: Final Report
+## Phase 7: Final Report
 
 After processing all manifests, write a Markdown report to `MI450/Report.md` (relative to the MI450KernelCorpus repo root). The report must include:
 
-1. **Header** with generation date, target architecture, Triton commit, and compilation method.
-2. **Summary table** with columns: Manifest, Compiled, Deduplicated, Unique IR, Failed, Total — one row per manifest plus a total row. The "Deduplicated" column shows how many kernels had identical IR to another kernel and were removed. "Unique IR" is the number of distinct `.llir` files remaining after deduplication.
+1. **Header** with generation date, target architecture, upstream Triton commit, aiter commit, and compilation method.
+2. **Summary table** with columns: Manifest, Triton Version, Compiled, Deduplicated, Unique IR, Failed, Total — one row per manifest plus a total row. The "Triton Version" column distinguishes which Triton was used (upstream vs. aiter's).
 3. **Manifests section** listing each manifest file, its kernel count, and a one-line description.
 4. **Kernel directories section** showing the output directory tree with .llir counts.
 5. **Failure analysis** — for each manifest, a table of failure categories with counts and root causes. Read each `mapping.json` to extract failure counts grouped by error message. If more than 50% of kernels in any manifest failed, note whether this indicates an environment problem or expected skips (config limitations, OOM, intentional test reductions).
-6. **Environment section** documenting Docker image, Python/CMake/compiler versions, Triton version, AMD codegen revision, and the cross-compilation method used.
-7. **Deduplication summary** — total files before/after dedup, number removed, and a brief explanation of why duplicates arise (runtime-only shape args, same kernel across model configs, etc.).
+6. **Environment section** documenting Docker image, Python/CMake/compiler versions, both Triton versions (upstream and aiter's), aiter commit, and the cross-compilation method used.
+7. **Deduplication summary** — total files before/after dedup, number removed, and a brief explanation of why duplicates arise (runtime-only shape args, same kernel across model configs, same kernel in upstream Triton and aiter, etc.).
 8. **Known limitations** — any systemic issues discovered during generation (API drift, memory limits, etc.).
 
 Overwrite `MI450/Report.md` if it already exists. The report is the definitive record of this generation run.
 
 ## Important Notes
 
+- **Two Triton versions**: Stage A uses upstream Triton (from the Triton repo). Stage B uses aiter's bundled Triton. These may produce different IR for the same kernel — this is expected and valuable for the corpus.
+- **Stage order matters**: Stage A must complete before Stage B starts, because installing aiter overwrites upstream Triton. All upstream Triton IR must be collected first.
 - **Cross-compilation**: `TRITON_OVERRIDE_ARCH=gfx1250` tells the Triton compiler to generate code for gfx1250 regardless of what GPU (if any) is visible. The kernel will compile but not run. This is by design — we only want the LLVM IR.
 - **Cache clearing is critical**: always `rm -rf ~/.triton/cache` before each kernel command to ensure the `.llir` file you find corresponds to the kernel you just compiled.
 - **Kernel launch failures are expected**: the run commands try to launch the kernel on a GPU that isn't present. The compilation happens before the launch, so the IR is produced. Capture stderr to diagnose whether the failure was at launch time (expected) or at compilation time (unexpected).
-- **Do not modify the manifests unless the user explicitly requests it.** By default, manifests are the source of truth. If a manifest entry has an invalid command or unsupported config, record it as failed in the mapping and move on — do not fix the manifest. Only modify manifests when the user has explicitly asked for manifest regeneration or fixup (e.g. "regenerate manifests", "fix the manifests", "update the manifests with working configs"). See **Manifest Fixup** below for the procedure when this is requested.
-- **`OAI_kernel_manifest.json` is pre-existing**: it was created before this agent ran and must not be overwritten. The other four manifests are generated by subagents in Phase 3.
-- **aiter kernels may require aiter to be installed**: if the aiter manifest references kernels in the aiter repo, you may need to `pip install -e .` from the aiter checkout at `/root/KernelExtract/aiter`. Check the `source` field — if it starts with an aiter path, install aiter first.
+- **Do not modify the manifests unless the user explicitly requests it.** By default, manifests are the source of truth. If a manifest entry has an invalid command or unsupported config, record it as failed in the mapping and move on — do not fix the manifest. Only modify manifests when the user has explicitly asked for manifest regeneration or fixup.
+- **`OAI_kernel_manifest.json` is pre-existing**: it was created before this agent ran and must not be overwritten. The other manifests are generated by subagents.
+- **Working directory differs between stages**: Stage A runs from `/root/KernelExtract/triton`, Stage B runs from `/root/KernelExtract/aiter`.
 
-### Manifest Fixup
+### Do NOT use static snapshot scripts for manifest generation
 
-**This section only applies when the user has explicitly requested manifest regeneration or fixup.** Do not proactively fix manifests during a normal IR generation run.
+**Never use pre-existing Python scripts to generate triton manifests** (e.g. `gen_triton_manifests.py`, `build_triton_manifest.py`, or any similar scripts that hard-code kernel configurations). These scripts are static snapshots of kernel configurations at a point in time and become stale as the upstream repos evolve. The whole purpose of this corpus is to track upstream changes agentically — static scripts contradict that goal.
 
-When the user requests manifest fixup, apply this procedure after Phase 4 completes:
+Instead, always generate triton manifests agentically by following `extract_triton_kernels.md`. That prompt instructs the agent to explore the actual repo, read `--help` output, and build comprehensive manifests from what currently exists. The `build_aiter_manifest.py` script is an exception — it dynamically reads `model_shapes.json` and CSV configs at runtime rather than hard-coding configurations.
+
+If you find static manifest-generation scripts in the `resources/` directory, **do not run them**. Report their existence to the user so they can be removed.
+
+### Manifest Validation
+
+After manifests are generated (whether by the `extract_triton_kernels.md` subagent or restored from a previous run), validate them against known failure patterns before running IR collection. The `extract_triton_kernels.md` prompt contains a "Known failures and fixes" section that documents common issues — the validation below is a programmatic safety net for cases the subagent might miss.
+
+Run this validation on the gluon, vanilla, and best manifests:
+
+1. **MoE action**: Scan for `--action e2d` — it does not exist. Replace with `--action e2e`.
+2. **MXFP GEMM dtype**: Scan for `float8_e2m1` in dtype arguments — replace with `float4`.
+3. **MXFP GEMM non-baseline schedules**: Any `mxfp_gemm_cdna5.py` entry using `--schedule sliceMNK`, `sliceNK`, or `sliceK` must include `--scale_preshuffled`. Add it if missing. **Note:** this flag is specific to `mxfp_gemm_cdna5.py` — do NOT add it to other scripts like `moe_cdna5.py` even if they use non-baseline schedules.
+4. **F16 GEMM warp-specialized**: Any entry with `--warp-specialized` must use `--num-warps 8`, not `--num-warps 4`.
+5. **Warp Pipeline mxfp8**: Any entry using `--dtype mxfp8` must include `--mxfp8-tile` and `--mxfp8-cluster` flags. Default: `--mxfp8-tile 128 --mxfp8-cluster 1`.
+6. **triton_kernels API renames**: Check for stale function names — `swiglu_fwd` → `swiglu`, `topk_fwd` → `topk_forward`, `compact` → `compaction`.
+7. **StreamK PassManager failure**: The combination `--num-warps 8 --num-buffers 3` causes an internal MLIR PassManager crash. Replace `--num-buffers 3` with `--num-buffers 2` when paired with `--num-warps 8`.
+
+These checks can be automated with a simple Python script that loads each manifest JSON, scans `run_command` fields, and applies fixes. Log every fix applied so the user can review.
+
+### Manifest Fixup (Post-Collection)
+
+**This section only applies when the user has explicitly requested manifest fixup after IR collection.** Do not proactively fix manifests during a normal IR generation run.
+
+When the user requests manifest fixup, apply this procedure after IR generation completes:
 
 1. **Analyze failures** in each `mapping.json`. Group failures by root cause (missing flags, wrong arguments, API drift, OOM, unsupported arch, upstream bugs).
 
 2. **For fixable config issues** (wrong flags, missing arguments, incorrect parameter combinations):
-   - Consult `MI450/agent/knowledge/` for known working configurations.
    - Test the corrected command in the Docker container to confirm it produces a `.llir` file.
    - If successful, recompile the kernel with the corrected command and collect the IR.
 
@@ -377,5 +507,3 @@ When the user requests manifest fixup, apply this procedure after Phase 4 comple
    - Do **not** modify `OAI_kernel_manifest.json` unless its entries also failed.
 
 5. **Update the mapping files** to reflect the corrected commands and new compilation results.
-
-6. **Document findings** in `MI450/agent/knowledge/` — write or update config reference files (e.g. `gluon_configs.md`, `vanilla_triton_configs.md`) documenting which configurations work, which don't, and why.
