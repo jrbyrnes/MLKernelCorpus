@@ -33,6 +33,44 @@ they are not new performance or accuracy results for a refreshed implementation.
 4. Reuse the native ATOM tests. Their shapes need not match the three corpus
    cases, so report native accuracy tests and trace-shape IR extraction separately.
 
+## Newer ATOM revisions
+
+Regeneration updates source locations, hashes and the recorded commit. It does
+not make the host adapters independent of ATOM's interfaces:
+
+- Internal kernel changes with the same launch and tensor contracts can use the
+  existing adapter. Validate the selected revision before reporting a new pass.
+- Source moves or symbol/test renames can be resolved by the builder and its
+  `--resolve`/`--test` options. The runner still contains ATOM-specific imports
+  and helper calls; updating a manifest entry alone may not update its launch.
+- Helper signatures, layouts or dispatch changes require an adapter update.
+  Preserve the fixed logical shapes, dtypes and operation semantics, and use
+  the selected revision's native launch policy.
+- If the operation was removed, fused into a different contract, or otherwise
+  cannot reproduce a fixed case, report it as unsupported. Do not silently pick
+  a similar kernel, drop the case or change the workload. A workload change
+  requires a separate decision.
+
+For an adapter update:
+
+1. Inspect the wrapper, target JIT definition and native tests at the selected
+   commit. Check argument order, output allocation, layout/stride requirements,
+   launch configuration and actual dispatch for each fixed shape.
+2. Update the necessary imports and calls in `prefill_score`, `packed_topk` or
+   `build_case` in `resources/run_minimax_m3_compute.py`. Keep setup outside target
+   capture. Do not copy kernel bodies or create replacement accuracy oracles.
+3. Regenerate the manifest, using explicit symbol/test overrides where needed.
+   Record the selected commit and source/test hashes. Do not disable the runner's
+   hash checks to accept a different checkout or overwrite reference results.
+4. Run the selected revision's native UTs, then all three trace-shape extraction
+   commands. Confirm one target launch and the expected compiled target/IR for
+   each case. Report the two validation scopes separately. If native tests lack
+   coverage for a changed contract, address that upstream before claiming accuracy.
+
+Without the required runtime or hardware, report the mapping/adapter changes as
+unvalidated and record the extraction skips. The resolver's source-move/rename
+tests do not establish runtime compatibility with an untested ATOM revision.
+
 ## Generate
 
 ```bash
