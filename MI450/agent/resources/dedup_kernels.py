@@ -10,7 +10,7 @@ Updates each subdirectory's mapping.json so removed entries get
 status="deduplicated" with a pointer to the kept file.
 
 Canonical selection priority (highest first):
-    best > OAI > gluon > aiter > triton
+    best > OAI > gluon > aiter > triton > atom
 
 Within the same directory, the file whose mapping entry appears first is kept.
 """
@@ -24,7 +24,7 @@ import os
 import sys
 from collections import defaultdict
 
-DIR_PRIORITY = {"best": 0, "OAI": 1, "gluon": 2, "aiter": 3, "triton": 4}
+DIR_PRIORITY = {"best": 0, "OAI": 1, "gluon": 2, "aiter": 3, "triton": 4, "atom": 5}
 
 
 def hash_file(path: str) -> str:
@@ -149,7 +149,7 @@ def run_dedup(kernels_dir: str, dry_run: bool = False) -> dict:
             )
             success = sum(
                 1 for k in kernel_list
-                if k.get("status") in ("success", "launch_failed_ir_captured")
+                if k.get("status") in ("success", "cross_compiled", "launch_failed_ir_captured")
                 and k.get("filename") is not None
             )
             failed = sum(

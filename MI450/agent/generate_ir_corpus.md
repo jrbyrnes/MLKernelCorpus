@@ -2,14 +2,15 @@
 
 ## Objective
 
-Orchestrate the full pipeline to generate a library of LLVM IR files for AMDGPU MI450 (gfx1250) kernels. The corpus covers two independent sources:
+Orchestrate the full pipeline to generate a library of LLVM IR files for AMDGPU MI450 (gfx1250) kernels. The corpus covers three sources:
 
 1. **Upstream Triton kernels** — vanilla Triton tutorials/`triton_kernels` and Gluon examples from the upstream Triton repo, compiled with upstream Triton
 2. **Aiter model kernels** — Triton kernels from the aiter repo (the kernels actually used in production ML inference), compiled with aiter's own bundled Triton
+3. **ATOM model kernels** from the fixed MiniMax-M3 workload, compiled with upstream Triton in Stage A.
 
 These require **two separate Triton installs** (upstream Triton and aiter's pinned Triton), so the pipeline runs in two stages:
 
-- **Stage A**: Install upstream Triton → generate vanilla/Gluon/best manifests → compile those kernels → collect IR
+- **Stage A**: Install upstream Triton → generate vanilla/Gluon/best and ATOM manifests → compile those kernels → collect IR
 - **Stage B**: Install aiter (which installs its own Triton, overwriting upstream) → generate aiter manifest → compile those kernels → collect IR
 
 The base working directory for this agent is the **MI450KernelCorpus** repository root.
@@ -26,7 +27,7 @@ Before doing any work, check whether the user has provided a Docker image or con
 > - Python 3.11+
 > - CMake >= 3.20, Ninja, and a C++20 compiler (gcc 11+ or clang 14+)
 >
-> I will cross-compile kernels for gfx1250 inside this container. A gfx1250 GPU is not required — only the compilation toolchain."
+> I will cross-compile kernels for gfx1250 inside this container. ATOM can use any visible HIP GPU for tensor allocation. Only native validation needs gfx1250."
 
 Do not attempt to proceed without a Docker environment.
 
@@ -54,7 +55,7 @@ Once the user provides a Docker image/container:
 
 ## Phase 1: Clone / Update Repos
 
-Read `MI450/agent/forks.txt` (relative to the MI450KernelCorpus repo root) to find the repository URLs and branches for both Triton and aiter.
+Read `MI450/agent/forks.txt` (relative to the MI450KernelCorpus repo root) to find the repository URLs and branches for Triton, aiter and ATOM. The MiniMax-M3 subagent manages the ATOM checkout.
 
 ### Clone Triton
 
@@ -133,7 +134,7 @@ This stage installs upstream Triton and compiles vanilla/Gluon kernels from the 
 
 ## Phase 3A: Launch Subagents (Triton Manifests + Triton Install)
 
-Launch **three subagents in parallel**. Each subagent operates on different tasks and can run concurrently.
+Launch **multiple subagents in parallel**. Each subagent operates on different tasks and can run concurrently.
 
 ### Subagent A1: Aiter Model Manifest
 
@@ -174,9 +175,73 @@ When launching this subagent, provide these additional instructions:
 - Skip the "run a Gluon kernel" verification — kernels will not run without the target GPU.
 - Do verify that IR dumping works by checking that `TRITON_KERNEL_DUMP=1` produces `.llir` files from the vector-add tutorial (this tutorial may work even without a GPU, or may fail at launch but still produce cached IR — either is acceptable as long as .llir files appear).
 
+### Additional subagent: MiniMax-M3 manifest
+
+Use `MI450/agent/extract_minimax_m3_kernels.md` for this source group.
+
+**Workload and refresh**
+
+- Fixed input: `MI450/agent/workloads/minimax_m3.json`, extracted from the existing
+  trace/breakdown. Keep its three case IDs, shapes, dtypes and attribution. Do not
+  regenerate the workload, collect another trace or run the full model.
+- Implementation: the ATOM repository/branch in `MI450/agent/forks.txt`, using
+  `/root/KernelExtract/ATOM` or the supplied checkout.
+- Output: `MI450/agent/atom_model_manifest.json`. During manifest regeneration,
+  or if this output is missing or its workload hash is stale, launch this
+  subagent to rebuild it from the fixed input and selected source checkout.
+- In reuse mode, check `workload_sha256` and use the ATOM commit recorded in the
+  manifest. Updating ATOM requires regeneration and adapter review.
+- Manifest generation is CPU-only. IR extraction requires a visible HIP GPU
+  for tensors. Without one, generate the manifest and mark IR and native tests
+  as `skipped`. No model serving environment is required.
+
+**Compatibility and adapter updates**
+
+The workload stays fixed while the implementation mapping can change. Source
+body changes with unchanged interfaces can use the existing adapters after
+regeneration and validation. Source/test moves and renamed symbols can be
+resolved by the builder. Changed helper signatures, tensor layouts or dispatch
+policies require the agent to review and update the host adapters; this is not
+automatic compatibility with arbitrary ATOM versions.
+
+Follow the update procedure in `extract_minimax_m3_kernels.md`: inspect the
+selected ATOM revision, update only the necessary host adapters, regenerate the
+manifest, then validate according to the available hardware below. Keep kernel
+bodies and accuracy tests in ATOM. Do not disable source-hash checks or report
+historical measurements as new validation.
+
+If an ATOM revision no longer provides an equivalent operation or compatible
+input/output contract, report the incompatibility. Keep all fixed cases and
+record failures/skips in the mapping, including during manifest fixup; do not
+silently replace kernels, change shapes or drop cases.
+
+**IR extraction handoff**
+
+Use the recorded ATOM commit, cloning the repository if needed, with compatible
+AITER dependencies on `PYTHONPATH` and the Stage A Triton installation. Run each
+entry's command from the corpus root in a fresh process. The runner accepts
+`--manifest` for outputs generated at another path.
+
+- On gfx1250, run ATOM's native UTs and the unmodified extraction commands.
+  Require `status=success`, one target launch and `gpu_completion_confirmed=true`.
+- On another HIP GPU, append `--target-arch gfx1250` to each extraction command.
+  This sets `TRITON_OVERRIDE_ARCH` before importing Triton and compiles without
+  launching. Require `status=cross_compiled`, zero target launches and
+  `gpu_completion_confirmed=false`. Record `host_architecture` in the mapping
+  and mark native gfx1250 UTs as skipped.
+
+Collect only that case's named `.llir` and JSON result in
+`/tmp/minimax-m3-corpus/`. Require exit 0, the corresponding JSON result above,
+a matching IR SHA256 and HIP gfx1250 wave32 compiler metadata. Do not collect
+setup IR from the cache or reuse old output after a failed run.
+
+Include `atom` in mappings, deduplication and the final report. Record the workload
+hash and selected ATOM commit in its mapping, and report native UTs separately
+from trace-shape extraction. Reference metrics retain their original revision.
+
 ### Wait for all Stage A subagents
 
-Wait for all three subagents to complete before proceeding. If any subagent fails, report the failure to the user and stop.
+Wait for all launched subagents to complete before proceeding. If any subagent fails, report the failure to the user and stop.
 
 After all subagents complete, verify these files exist:
 
@@ -184,6 +249,7 @@ After all subagents complete, verify these files exist:
 - `MI450/agent/vanilla_kernel_manifest.json`
 - `MI450/agent/gluon_kernel_manifest.json`
 - `MI450/agent/best_kernel_manifest.json`
+- `MI450/agent/atom_model_manifest.json`
 - `MI450/agent/OAI_kernel_manifest.json` (this one was pre-created — do not overwrite it)
 
 Also verify that upstream Triton is importable:
@@ -212,10 +278,12 @@ export TRITON_ALWAYS_COMPILE=1
 Create the output directories:
 
 ```bash
-mkdir -p /root/MI450KernelCorpus/MI450/kernels/{OAI,gluon,triton,best}
+mkdir -p /root/MI450KernelCorpus/MI450/kernels/{OAI,gluon,triton,best,atom}
 ```
 
 ### IR Collection Procedure
+
+For ATOM, follow the [MiniMax-M3 IR extraction handoff](#additional-subagent-minimax-m3-manifest) from the corpus root.
 
 For **each manifest file** (OAI, gluon, best, vanilla — NOT aiter), process **each kernel entry** using this procedure:
 
@@ -272,6 +340,7 @@ For **each manifest file** (OAI, gluon, best, vanilla — NOT aiter), process **
 | `gluon_kernel_manifest.json` | `MI450/kernels/gluon/` |
 | `vanilla_kernel_manifest.json` | `MI450/kernels/triton/` |
 | `best_kernel_manifest.json` | `MI450/kernels/best/` |
+| `atom_model_manifest.json` | `MI450/kernels/atom/` |
 
 ### Processing Order (Stage A)
 
@@ -281,6 +350,7 @@ Process manifests in this order (OAI kernels are highest priority):
 2. `gluon_kernel_manifest.json` → `MI450/kernels/gluon/`
 3. `best_kernel_manifest.json` → `MI450/kernels/best/`
 4. `vanilla_kernel_manifest.json` → `MI450/kernels/triton/`
+5. `atom_model_manifest.json` → `MI450/kernels/atom/`
 
 ## Phase 5A: Create Mapping Files (Stage A)
 
@@ -362,7 +432,7 @@ In each output subdirectory under `MI450/kernels/` (from both stages), create a 
   "source_manifest": "aiter_model_manifest.json",
   "target_arch": "gfx1250",
   "triton_version": "<triton.__version__ used for this stage>",
-  "source_commit": "<triton or aiter commit hash>",
+  "source_commit": "<triton, aiter or ATOM commit hash>",
   "generated_at": "ISO-8601 timestamp",
   "kernels": [
     {
@@ -398,7 +468,8 @@ In each output subdirectory under `MI450/kernels/` (from both stages), create a 
 ### Rules for mapping.json
 
 - **Every kernel entry** from the manifest must appear in the mapping, even if it failed.
-- `"status"` is one of: `"success"`, `"compilation_failed"`, `"launch_failed_ir_captured"`, `"import_error"`, `"skipped"`, `"deduplicated"`.
+- `"status"` is one of: `"success"`, `"cross_compiled"`, `"compilation_failed"`, `"launch_failed_ir_captured"`, `"import_error"`, `"skipped"`, `"deduplicated"`.
+- `"cross_compiled"` means the runner compiled the target and collected IR without attempting a launch. Count the IR in the corpus and report native validation separately.
 - `"launch_failed_ir_captured"` means the kernel launch failed (no GPU) but the `.llir` was captured from the cache — this is the expected outcome for most kernels during cross-compilation.
 - `"deduplicated"` means this kernel produced a `.llir` file identical to another kernel's IR. The original file was removed and `"deduplicated_to"` points to the canonical copy that was kept. This status is set by Phase 6.
 - `"filename"` is `null` when no `.llir` was produced (or when deduplicated).
@@ -423,7 +494,7 @@ python3 MI450/agent/resources/dedup_kernels.py MI450/kernels
 The script:
 1. Hashes every `.llir` file across all subdirectories
 2. Groups files with identical content
-3. For each duplicate group, keeps one **canonical** copy based on directory priority: `best` > `OAI` > `gluon` > `aiter` > `triton` (within the same directory, alphabetically first wins)
+3. For each duplicate group, keeps one **canonical** copy based on directory priority: `best` > `OAI` > `gluon` > `aiter` > `triton` > `atom` (within the same directory, alphabetically first wins)
 4. Deletes all non-canonical copies
 5. Updates each `mapping.json`:
    - Removed primary kernels: sets `"filename": null`, `"status": "deduplicated"`, adds `"deduplicated_to": "<subdir>/<canonical_file>"`
@@ -459,7 +530,7 @@ Overwrite `MI450/Report.md` if it already exists. The report is the definitive r
 - **Kernel launch failures are expected**: the run commands try to launch the kernel on a GPU that isn't present. The compilation happens before the launch, so the IR is produced. Capture stderr to diagnose whether the failure was at launch time (expected) or at compilation time (unexpected).
 - **Do not modify the manifests unless the user explicitly requests it.** By default, manifests are the source of truth. If a manifest entry has an invalid command or unsupported config, record it as failed in the mapping and move on — do not fix the manifest. Only modify manifests when the user has explicitly asked for manifest regeneration or fixup.
 - **`OAI_kernel_manifest.json` is pre-existing**: it was created before this agent ran and must not be overwritten. The other manifests are generated by subagents.
-- **Working directory differs between stages**: Stage A runs from `/root/KernelExtract/triton`, Stage B runs from `/root/KernelExtract/aiter`.
+- **Working directory differs between stages**: Stage A runs from `/root/KernelExtract/triton` (ATOM commands run from the corpus root), Stage B runs from `/root/KernelExtract/aiter`.
 
 ### Do NOT use static snapshot scripts for manifest generation
 
@@ -489,7 +560,7 @@ These checks can be automated with a simple Python script that loads each manife
 
 **This section only applies when the user has explicitly requested manifest fixup after IR collection.** Do not proactively fix manifests during a normal IR generation run.
 
-When the user requests manifest fixup, apply this procedure after IR generation completes:
+For ATOM, follow the MiniMax-M3 adapter update procedure above and retain all three fixed cases. For the other sources, apply this procedure after IR generation completes:
 
 1. **Analyze failures** in each `mapping.json`. Group failures by root cause (missing flags, wrong arguments, API drift, OOM, unsupported arch, upstream bugs).
 
