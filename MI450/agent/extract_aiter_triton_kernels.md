@@ -67,6 +67,12 @@ For each CSV file:
 
 Merge the two sources: `model_shapes.json` provides the kernel types and shapes, the CSVs provide the tuned kernel names and performance data.
 
+### 1c. DeepSeek V4.1 Flash prefill
+
+- Map `DeepSeek V4.1 Flash` in `model_shapes.json` to the existing `deepseek-v4.1` model. For each unsharded `gemm_a16w16` pair (N, K), generate one case for M = 7168 and one for M = 8192.
+- Match each (M, N, K) to the four Flash entries in the [checked-in baseline](aiter_model_manifest.json). Use its pairs if the AITER checkout predates this model.
+- Preserve the output dtype, TN layout, Gluon config and absence of bias and activation. Regenerate commands against the selected checkout. Call the wrapper directly if the CLI cannot reproduce a case. Report any mismatch.
+
 ## Phase 2: Locate aiter Triton kernel sources and benchmark scripts
 
 For each kernel type identified in Phase 1, locate the corresponding source file and benchmark script **within the aiter repo**.
